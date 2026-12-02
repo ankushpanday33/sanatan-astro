@@ -1,6 +1,12 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, ImageSourcePropType, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme/tokens';
+
+const PORTRAITS: Record<string, ImageSourcePropType> = {
+  'Acharya Raghavendra Shastri': require('../../assets/astrologers/acharya-raghav.jpg'),
+  'Maa Gayatri Devi': require('../../assets/astrologers/maa-gayatri.jpg'),
+  'Pandit Devansh Kaushik': require('../../assets/astrologers/pandit-devansh.jpg'),
+};
 
 const PALETTES = [
   { bg: '#FFEDD5', text: '#9A3412', border: '#FDBA74' },
@@ -40,6 +46,34 @@ export const AvatarBadge: React.FC<AvatarBadgeProps> = ({
   ringColor,
 }) => {
   const palette = PALETTES[getPaletteIndex(name)];
+  const portrait = PORTRAITS[name];
+
+  if (portrait) {
+    return (
+      <View
+        style={[
+          styles.ring,
+          {
+            width: size,
+            height: size,
+            borderRadius: size / 2,
+            borderColor: ringColor ?? palette.border,
+          },
+        ]}
+      >
+        <Image
+          source={portrait}
+          style={{
+            width: size - 4,
+            height: size - 4,
+            borderRadius: (size - 4) / 2,
+          }}
+          resizeMode="cover"
+        />
+      </View>
+    );
+  }
+
   const initials = getInitials(name);
 
   return (
@@ -76,6 +110,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.surfaceMuted,
+    overflow: 'hidden',
   },
   initials: {
     fontWeight: '800',
