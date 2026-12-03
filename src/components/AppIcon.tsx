@@ -181,7 +181,7 @@ const ICON_MAP: Record<AppIconName, React.ComponentType<{ width?: number; height
 export const AppIcon: React.FC<AppIconProps> = ({
   name,
   size = 24,
-  color = '#18181B',
+  color = '#2A211B',
   strokeWidth = 1.75,
 }) => {
   const IconComponent = ICON_MAP[name];

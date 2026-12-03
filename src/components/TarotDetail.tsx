@@ -53,9 +53,9 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
         <BhagyaHeader title="Daily Tarot Reading" onBack={onBack} />
         <View style={styles.preparingBox}>
           <View style={styles.preparingRing}>
-            <AppIcon name="sparkles" size={48} color="#F97316" />
+            <AppIcon name="sparkles" size={48} color="#C8531A" />
           </View>
-          <ActivityIndicator size="small" color="#F97316" />
+          <ActivityIndicator size="small" color="#C8531A" />
           <Text style={styles.preparingText}>Preparing your card reading...</Text>
         </View>
       </View>
@@ -105,7 +105,7 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
               <AppIcon
                 name={TAROT_ICONS[cardIdx % TAROT_ICONS.length]}
                 size={48}
-                color="#FCD34D"
+                color="#D9B45A"
               />
               <Text style={styles.cardKeywords}>{card.keywords}</Text>
             </View>
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
   pickSub: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#374151',
+    color: '#5B4E44',
     textAlign: 'center',
     lineHeight: 22,
   },
@@ -247,24 +247,24 @@ const styles = StyleSheet.create({
     height: 72,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    backgroundColor: '#FFFBEB',
+    borderColor: '#E8DECD',
+    backgroundColor: '#F7EDD3',
     alignItems: 'center',
     justifyContent: 'center',
   },
   miniCardActive: {
-    borderColor: '#F97316',
+    borderColor: '#C8531A',
     borderWidth: 2,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
   },
   tarotFrame: {
     width: 200,
     height: 300,
     borderRadius: 16,
     padding: 10,
-    backgroundColor: '#1E1B4B',
+    backgroundColor: '#3B1F1A',
     borderWidth: 3,
-    borderColor: '#F59E0B',
+    borderColor: '#C68A1E',
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 12,
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   arcanaTag: {
-    color: '#FDE68A',
+    color: '#EBD597',
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1,
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   },
   cardSymbol: { fontSize: 64 },
   cardKeywords: {
-    color: '#FCD34D',
+    color: '#D9B45A',
     fontSize: 11,
     fontWeight: '700',
     textAlign: 'center',
@@ -297,10 +297,10 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#111827',
+    color: '#2A211B',
   },
   showBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingHorizontal: 28,
     paddingVertical: 13,
     borderRadius: 10,
@@ -317,22 +317,22 @@ const styles = StyleSheet.create({
     width: 88,
     height: 88,
     borderRadius: 44,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
     borderWidth: 2,
-    borderColor: '#FDBA74',
+    borderColor: '#E3A877',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  preparingText: { fontSize: 15, fontWeight: '700', color: '#4B5563' },
+  preparingText: { fontSize: 15, fontWeight: '700', color: '#5B4E44' },
   cardSummaryPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     padding: 12,
     borderRadius: 14,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: '#EBD597',
   },
   summaryIconBox: {
     width: 44,
@@ -340,24 +340,24 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: '#EBD597',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cardSummaryTitle: { fontSize: 15, fontWeight: '800', color: '#111827' },
-  cardSummarySub: { fontSize: 12, fontWeight: '600', color: '#B45309' },
+  cardSummaryTitle: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
+  cardSummarySub: { fontSize: 12, fontWeight: '600', color: '#956019' },
   redrawBtn: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#FDBA74',
+    borderColor: '#E3A877',
   },
-  redrawText: { fontSize: 12, fontWeight: '700', color: '#EA580C' },
+  redrawText: { fontSize: 12, fontWeight: '700', color: '#C8531A' },
   readingSection: { gap: 6 },
-  readingHeading: { fontSize: 15, fontWeight: '800', color: '#111827' },
-  readingBody: { fontSize: 13.5, lineHeight: 20, color: '#374151' },
+  readingHeading: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
+  readingBody: { fontSize: 13.5, lineHeight: 20, color: '#5B4E44' },
   usefulRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -365,19 +365,19 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#F3F4F6',
+    borderColor: '#F2EADC',
   },
-  usefulLabel: { fontSize: 12, fontWeight: '800', color: '#6B7280' },
+  usefulLabel: { fontSize: 12, fontWeight: '800', color: '#7A6B5E' },
   voteBtn: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 18,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
   },
   voteBtnActive: {
-    backgroundColor: '#FFEDD5',
+    backgroundColor: '#F8E4CF',
     borderWidth: 1,
-    borderColor: '#F97316',
+    borderColor: '#C8531A',
   },
   voteEmoji: { fontSize: 16 },
 });

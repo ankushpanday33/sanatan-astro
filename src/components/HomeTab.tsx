@@ -23,12 +23,12 @@ import { AvatarBadge } from './AvatarBadge';
 import { EmptyState } from './ui';
 
 const STORY_ICON_MAP: { icon: AppIconName; color: string; bg: string }[] = [
-  { icon: 'sun', color: '#D97706', bg: '#FEF3C7' },
-  { icon: 'sparkles', color: '#BE185D', bg: '#FCE7F3' },
-  { icon: 'compass', color: '#6D28D9', bg: '#F5F3FF' },
-  { icon: 'calendar', color: '#0369A1', bg: '#F0F9FF' },
-  { icon: 'heart', color: '#15803D', bg: '#F0FDF4' },
-  { icon: 'flame', color: '#EA580C', bg: '#FFF7ED' },
+  { icon: 'sun', color: '#B5761A', bg: '#F7EDD3' },
+  { icon: 'sparkles', color: '#A23B4A', bg: '#F5E3E2' },
+  { icon: 'compass', color: '#6B3550', bg: '#F1E5EA' },
+  { icon: 'calendar', color: '#245E6A', bg: '#E2EDEC' },
+  { icon: 'heart', color: '#3B6E45', bg: '#E7EFE1' },
+  { icon: 'flame', color: '#C8531A', bg: '#FBEFE2' },
 ];
 
 interface HomeTabProps {
@@ -75,19 +75,19 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       {/* Search + Filter Bar matching Reference 1 */}
       <View style={styles.searchWrap}>
         <View style={styles.searchBox}>
-          <AppIcon name="search" size={16} color="#6B7280" />
+          <AppIcon name="search" size={16} color="#7A6B5E" />
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
             placeholder="Search by name, modality, problem..."
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor="#A39484"
             style={styles.searchInput}
           />
           <TouchableOpacity
             onPress={() => setShowFilters((s) => !s)}
             style={styles.filterToggle}
           >
-            <AppIcon name="filter" size={16} color="#4B5563" />
+            <AppIcon name="filter" size={16} color="#5B4E44" />
             <Text style={styles.filterToggleText}>Filter</Text>
           </TouchableOpacity>
         </View>
@@ -153,7 +153,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             </TouchableOpacity>
           </View>
           <View style={styles.promoRightIcon}>
-            <AppIcon name="lotus" size={48} color="#FDE68A" strokeWidth={1.5} />
+            <AppIcon name="lotus" size={48} color="#EBD597" strokeWidth={1.5} />
             <Text style={styles.limitedText}>Limited Time Offer</Text>
           </View>
         </View>
@@ -239,10 +239,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             filteredAstrologers.map((astro) => {
               const statusColor =
                 astro.status === 'online'
-                  ? '#22C55E'
+                  ? '#4A8A55'
                   : astro.status === 'busy'
-                  ? '#F59E0B'
-                  : '#9CA3AF';
+                  ? '#C68A1E'
+                  : '#A39484';
               const statusLabel =
                 astro.status === 'online'
                   ? 'Available'
@@ -286,7 +286,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                           <Text
                             style={[
                               styles.badgePillText,
-                              astro.badge === 'Celebrity' && { color: '#78350F' },
+                              astro.badge === 'Celebrity' && { color: '#6E4614' },
                             ]}
                           >
                             {astro.badge}
@@ -383,7 +383,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               <View key={reel.id} style={styles.reelCard}>
                 <View style={styles.rowBetween}>
                   <Text style={styles.reelTopic}>{reel.topic}</Text>
-                  <Text style={{ color: '#E5E7EB', fontSize: 11 }}>{reel.duration}</Text>
+                  <Text style={{ color: '#E8DECD', fontSize: 11 }}>{reel.duration}</Text>
                 </View>
 
                 <TouchableOpacity
@@ -391,7 +391,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   style={styles.reelPlayBtn}
                   accessibilityLabel={isPlaying ? 'Pause reel' : 'Play reel'}
                 >
-                  <AppIcon name={isPlaying ? 'pause' : 'play'} size={20} color="#111827" />
+                  <AppIcon name={isPlaying ? 'pause' : 'play'} size={20} color="#2A211B" />
                 </TouchableOpacity>
 
                 <View style={{ gap: 6 }}>
@@ -400,10 +400,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   </Text>
                   <View style={styles.rowBetween}>
                     <View>
-                      <Text style={{ color: '#FDE68A', fontSize: 12, fontWeight: '700' }}>
+                      <Text style={{ color: '#EBD597', fontSize: 12, fontWeight: '700' }}>
                         {reel.userName}
                       </Text>
-                      <Text style={{ color: '#D1D5DB', fontSize: 10 }}>
+                      <Text style={{ color: '#D9CCB8', fontSize: 10 }}>
                         {reel.city} • {reel.astrologerName}
                       </Text>
                     </View>
@@ -414,9 +414,9 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                       <AppIcon
                         name={isLiked ? 'heartSolid' : 'heart'}
                         size={16}
-                        color={isLiked ? '#FB7185' : '#FFFFFF'}
+                        color={isLiked ? '#D46A6A' : '#FFFFFF'}
                       />
-                      <Text style={{ color: isLiked ? '#FB7185' : '#FFFFFF', fontSize: 12 }}>
+                      <Text style={{ color: isLiked ? '#D46A6A' : '#FFFFFF', fontSize: 12 }}>
                         {reel.likes + (isLiked ? 1 : 0)}
                       </Text>
                     </TouchableOpacity>
@@ -435,10 +435,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           {MEDIA_COVERAGE.map((m) => (
             <View key={m.outlet} style={styles.mediaCard}>
               <View style={styles.rowBetween}>
-                <Text style={{ color: '#EA580C', fontSize: 12, fontWeight: '800' }}>{m.outlet}</Text>
+                <Text style={{ color: '#C8531A', fontSize: 12, fontWeight: '800' }}>{m.outlet}</Text>
                 <Text style={styles.muted}>{m.tag}</Text>
               </View>
-              <Text style={{ color: '#374151', fontSize: 12, marginTop: 4 }}>{m.headline}</Text>
+              <Text style={{ color: '#5B4E44', fontSize: 12, marginTop: 4 }}>{m.headline}</Text>
             </View>
           ))}
         </View>
@@ -456,7 +456,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               if (feedbackSent) setFeedbackSent(false);
             }}
             placeholder="Start typing here..."
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor="#A39484"
             multiline
             numberOfLines={4}
             textAlignVertical="top"
@@ -487,7 +487,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <View style={styles.trustGrid}>
         <View style={styles.trustCol}>
           <View style={styles.trustIconCircle}>
-            <AppIcon name="lock" size={24} color="#111827" strokeWidth={1.75} />
+            <AppIcon name="lock" size={24} color="#2A211B" strokeWidth={1.75} />
           </View>
           <Text style={styles.trustColText}>Private &amp;{'\n'}Confidential</Text>
         </View>
@@ -496,7 +496,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
         <View style={styles.trustCol}>
           <View style={styles.trustIconCircle}>
-            <AppIcon name="user" size={24} color="#111827" strokeWidth={1.75} />
+            <AppIcon name="user" size={24} color="#2A211B" strokeWidth={1.75} />
           </View>
           <Text style={styles.trustColText}>Verified{'\n'}Astrologers</Text>
         </View>
@@ -505,7 +505,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
         <View style={styles.trustCol}>
           <View style={styles.trustIconCircle}>
-            <AppIcon name="shield" size={24} color="#111827" strokeWidth={1.75} />
+            <AppIcon name="shield" size={24} color="#2A211B" strokeWidth={1.75} />
           </View>
           <Text style={styles.trustColText}>Secure{'\n'}Payments</Text>
         </View>
@@ -513,20 +513,20 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
       {/* 8. Footer */}
       <View style={[styles.section, styles.footerBox]}>
-        <Text style={{ color: '#F97316', fontSize: 16, fontWeight: '800' }}>Sanatan Astro</Text>
+        <Text style={{ color: '#C8531A', fontSize: 16, fontWeight: '800' }}>Sanatan Astro</Text>
         <View style={styles.footerRow}>
-          <AppIcon name="mail" size={16} color="#6B7280" />
+          <AppIcon name="mail" size={16} color="#7A6B5E" />
           <Text style={styles.muted}>care@sanatanastro.ai</Text>
         </View>
         <View style={styles.footerRow}>
-          <AppIcon name="phone" size={16} color="#6B7280" />
+          <AppIcon name="phone" size={16} color="#7A6B5E" />
           <Text style={styles.muted}>+91 80 4568 1080 (24×7 Support)</Text>
         </View>
         <View style={styles.footerRow}>
-          <AppIcon name="mapPin" size={16} color="#6B7280" />
+          <AppIcon name="mapPin" size={16} color="#7A6B5E" />
           <Text style={styles.muted}>Dashashwamedh Marg, Varanasi & Bengaluru</Text>
         </View>
-        <Text style={{ color: '#374151', fontSize: 11, fontWeight: '600', marginTop: 4 }}>
+        <Text style={{ color: '#5B4E44', fontSize: 11, fontWeight: '600', marginTop: 4 }}>
           Follow: Instagram • YouTube • X • WhatsApp
         </Text>
       </View>
@@ -600,62 +600,62 @@ const styles = StyleSheet.create({
     gap: 10,
     ...shadows.card,
   },
-  promoTop: { color: '#E9D5FF', fontSize: 13, fontWeight: '600' },
+  promoTop: { color: '#D9C1CC', fontSize: 13, fontWeight: '600' },
   promoHighlightRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  redPill: { backgroundColor: '#DC2626', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },
+  redPill: { backgroundColor: '#B3341F', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },
   redPillText: { color: '#FFFFFF', fontSize: 16, fontWeight: '900' },
   promoExtra: { color: '#FFFFFF', fontSize: 18, fontWeight: '900' },
-  promoSub: { color: '#DDD6FE', fontSize: 11 },
+  promoSub: { color: '#D9C1CC', fontSize: 11 },
   claimBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FACC15',
+    backgroundColor: '#D9A72E',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 10,
     marginTop: 4,
   },
-  claimBtnText: { color: '#111827', fontSize: 12, fontWeight: '800' },
+  claimBtnText: { color: '#2A211B', fontSize: 12, fontWeight: '800' },
   promoRightIcon: { alignItems: 'center', gap: 4 },
-  limitedText: { color: '#C4B5FD', fontSize: 9 },
+  limitedText: { color: '#D9C1CC', fontSize: 9 },
   segment: {
     flexDirection: 'row',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     borderRadius: 10,
     padding: 3,
   },
   segBtn: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 8 },
-  segBtnActive: { backgroundColor: '#F97316' },
-  segText: { color: '#6B7280', fontSize: 11, fontWeight: '700' },
+  segBtnActive: { backgroundColor: '#C8531A' },
+  segText: { color: '#7A6B5E', fontSize: 11, fontWeight: '700' },
   segTextActive: { color: '#FFFFFF' },
-  filterLabel: { color: '#374151', fontSize: 11, fontWeight: '700' },
+  filterLabel: { color: '#5B4E44', fontSize: 11, fontWeight: '700' },
   filterPill: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
-  filterPillActive: { backgroundColor: '#F97316', borderColor: '#EA580C' },
-  filterPillGreen: { backgroundColor: '#16A34A', borderColor: '#15803D' },
-  filterPillText: { color: '#374151', fontSize: 11, fontWeight: '600' },
+  filterPillActive: { backgroundColor: '#C8531A', borderColor: '#C8531A' },
+  filterPillGreen: { backgroundColor: '#4A8A55', borderColor: '#3B6E45' },
+  filterPillText: { color: '#5B4E44', fontSize: 11, fontWeight: '600' },
   filterPillTextActive: { color: '#FFFFFF', fontWeight: '800' },
   emptyBox: {
     padding: 20,
     borderRadius: 16,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     alignItems: 'center',
     gap: 10,
   },
-  resetBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, backgroundColor: '#FFEDD5' },
-  resetText: { color: '#EA580C', fontSize: 12, fontWeight: '700' },
+  resetBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, backgroundColor: '#F8E4CF' },
+  resetText: { color: '#C8531A', fontSize: 12, fontWeight: '700' },
   astroCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     gap: 10,
     shadowColor: '#000',
@@ -668,7 +668,7 @@ const styles = StyleSheet.create({
     height: 60,
     borderRadius: 30,
     borderWidth: 2,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -677,24 +677,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 2,
     marginTop: -8,
-    backgroundColor: '#FACC15',
+    backgroundColor: '#D9A72E',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
   },
-  ratingBadgeText: { color: '#111827', fontSize: 10, fontWeight: '800' },
-  astroName: { color: '#F59E0B', fontSize: 15, fontWeight: '800' },
-  astroSub: { color: '#4B5563', fontSize: 12 },
-  priceText: { color: '#111827', fontSize: 13, fontWeight: '800', marginTop: 2 },
+  ratingBadgeText: { color: '#2A211B', fontSize: 10, fontWeight: '800' },
+  astroName: { color: '#C68A1E', fontSize: 15, fontWeight: '800' },
+  astroSub: { color: '#5B4E44', fontSize: 12 },
+  priceText: { color: '#2A211B', fontSize: 13, fontWeight: '800', marginTop: 2 },
   badgePill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
-  celebBadge: { backgroundColor: '#FEF3C7', borderWidth: 1, borderColor: '#F59E0B' },
-  vipBadge: { backgroundColor: '#F3E8FF', borderWidth: 1, borderColor: '#C084FC' },
-  badgePillText: { color: '#7E22CE', fontSize: 10, fontWeight: '800' },
+  celebBadge: { backgroundColor: '#F7EDD3', borderWidth: 1, borderColor: '#C68A1E' },
+  vipBadge: { backgroundColor: '#F1E5EA', borderWidth: 1, borderColor: '#D9C1CC' },
+  badgePillText: { color: '#6B3550', fontSize: 10, fontWeight: '800' },
   astroActions: {
     flexDirection: 'row',
     gap: 8,
     borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
+    borderTopColor: '#F2EADC',
     paddingTop: 10,
   },
   outlineBtn: {
@@ -702,10 +702,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
     alignItems: 'center',
   },
-  outlineBtnText: { color: '#374151', fontSize: 12, fontWeight: '700' },
+  outlineBtnText: { color: '#5B4E44', fontSize: 12, fontWeight: '700' },
   chatCtaBtn: {
     flex: 1.2,
     flexDirection: 'row',
@@ -737,56 +737,56 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pricePill: { backgroundColor: '#FFEDD5', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 99 },
-  pricePillText: { color: '#EA580C', fontSize: 11, fontWeight: '800' },
-  cardTitle: { color: '#111827', fontSize: 13, fontWeight: '700' },
-  orangeLink: { color: '#F97316', fontSize: 11, fontWeight: '800', marginTop: 4 },
+  pricePill: { backgroundColor: '#F8E4CF', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 99 },
+  pricePillText: { color: '#C8531A', fontSize: 11, fontWeight: '800' },
+  cardTitle: { color: '#2A211B', fontSize: 13, fontWeight: '700' },
+  orangeLink: { color: '#C8531A', fontSize: 11, fontWeight: '800', marginTop: 4 },
   reelCard: {
     width: 205,
     height: 280,
     borderRadius: 18,
-    backgroundColor: '#3B0764',
+    backgroundColor: '#3B1F1A',
     padding: 12,
     justifyContent: 'space-between',
   },
-  reelTopic: { color: '#FDE68A', fontSize: 10, fontWeight: '700' },
+  reelTopic: { color: '#EBD597', fontSize: 10, fontWeight: '700' },
   reelPlayBtn: {
     alignSelf: 'center',
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#FACC15',
+    backgroundColor: '#D9A72E',
     alignItems: 'center',
     justifyContent: 'center',
   },
   reelQuote: { color: '#FFFFFF', fontSize: 12, fontStyle: 'italic', lineHeight: 17 },
   mediaCard: {
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 12,
   },
   feedbackCard: {
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     borderRadius: 18,
     padding: 16,
     gap: 10,
   },
-  feedbackTitle: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  feedbackSub: { color: '#4B5563', fontSize: 12, marginTop: -4 },
+  feedbackTitle: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
+  feedbackSub: { color: '#5B4E44', fontSize: 12, marginTop: -4 },
   feedbackInput: {
     backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 12,
     minHeight: 110,
     fontSize: 13,
-    color: '#111827',
+    color: '#2A211B',
   },
-  feedbackSuccess: { color: '#15803D', fontSize: 12, fontWeight: '700', textAlign: 'center' },
+  feedbackSuccess: { color: '#3B6E45', fontSize: 12, fontWeight: '700', textAlign: 'center' },
   sendFeedbackBtn: {
     alignSelf: 'center',
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingHorizontal: 36,
     paddingVertical: 12,
     borderRadius: 999,
@@ -809,18 +809,18 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  trustColText: { color: '#111827', fontSize: 12, fontWeight: '600', textAlign: 'center' },
-  trustDivider: { width: 1, height: 64, backgroundColor: '#E5E7EB' },
+  trustColText: { color: '#2A211B', fontSize: 12, fontWeight: '600', textAlign: 'center' },
+  trustDivider: { width: 1, height: 64, backgroundColor: '#E8DECD' },
   footerBox: {
     marginHorizontal: 16,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     gap: 6,
   },

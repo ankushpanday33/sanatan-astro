@@ -54,8 +54,8 @@ const BLOGS = [
     title: 'Weekly Moon Sign Horoscope: 29th Nov – 5th Dec',
     author: 'Rishika',
     date: '28 Nov, 2026',
-    bg: '#FCE7F3',
-    accent: '#9D174D',
+    bg: '#F5E3E2',
+    accent: '#7E2C39',
     summary:
       'Moon transits through Leo and Virgo this week, bringing clarity in finances, creative breakthroughs, and calmer family conversations.',
   },
@@ -64,8 +64,8 @@ const BLOGS = [
     title: 'Jupiter Direct: 4 Rashis Set for Career Growth',
     author: 'Acharya Dev',
     date: '30 Nov, 2026',
-    bg: '#FEF3C7',
-    accent: '#92400E',
+    bg: '#F7EDD3',
+    accent: '#6E4614',
     summary:
       'As Guru gains strength, Aries, Leo, Sagittarius, and Pisces natives experience renewed momentum in promotions and higher studies.',
   },
@@ -251,10 +251,10 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
     bg: string;
     border: string;
   }[] = [
-    { id: 'vedic', label: 'Horoscope', icon: 'sun', iconColor: '#D97706', bg: '#FEF3C7', border: '#FDE68A' },
-    { id: 'panchang', label: 'Panchang', icon: 'calendar', iconColor: '#0284C7', bg: '#E0F2FE', border: '#BAE6FD' },
-    { id: 'tarot', label: 'Daily Tarot', icon: 'sparkles', iconColor: '#DB2777', bg: '#FCE7F3', border: '#FBCFE8' },
-    { id: 'quotes', label: 'Daily Quotes', icon: 'book', iconColor: '#16A34A', bg: '#DCFCE7', border: '#BBF7D0' },
+    { id: 'vedic', label: 'Horoscope', icon: 'sun', iconColor: '#B5761A', bg: '#F7EDD3', border: '#EBD597' },
+    { id: 'panchang', label: 'Panchang', icon: 'calendar', iconColor: '#245E6A', bg: '#E2EDEC', border: '#BCD5D3' },
+    { id: 'tarot', label: 'Daily Tarot', icon: 'sparkles', iconColor: '#A23B4A', bg: '#F5E3E2', border: '#E9C3C0' },
+    { id: 'quotes', label: 'Daily Quotes', icon: 'book', iconColor: '#4A8A55', bg: '#E7EFE1', border: '#C5D8BD' },
   ];
 
   const knowMoreCards: {
@@ -265,11 +265,11 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
     bg: string;
     border: string;
   }[] = [
-    { id: 'kundli', label: 'Kundli', icon: 'sun', iconColor: '#15803D', bg: '#DCFCE7', border: '#BBF7D0' },
-    { id: 'matchmaking', label: 'Match Making', icon: 'heart', iconColor: '#DB2777', bg: '#FCE7F3', border: '#FBCFE8' },
-    { id: 'love', label: 'Love Compatibility', icon: 'heartSolid', iconColor: '#0284C7', bg: '#E0F2FE', border: '#BAE6FD' },
-    { id: 'vaastu', label: 'Vaastu', icon: 'compass', iconColor: '#7C3AED', bg: '#EDE9FE', border: '#DDD6FE' },
-    { id: 'numerology', label: 'Numerology', icon: 'star', iconColor: '#EA580C', bg: '#FFEDD5', border: '#FED7AA' },
+    { id: 'kundli', label: 'Kundli', icon: 'sun', iconColor: '#3B6E45', bg: '#E7EFE1', border: '#C5D8BD' },
+    { id: 'matchmaking', label: 'Match Making', icon: 'heart', iconColor: '#A23B4A', bg: '#F5E3E2', border: '#E9C3C0' },
+    { id: 'love', label: 'Love Compatibility', icon: 'heartSolid', iconColor: '#245E6A', bg: '#E2EDEC', border: '#BCD5D3' },
+    { id: 'vaastu', label: 'Vaastu', icon: 'compass', iconColor: '#6B3550', bg: '#F1E5EA', border: '#D9C1CC' },
+    { id: 'numerology', label: 'Numerology', icon: 'star', iconColor: '#C8531A', bg: '#F8E4CF', border: '#EFC9A4' },
   ];
 
   const activeBlog = BLOGS.find((b) => b.id === selectedBlogId) ?? null;
@@ -323,7 +323,7 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
           <View style={styles.newRedBadge}>
             <Text style={styles.newRedText}>New</Text>
           </View>
-          <AppIcon name="compass" size={48} color="#065F46" strokeWidth={1.5} />
+          <AppIcon name="compass" size={48} color="#3B6E45" strokeWidth={1.5} />
         </View>
       </View>
 
@@ -341,7 +341,7 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
             <Text style={styles.creamBtnText}>Get Started →</Text>
           </TouchableOpacity>
         </View>
-        <AppIcon name="sparkles" size={48} color="#92400E" strokeWidth={1.5} />
+        <AppIcon name="sparkles" size={48} color="#6E4614" strokeWidth={1.5} />
       </View>
 
       {/* Know More About You */}
@@ -374,10 +374,10 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
         style={styles.festivalRowCard}
       >
         <View style={styles.festivalIconBox}>
-          <AppIcon name="calendar" size={20} color="#DC2626" />
+          <AppIcon name="calendar" size={20} color="#B3341F" />
         </View>
         <Text style={styles.festivalRowText}>Festivals List 2026</Text>
-        <AppIcon name="chevronRight" size={20} color="#374151" />
+        <AppIcon name="chevronRight" size={20} color="#5B4E44" />
       </TouchableOpacity>
 
       {/* Blogs Section */}
@@ -455,10 +455,10 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
               <Text style={styles.recAstroRate}>₹{astro.pricePerMin}/min</Text>
               <View style={styles.recAstroBtns}>
                 <View style={styles.recCircleBtn}>
-                  <AppIcon name="phone" size={16} color="#EA580C" />
+                  <AppIcon name="phone" size={16} color="#C8531A" />
                 </View>
                 <View style={styles.recCircleBtn}>
-                  <AppIcon name="chat" size={16} color="#EA580C" />
+                  <AppIcon name="chat" size={16} color="#C8531A" />
                 </View>
               </View>
             </TouchableOpacity>
@@ -479,8 +479,8 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
 
       {/* Bottom Recommendation CTA */}
       <View style={styles.recommendBox}>
-        <Text style={{ color: '#111827', fontSize: 14, fontWeight: '800' }}>
-          We <Text style={{ color: '#F59E0B' }}>Recommend</Text> Our Top
+        <Text style={{ color: '#2A211B', fontSize: 14, fontWeight: '800' }}>
+          We <Text style={{ color: '#C68A1E' }}>Recommend</Text> Our Top
           Acharyas For You
         </Text>
         <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -498,7 +498,7 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.canvas },
-  heading: { color: '#111827', fontSize: 17, fontWeight: '800' },
+  heading: { color: '#2A211B', fontSize: 17, fontWeight: '800' },
   rowBetween: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -515,24 +515,24 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   pastelLabel: {
-    color: '#111827',
+    color: '#2A211B',
     fontSize: 12,
     fontWeight: '700',
     textAlign: 'center',
   },
   mintBanner: {
-    backgroundColor: '#D1FAE5',
+    backgroundColor: '#E7EFE1',
     borderRadius: 18,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  mintTitle: { color: '#064E3B', fontSize: 18, fontWeight: '800' },
-  mintSub: { color: '#065F46', fontSize: 12 },
+  mintTitle: { color: '#2B5233', fontSize: 18, fontWeight: '800' },
+  mintSub: { color: '#3B6E45', fontSize: 12 },
   mintBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: '#14532D',
+    backgroundColor: '#2B5233',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
@@ -540,25 +540,25 @@ const styles = StyleSheet.create({
   },
   mintBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
   newRedBadge: {
-    backgroundColor: '#DC2626',
+    backgroundColor: '#B3341F',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
   },
   newRedText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
   creamBanner: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: '#F7EDD3',
     borderRadius: 18,
     padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  creamTitle: { color: '#78350F', fontSize: 18, fontWeight: '800' },
-  creamSub: { color: '#92400E', fontSize: 12 },
+  creamTitle: { color: '#6E4614', fontSize: 18, fontWeight: '800' },
+  creamSub: { color: '#6E4614', fontSize: 12 },
   creamBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: '#1F2937',
+    backgroundColor: '#2A211B',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
@@ -573,23 +573,23 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
   festivalIconBox: {
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#FEE2E2',
+    backgroundColor: '#F7E4DD',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  festivalRowText: { flex: 1, fontSize: 15, fontWeight: '700', color: '#111827' },
-  viewAllText: { fontSize: 13, fontWeight: '700', color: '#EA580C' },
+  festivalRowText: { flex: 1, fontSize: 15, fontWeight: '700', color: '#2A211B' },
+  viewAllText: { fontSize: 13, fontWeight: '700', color: '#C8531A' },
   blogCard: {
     width: 210,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     backgroundColor: '#FFFFFF',
     padding: 10,
     gap: 6,
@@ -601,23 +601,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   blogThumbText: { fontSize: 13, fontWeight: '800', lineHeight: 18 },
-  blogTitle: { fontSize: 13, fontWeight: '700', color: '#111827' },
-  blogMeta: { fontSize: 11, color: '#6B7280' },
+  blogTitle: { fontSize: 13, fontWeight: '700', color: '#2A211B' },
+  blogMeta: { fontSize: 11, color: '#7A6B5E' },
   blogReader: {
     borderRadius: 12,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1,
-    borderColor: '#FEF3C7',
+    borderColor: '#F7EDD3',
     padding: 12,
     gap: 4,
   },
-  blogReaderTitle: { fontSize: 14, fontWeight: '800', color: '#92400E' },
-  blogReaderBody: { fontSize: 13, color: '#374151', lineHeight: 19 },
+  blogReaderTitle: { fontSize: 14, fontWeight: '800', color: '#6E4614' },
+  blogReaderBody: { fontSize: 13, color: '#5B4E44', lineHeight: 19 },
   recAstroCard: {
     width: 126,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 10,
     alignItems: 'center',
     gap: 4,
@@ -627,13 +627,13 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
   },
   recAstroRatingPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: '#F7EDD3',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 10,
@@ -641,49 +641,49 @@ const styles = StyleSheet.create({
   recAstroRating: {
     fontSize: 11,
     fontWeight: '800',
-    color: '#B45309',
+    color: '#956019',
   },
-  recAstroName: { fontSize: 12.5, fontWeight: '800', color: '#111827' },
-  recAstroRate: { fontSize: 11, color: '#6B7280', fontWeight: '600' },
+  recAstroName: { fontSize: 12.5, fontWeight: '800', color: '#2A211B' },
+  recAstroRate: { fontSize: 11, color: '#7A6B5E', fontWeight: '600' },
   recAstroBtns: { flexDirection: 'row', gap: 10, marginTop: 4 },
   recCircleBtn: {
     width: 30,
     height: 30,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: '#FDBA74',
+    borderColor: '#E3A877',
     alignItems: 'center',
     justifyContent: 'center',
   },
   goldBanner: {
-    backgroundColor: '#FDE68A',
+    backgroundColor: '#EBD597',
     borderRadius: 14,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
-  goldSub: { fontSize: 11, fontWeight: '700', color: '#92400E' },
-  goldTitle: { fontSize: 14, fontWeight: '800', color: '#111827' },
+  goldSub: { fontSize: 11, fontWeight: '700', color: '#6E4614' },
+  goldTitle: { fontSize: 14, fontWeight: '800', color: '#2A211B' },
   goldBtn: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 18,
   },
-  goldBtnText: { fontSize: 12, fontWeight: '800', color: '#111827' },
+  goldBtnText: { fontSize: 12, fontWeight: '800', color: '#2A211B' },
   recommendBox: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: '#EBD597',
     padding: 16,
     gap: 12,
     alignItems: 'center',
   },
   orangeCta: {
     flex: 1,
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingVertical: 11,
     borderRadius: 10,
     alignItems: 'center',
@@ -691,25 +691,25 @@ const styles = StyleSheet.create({
   orangeCtaText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   quoteCard: {
     borderRadius: 16,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: '#EBD597',
     padding: 20,
     gap: 10,
   },
-  quoteMarks: { fontSize: 36, color: '#F59E0B', lineHeight: 36, fontWeight: '900' },
-  quoteBody: { fontSize: 15, lineHeight: 23, color: '#1F2937', fontWeight: '600' },
-  quoteAuthor: { fontSize: 13, fontWeight: '800', color: '#92400E' },
+  quoteMarks: { fontSize: 36, color: '#C68A1E', lineHeight: 36, fontWeight: '900' },
+  quoteBody: { fontSize: 15, lineHeight: 23, color: '#2A211B', fontWeight: '600' },
+  quoteAuthor: { fontSize: 13, fontWeight: '800', color: '#6E4614' },
   quoteTagPill: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FEF3C7',
+    backgroundColor: '#F7EDD3',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 14,
   },
-  quoteTagText: { fontSize: 12, fontWeight: '700', color: '#B45309' },
+  quoteTagText: { fontSize: 12, fontWeight: '700', color: '#956019' },
   orangeFullBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     borderRadius: 10,
     paddingVertical: 13,
     alignItems: 'center',
@@ -720,11 +720,11 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  numPillActive: { backgroundColor: '#F97316' },
-  numPillText: { fontSize: 16, fontWeight: '800', color: '#111827' },
-  numTitle: { fontSize: 18, fontWeight: '900', color: '#EA580C' },
+  numPillActive: { backgroundColor: '#C8531A' },
+  numPillText: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
+  numTitle: { fontSize: 18, fontWeight: '900', color: '#C8531A' },
 });

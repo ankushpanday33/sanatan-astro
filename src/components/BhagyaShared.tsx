@@ -28,19 +28,19 @@ export type BhagyaRoute =
 const PROMPTS = [
   {
     text: 'What changes are coming in my life?',
-    bg: '#0F766E',
+    bg: '#2F6B63',
   },
   {
     text: 'What does my partner feel for me?',
-    bg: '#991B1B',
+    bg: '#8E2A1A',
   },
   {
     text: 'Will this year bring profits or loss?',
-    bg: '#15803D',
+    bg: '#3B6E45',
   },
   {
     text: 'When will I get married?',
-    bg: '#BE123C',
+    bg: '#A23B4A',
   },
 ];
 
@@ -68,7 +68,7 @@ export const BhagyaHeader: React.FC<BhagyaHeaderProps> = ({
   return (
     <View style={styles.header}>
       <TouchableOpacity onPress={onBack} style={styles.backBtn} hitSlop={8}>
-        <AppIcon name="arrowLeft" size={24} color="#111827" />
+        <AppIcon name="arrowLeft" size={24} color="#2A211B" />
         <Text style={styles.headerTitle}>{title}</Text>
       </TouchableOpacity>
       {shareMessage !== undefined && (
@@ -183,13 +183,13 @@ const EXPLORE_ITEMS: {
   bg: string;
   border: string;
 }[] = [
-  { id: 'kundli', label: 'Kundli', icon: 'sun', color: '#15803D', bg: '#DCFCE7', border: '#BBF7D0' },
-  { id: 'matchmaking', label: 'Match Making', icon: 'heart', color: '#DB2777', bg: '#FCE7F3', border: '#FBCFE8' },
-  { id: 'vaastu', label: 'Vaastu', icon: 'compass', color: '#7C3AED', bg: '#EDE9FE', border: '#DDD6FE' },
-  { id: 'vedic', label: 'Horoscope', icon: 'sparkles', color: '#D97706', bg: '#FEF3C7', border: '#FDE68A' },
-  { id: 'panchang', label: 'Panchang', icon: 'calendar', color: '#0284C7', bg: '#E0F2FE', border: '#BAE6FD' },
-  { id: 'tarot', label: 'Daily Tarot', icon: 'eye', color: '#BE123C', bg: '#FFE4E6', border: '#FECDD3' },
-  { id: 'festivals', label: 'Festivals', icon: 'flame', color: '#EA580C', bg: '#FFEDD5', border: '#FED7AA' },
+  { id: 'kundli', label: 'Kundli', icon: 'sun', color: '#3B6E45', bg: '#E7EFE1', border: '#C5D8BD' },
+  { id: 'matchmaking', label: 'Match Making', icon: 'heart', color: '#A23B4A', bg: '#F5E3E2', border: '#E9C3C0' },
+  { id: 'vaastu', label: 'Vaastu', icon: 'compass', color: '#6B3550', bg: '#F1E5EA', border: '#D9C1CC' },
+  { id: 'vedic', label: 'Horoscope', icon: 'sparkles', color: '#B5761A', bg: '#F7EDD3', border: '#EBD597' },
+  { id: 'panchang', label: 'Panchang', icon: 'calendar', color: '#245E6A', bg: '#E2EDEC', border: '#BCD5D3' },
+  { id: 'tarot', label: 'Daily Tarot', icon: 'eye', color: '#A23B4A', bg: '#F5E3E2', border: '#E9C3C0' },
+  { id: 'festivals', label: 'Festivals', icon: 'flame', color: '#C8531A', bg: '#F8E4CF', border: '#EFC9A4' },
 ];
 
 export const ExploreMoreStrip: React.FC<ExploreMoreStripProps> = ({
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: '#F2EADC',
   },
   backBtn: {
     flexDirection: 'row',
@@ -243,13 +243,13 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#111827',
+    color: '#2A211B',
   },
   sharePill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#22C55E',
+    backgroundColor: '#4A8A55',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#111827',
+    color: '#2A211B',
   },
   liveItem: {
     alignItems: 'center',
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     height: 58,
     borderRadius: 29,
     borderWidth: 2,
-    borderColor: '#DC2626',
+    borderColor: '#B3341F',
     padding: 2,
     alignItems: 'center',
     justifyContent: 'center',
@@ -328,12 +328,12 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
   },
   liveBadge: {
     position: 'absolute',
     bottom: -4,
-    backgroundColor: '#DC2626',
+    backgroundColor: '#B3341F',
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 8,
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
   liveName: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#374151',
+    color: '#5B4E44',
   },
   exploreCard: {
     width: 96,
@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
   exploreLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#111827',
+    color: '#2A211B',
     textAlign: 'center',
   },
 });

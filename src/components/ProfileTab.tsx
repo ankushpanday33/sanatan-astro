@@ -32,7 +32,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       {/* User Card */}
       <View style={styles.userCard}>
         <View style={styles.avatar}>
-          <AppIcon name="user" size={24} color="#EA580C" />
+          <AppIcon name="user" size={24} color="#C8531A" />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.userName}>
@@ -51,7 +51,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       <View style={styles.card}>
         <View style={styles.rowBetween}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <AppIcon name="clock" size={20} color="#111827" />
+            <AppIcon name="clock" size={20} color="#2A211B" />
             <Text style={styles.cardTitle}>Buy Consultation Minutes</Text>
           </View>
           <Text style={styles.balance}>{minutesBalance} mins</Text>
@@ -73,7 +73,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       {/* Subscription Plans (Monthly / Quarterly / Yearly) */}
       <View style={styles.card}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <AppIcon name="crown" size={20} color="#F59E0B" />
+          <AppIcon name="crown" size={20} color="#C68A1E" />
           <Text style={styles.cardTitle}>Subscription Plans</Text>
         </View>
         {SUBSCRIPTION_PLANS.map((plan) => {
@@ -83,7 +83,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           return (
             <View key={plan.id} style={styles.planRow}>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: '#111827', fontSize: 13, fontWeight: '800' }}>
+                <Text style={{ color: '#2A211B', fontSize: 13, fontWeight: '800' }}>
                   {plan.name} ({plan.durationLabel})
                 </Text>
                 <Text style={styles.sub}>
@@ -94,7 +94,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               <TouchableOpacity
                 disabled={isCurrent}
                 onPress={() => onBuySubscription(plan)}
-                style={[styles.planBtn, isCurrent && { backgroundColor: '#15803D' }]}
+                style={[styles.planBtn, isCurrent && { backgroundColor: '#3B6E45' }]}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   {isCurrent && <AppIcon name="check" size={16} color="#FFFFFF" />}
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: radii.md,
-    backgroundColor: '#FFEDD5',
+    backgroundColor: '#F8E4CF',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   qPill: {
-    backgroundColor: '#FFEDD5',
+    backgroundColor: '#F8E4CF',
     color: colors.primaryHover,
     paddingHorizontal: 8,
     paddingVertical: 2,

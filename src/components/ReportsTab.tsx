@@ -90,7 +90,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
             style={styles.backIconBtn}
             accessibilityLabel="Back to reports"
           >
-            <AppIcon name="arrowLeft" size={20} color="#111827" />
+            <AppIcon name="arrowLeft" size={20} color="#2A211B" />
           </TouchableOpacity>
           <View style={{ flex: 1 }}>
             <Text style={styles.detailTopTitle}>Reports</Text>
@@ -111,14 +111,14 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           {/* Centered Arched Illustration + Preview Pill */}
           <View style={{ alignItems: 'center', gap: 10 }}>
             <View style={styles.heroArch}>
-              <AppIcon name="book" size={48} color="#EA580C" />
+              <AppIcon name="book" size={48} color="#C8531A" />
             </View>
 
             <TouchableOpacity
               onPress={() => setShowSamplePreview(true)}
               style={styles.samplePill}
             >
-              <AppIcon name="eye" size={16} color="#78350F" />
+              <AppIcon name="eye" size={16} color="#6E4614" />
               <Text style={styles.samplePillText}>Preview sample report</Text>
             </TouchableOpacity>
 
@@ -132,13 +132,13 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           {/* FIND ANSWERS TO Card */}
           <View style={styles.answersCard}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-              <AppIcon name="book" size={16} color="#111827" />
+              <AppIcon name="book" size={16} color="#2A211B" />
               <Text style={styles.kickerTitle}>FIND ANSWERS TO</Text>
             </View>
             {questions.map((q, idx) => (
               <View key={idx} style={styles.questionRow}>
                 <View style={styles.qMarkBox}>
-                  <AppIcon name="help" size={16} color="#D97706" />
+                  <AppIcon name="help" size={16} color="#B5761A" />
                 </View>
                 <Text style={styles.questionText}>{q}</Text>
               </View>
@@ -148,19 +148,19 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           {/* WHAT USERS FOUND IN THEIR REPORT */}
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <AppIcon name="chat" size={16} color="#111827" />
+              <AppIcon name="chat" size={16} color="#2A211B" />
               <Text style={styles.kickerTitle}>WHAT USERS FOUND IN THEIR REPORT</Text>
             </View>
             <View style={styles.testimonialCard}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <View style={styles.initialCircle}>
-                  <Text style={{ fontWeight: '800', color: '#4B5563' }}>N</Text>
+                  <Text style={{ fontWeight: '800', color: '#5B4E44' }}>N</Text>
                 </View>
                 <View>
-                  <Text style={{ fontSize: 14, fontWeight: '800', color: '#111827' }}>
+                  <Text style={{ fontSize: 14, fontWeight: '800', color: '#2A211B' }}>
                     Neha Kulkarni
                   </Text>
-                  <Text style={{ fontSize: 11, color: '#6B7280' }}>
+                  <Text style={{ fontSize: 11, color: '#7A6B5E' }}>
                     {selectedReport.category} • Pune, Maharashtra
                   </Text>
                 </View>
@@ -175,12 +175,12 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           {/* Users also bought */}
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <AppIcon name="reports" size={20} color="#B45309" />
+              <AppIcon name="reports" size={20} color="#956019" />
               <View>
-                <Text style={{ fontSize: 15, fontWeight: '800', color: '#111827' }}>
+                <Text style={{ fontSize: 15, fontWeight: '800', color: '#2A211B' }}>
                   Users also bought
                 </Text>
-                <Text style={{ fontSize: 11, color: '#6B7280' }}>
+                <Text style={{ fontSize: 11, color: '#7A6B5E' }}>
                   Customers who bought this report also liked
                 </Text>
               </View>
@@ -197,14 +197,14 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
                   style={styles.alsoBoughtCard}
                 >
                   <View style={styles.smallArch}>
-                    <AppIcon name="book" size={24} color="#EA580C" />
+                    <AppIcon name="book" size={24} color="#C8531A" />
                   </View>
                   <Text style={styles.alsoTitle} numberOfLines={2}>
                     {other.title}
                   </Text>
                   <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
                     <View style={styles.unlockChip}>
-                      <AppIcon name="lock" size={16} color="#4B5563" />
+                      <AppIcon name="lock" size={16} color="#5B4E44" />
                       <Text style={styles.unlockText}>₹{other.price}</Text>
                     </View>
                     <View style={styles.unlockChip}>
@@ -220,7 +220,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
         {/* Sticky Bottom Purchase Bar */}
         <View style={styles.stickyBar}>
           <View style={styles.trustStrip}>
-            <AppIcon name="check" size={16} color="#2563EB" />
+            <AppIcon name="check" size={16} color="#245E6A" />
             <Text style={styles.trustStripText}>41,227+ reports generated</Text>
           </View>
           <View style={styles.buyBarRow}>
@@ -236,7 +236,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               {freeReportCredits > 0 && (
                 <TouchableOpacity
                   onPress={() => onBuyReport(selectedReport, true)}
-                  style={[styles.buyNowGreen, { backgroundColor: '#F97316' }]}
+                  style={[styles.buyNowGreen, { backgroundColor: '#C8531A' }]}
                 >
                   <Text style={styles.buyNowText}>Claim FREE</Text>
                 </TouchableOpacity>
@@ -258,24 +258,24 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               <View style={styles.rowBetween}>
                 <Text style={styles.modalTitle}>Sample Report Preview</Text>
                 <TouchableOpacity onPress={() => setShowSamplePreview(false)}>
-                  <AppIcon name="close" size={20} color="#374151" />
+                  <AppIcon name="close" size={20} color="#5B4E44" />
                 </TouchableOpacity>
               </View>
               <Text style={styles.modalSub}>{selectedReport.title}</Text>
               <Text style={styles.modalBody}>{selectedReport.fullDesc}</Text>
               <View style={{ gap: 6 }}>
-                <Text style={{ fontWeight: '800', color: '#111827', fontSize: 12 }}>
+                <Text style={{ fontWeight: '800', color: '#2A211B', fontSize: 12 }}>
                   What’s Included ({selectedReport.pages} Pages PDF):
                 </Text>
                 {selectedReport.includes.map((inc) => (
                   <View key={inc} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <AppIcon name="check" size={16} color="#16A34A" />
-                    <Text style={{ color: '#374151', fontSize: 12 }}>{inc}</Text>
+                    <AppIcon name="check" size={16} color="#4A8A55" />
+                    <Text style={{ color: '#5B4E44', fontSize: 12 }}>{inc}</Text>
                   </View>
                 ))}
               </View>
               <View style={styles.sampleBox}>
-                <Text style={{ color: '#92400E', fontSize: 12, fontStyle: 'italic' }}>
+                <Text style={{ color: '#6E4614', fontSize: 12, fontStyle: 'italic' }}>
                   {selectedReport.sampleInsight}
                 </Text>
               </View>
@@ -322,7 +322,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
         >
           <View style={{ flexDirection: 'row', gap: 12 }}>
             <View style={styles.featuredThumb}>
-              <AppIcon name="sparkles" size={32} color="#D97706" />
+              <AppIcon name="sparkles" size={32} color="#B5761A" />
               <View style={styles.fromChartsBar}>
                 <Text style={styles.fromChartsText}>FROM CHARTS</Text>
               </View>
@@ -332,7 +332,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
                 <Text style={styles.cardHeading} numberOfLines={1}>
                   {featuredReport.title}
                 </Text>
-                <AppIcon name="chevronRight" size={16} color="#6B7280" />
+                <AppIcon name="chevronRight" size={16} color="#7A6B5E" />
               </View>
               <Text style={styles.metaLine}>Onetime • 20.3K+ orders</Text>
               <Text style={styles.subLine} numberOfLines={1}>
@@ -349,7 +349,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           </View>
 
           <View style={styles.chartNoteBar}>
-            <AppIcon name="sparkles" size={16} color="#B45309" />
+            <AppIcon name="sparkles" size={16} color="#956019" />
             <Text style={styles.chartNoteText}>Venus &amp; 7th House alignment active</Text>
           </View>
         </TouchableOpacity>
@@ -371,10 +371,10 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
                   <AppIcon
                     name={cat.icon}
                     size={24}
-                    color={active ? '#9A3412' : '#D97706'}
+                    color={active ? '#7F3414' : '#B5761A'}
                   />
                 </View>
-                <Text style={[styles.catLabel, active && { color: '#111827', fontWeight: '800' }]}>
+                <Text style={[styles.catLabel, active && { color: '#2A211B', fontWeight: '800' }]}>
                   {cat.label}
                 </Text>
               </TouchableOpacity>
@@ -387,7 +387,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
       {category === 'monthly' && (
         <View style={styles.subCard}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <AppIcon name="crown" size={16} color="#FACC15" />
+            <AppIcon name="crown" size={16} color="#D9A72E" />
             <Text style={styles.subBadge}>SANATAN PLUS SUBSCRIPTION</Text>
           </View>
           <Text style={styles.subTitle}>
@@ -402,7 +402,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
                   onPress={() => setSelectedPlanId(plan.id)}
                   style={[styles.planSegBtn, active && styles.planSegActive]}
                 >
-                  <Text style={[styles.planSegText, active && { color: '#111827' }]}>
+                  <Text style={[styles.planSegText, active && { color: '#2A211B' }]}>
                     {plan.name}
                   </Text>
                 </TouchableOpacity>
@@ -412,8 +412,8 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           <View style={styles.subFooter}>
             {activePlan ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <AppIcon name="check" size={16} color="#86EFAC" />
-                <Text style={{ color: '#86EFAC', fontSize: 13, fontWeight: '700' }}>
+                <AppIcon name="check" size={16} color="#C5D8BD" />
+                <Text style={{ color: '#C5D8BD', fontSize: 13, fontWeight: '700' }}>
                   {activePlan.toUpperCase()} Active • {freeReportCredits} Free Reports Left
                 </Text>
               </View>
@@ -421,9 +421,9 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               <View>
                 <Text style={styles.subPrice}>
                   ₹{subPrice}{' '}
-                  <Text style={{ color: '#DDD6FE', fontSize: 12 }}>/{selectedPlan.durationLabel}</Text>
+                  <Text style={{ color: '#D9C1CC', fontSize: 12 }}>/{selectedPlan.durationLabel}</Text>
                 </Text>
-                <Text style={{ color: '#86EFAC', fontSize: 10, fontWeight: '700' }}>
+                <Text style={{ color: '#C5D8BD', fontSize: 10, fontWeight: '700' }}>
                   {selectedPlan.id === 'monthly' && couponApplied
                     ? 'Astro20 applied (20% OFF)'
                     : selectedPlan.tag ?? 'Instant Activation'}
@@ -451,14 +451,14 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
             style={styles.reportRowCard}
           >
             <View style={styles.rowArchThumb}>
-              <AppIcon name="book" size={24} color="#EA580C" />
+              <AppIcon name="book" size={24} color="#C8531A" />
             </View>
             <View style={{ flex: 1, gap: 4 }}>
               <View style={styles.rowBetween}>
                 <Text style={styles.cardHeading} numberOfLines={1}>
                   {rep.title}
                 </Text>
-                <AppIcon name="chevronRight" size={16} color="#6B7280" />
+                <AppIcon name="chevronRight" size={16} color="#7A6B5E" />
               </View>
               <Text style={styles.metaLine}>Onetime • {rep.pages} Pages PDF</Text>
               <Text style={styles.subLine} numberOfLines={1}>
@@ -479,7 +479,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
       {/* Questions Packs */}
       <View style={{ gap: 10, marginTop: 4 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <AppIcon name="help" size={20} color="#111827" />
+          <AppIcon name="help" size={20} color="#2A211B" />
           <Text style={styles.sectionHeading}>Ask-an-Astrologer Question Packs</Text>
         </View>
         {QUESTION_PACKS.map((pack) => (
@@ -505,18 +505,18 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 const styles = StyleSheet.create({
   // List Screen (Warm Sandalwood/Parchment theme)
   listRoot: { flex: 1, backgroundColor: colors.canvas },
-  pageHeading: { color: '#111827', fontSize: 26, fontWeight: '900' },
+  pageHeading: { color: '#2A211B', fontSize: 26, fontWeight: '900' },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   creditPill: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E7EFE1',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
   },
-  creditPillText: { color: '#15803D', fontSize: 11, fontWeight: '800' },
-  kundliKicker: { color: '#4B5563', fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
-  greenDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#16A34A' },
-  personalizedTitle: { color: '#111827', fontSize: 18, fontWeight: '800' },
+  creditPillText: { color: '#3B6E45', fontSize: 11, fontWeight: '800' },
+  kundliKicker: { color: '#5B4E44', fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
+  greenDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#4A8A55' },
+  personalizedTitle: { color: '#2A211B', fontSize: 18, fontWeight: '800' },
   featuredCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
     width: 92,
     height: 104,
     borderRadius: 14,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: '#F7EDD3',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -546,24 +546,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   fromChartsText: { color: '#FFFFFF', fontSize: 9, fontWeight: '800', letterSpacing: 0.5 },
-  cardHeading: { color: '#111827', fontSize: 15, fontWeight: '800', flex: 1, marginRight: 6 },
-  metaLine: { color: '#6B7280', fontSize: 11, fontWeight: '600' },
-  subLine: { color: '#4B5563', fontSize: 12 },
-  priceBold: { color: '#111827', fontSize: 16, fontWeight: '900' },
-  strikeSmall: { color: '#9CA3AF', fontSize: 12, textDecorationLine: 'line-through' },
-  offPill: { backgroundColor: '#16A34A', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 99 },
+  cardHeading: { color: '#2A211B', fontSize: 15, fontWeight: '800', flex: 1, marginRight: 6 },
+  metaLine: { color: '#7A6B5E', fontSize: 11, fontWeight: '600' },
+  subLine: { color: '#5B4E44', fontSize: 12 },
+  priceBold: { color: '#2A211B', fontSize: 16, fontWeight: '900' },
+  strikeSmall: { color: '#A39484', fontSize: 12, textDecorationLine: 'line-through' },
+  offPill: { backgroundColor: '#4A8A55', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 99 },
   offPillText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
   chartNoteBar: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
-  chartNoteText: { color: '#374151', fontSize: 12, fontWeight: '600' },
-  sectionHeading: { color: '#111827', fontSize: 17, fontWeight: '800' },
+  chartNoteText: { color: '#5B4E44', fontSize: 12, fontWeight: '600' },
+  sectionHeading: { color: '#2A211B', fontSize: 17, fontWeight: '800' },
   catGrid: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
   catItem: { flex: 1, alignItems: 'center', gap: 6 },
   catTile: {
@@ -575,11 +575,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   catTileActive: {
-    backgroundColor: '#FDE68A',
+    backgroundColor: '#EBD597',
     borderWidth: 2,
-    borderColor: '#D97706',
+    borderColor: '#B5761A',
   },
-  catLabel: { color: '#4B5563', fontSize: 11, fontWeight: '600', textAlign: 'center' },
+  catLabel: { color: '#5B4E44', fontSize: 11, fontWeight: '600', textAlign: 'center' },
   reportRowCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
@@ -598,8 +598,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  subCard: { backgroundColor: '#2E1065', borderRadius: 18, padding: 16, gap: 10 },
-  subBadge: { color: '#FACC15', fontSize: 10, fontWeight: '800' },
+  subCard: { backgroundColor: '#3B1F1A', borderRadius: 18, padding: 16, gap: 10 },
+  subBadge: { color: '#D9A72E', fontSize: 10, fontWeight: '800' },
   subTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
   planSegment: {
     flexDirection: 'row',
@@ -608,8 +608,8 @@ const styles = StyleSheet.create({
     padding: 3,
   },
   planSegBtn: { flex: 1, paddingVertical: 6, borderRadius: 8, alignItems: 'center' },
-  planSegActive: { backgroundColor: '#FACC15' },
-  planSegText: { color: '#E9D5FF', fontSize: 12, fontWeight: '800' },
+  planSegActive: { backgroundColor: '#D9A72E' },
+  planSegText: { color: '#D9C1CC', fontSize: 12, fontWeight: '800' },
   subFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -618,9 +618,9 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: 'rgba(255,255,255,0.15)',
   },
-  subPrice: { color: '#FACC15', fontSize: 20, fontWeight: '800' },
-  subBtn: { backgroundColor: '#FACC15', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
-  subBtnText: { color: '#111827', fontWeight: '800', fontSize: 12 },
+  subPrice: { color: '#D9A72E', fontSize: 20, fontWeight: '800' },
+  subBtn: { backgroundColor: '#D9A72E', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
+  subBtnText: { color: '#2A211B', fontWeight: '800', fontSize: 12 },
   packCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
@@ -629,7 +629,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  packBuyBtn: { backgroundColor: '#F97316', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
+  packBuyBtn: { backgroundColor: '#C8531A', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
   packBuyText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
 
   // Detail Screen (References 1 & 2)
@@ -645,8 +645,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E5DEC9',
   },
   backIconBtn: { padding: 4 },
-  detailTopTitle: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  detailTopSub: { color: '#6B7280', fontSize: 11 },
+  detailTopTitle: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
+  detailTopSub: { color: '#7A6B5E', fontSize: 11 },
   previewPillBtn: {
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -655,7 +655,7 @@ const styles = StyleSheet.create({
     borderColor: '#D6C7B2',
     backgroundColor: '#FAF5EE',
   },
-  previewPillText: { color: '#78350F', fontSize: 12, fontWeight: '700' },
+  previewPillText: { color: '#6E4614', fontSize: 12, fontWeight: '700' },
   heroArch: {
     width: 150,
     height: 150,
@@ -680,27 +680,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#D6C7B2',
   },
-  samplePillText: { color: '#78350F', fontSize: 12, fontWeight: '700' },
-  detailReportTitle: { color: '#111827', fontSize: 22, fontWeight: '900', textAlign: 'center' },
-  detailReportSub: { color: '#4B5563', fontSize: 13, textAlign: 'center' },
-  availLang: { color: '#4B5563', fontSize: 12 },
+  samplePillText: { color: '#6E4614', fontSize: 12, fontWeight: '700' },
+  detailReportTitle: { color: '#2A211B', fontSize: 22, fontWeight: '900', textAlign: 'center' },
+  detailReportSub: { color: '#5B4E44', fontSize: 13, textAlign: 'center' },
+  availLang: { color: '#5B4E44', fontSize: 12 },
   answersCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 16,
     gap: 12,
   },
-  kickerTitle: { color: '#1F2937', fontSize: 12, fontWeight: '800', letterSpacing: 0.6 },
+  kickerTitle: { color: '#2A211B', fontSize: 12, fontWeight: '800', letterSpacing: 0.6 },
   questionRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   qMarkBox: {
     width: 28,
     height: 28,
     borderRadius: 8,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: '#F7EDD3',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  questionText: { flex: 1, color: '#1F2937', fontSize: 13, lineHeight: 19, fontWeight: '500' },
+  questionText: { flex: 1, color: '#2A211B', fontSize: 13, lineHeight: 19, fontWeight: '500' },
   testimonialCard: {
     backgroundColor: '#EAE0CE',
     borderRadius: 18,
@@ -717,7 +717,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  quoteText: { color: '#1F2937', fontSize: 13, fontStyle: 'italic', lineHeight: 20 },
+  quoteText: { color: '#2A211B', fontSize: 13, fontStyle: 'italic', lineHeight: 20 },
   quoteTag: {
     alignSelf: 'flex-start',
     backgroundColor: '#DCCEB8',
@@ -725,7 +725,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 99,
   },
-  quoteTagText: { color: '#78350F', fontSize: 10, fontWeight: '800' },
+  quoteTagText: { color: '#6E4614', fontSize: 10, fontWeight: '800' },
   alsoBoughtCard: {
     width: 155,
     backgroundColor: '#FFFFFF',
@@ -743,17 +743,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  alsoTitle: { color: '#111827', fontSize: 12, fontWeight: '800', minHeight: 32 },
+  alsoTitle: { color: '#2A211B', fontSize: 12, fontWeight: '800', minHeight: 32 },
   unlockChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 6,
   },
-  unlockText: { color: '#374151', fontSize: 10, fontWeight: '700' },
+  unlockText: { color: '#5B4E44', fontSize: 10, fontWeight: '700' },
   stickyBar: {
     position: 'absolute',
     bottom: 0,
@@ -773,21 +773,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  trustStripText: { color: '#2563EB', fontSize: 12, fontWeight: '700' },
+  trustStripText: { color: '#245E6A', fontSize: 12, fontWeight: '700' },
   buyBarRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   discountBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#16A34A',
+    backgroundColor: '#4A8A55',
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 6,
   },
   discountText: { color: '#FFFFFF', fontSize: 9, fontWeight: '800' },
-  stickyPrice: { color: '#111827', fontSize: 22, fontWeight: '900' },
-  stickyStrike: { color: '#6B7280', fontSize: 11, textDecorationLine: 'line-through' },
+  stickyPrice: { color: '#2A211B', fontSize: 22, fontWeight: '900' },
+  stickyStrike: { color: '#7A6B5E', fontSize: 11, textDecorationLine: 'line-through' },
   buyNowGreen: {
     flex: 1,
-    backgroundColor: '#15803D',
+    backgroundColor: '#3B6E45',
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: 'center',
@@ -806,8 +806,8 @@ const styles = StyleSheet.create({
     padding: 18,
     gap: 12,
   },
-  modalTitle: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  modalSub: { color: '#EA580C', fontSize: 13, fontWeight: '700' },
-  modalBody: { color: '#374151', fontSize: 13, lineHeight: 19 },
-  sampleBox: { backgroundColor: '#FEF3C7', padding: 12, borderRadius: 12 },
+  modalTitle: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
+  modalSub: { color: '#C8531A', fontSize: 13, fontWeight: '700' },
+  modalBody: { color: '#5B4E44', fontSize: 13, lineHeight: 19 },
+  sampleBox: { backgroundColor: '#F7EDD3', padding: 12, borderRadius: 12 },
 });

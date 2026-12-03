@@ -65,6 +65,7 @@ export const SurfaceCard: React.FC<SurfaceCardProps> = ({ style, children }) => 
 interface SectionHeaderProps {
   title: string;
   subtitle?: string;
+  eyebrow?: string;
   actionLabel?: string;
   onAction?: () => void;
 }
@@ -72,11 +73,13 @@ interface SectionHeaderProps {
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
   subtitle,
+  eyebrow,
   actionLabel,
   onAction,
 }) => (
   <View style={styles.sectionHeader}>
     <View style={{ flex: 1, gap: 2 }}>
+      {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
       <Text style={styles.sectionTitle}>{title}</Text>
       {subtitle ? <Text style={styles.sectionSub}>{subtitle}</Text> : null}
     </View>
@@ -152,9 +155,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   onAction,
 }) => (
   <View style={styles.emptyBox}>
-    <View style={styles.emptyIconCircle}>
-      <AppIcon name={icon} size={24} color={colors.primary} />
-    </View>
+    <AppIcon name={icon} size={24} color={colors.gold} strokeWidth={1.4} />
     <Text style={styles.emptyTitle}>{title}</Text>
     <Text style={styles.emptyDesc}>{description}</Text>
     {actionLabel && onAction ? (
@@ -183,6 +184,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.sm,
   },
+  eyebrow: {
+    ...typography.eyebrow,
+    color: colors.gold,
+  },
   sectionTitle: {
     ...typography.h2,
     color: colors.ink,
@@ -193,8 +198,9 @@ const styles = StyleSheet.create({
   },
   actionText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     color: colors.primary,
+    textDecorationLine: 'underline',
   },
   btn: {
     minHeight: 44,
@@ -207,32 +213,20 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   btnText: {
-    fontSize: 13.5,
-    fontWeight: '700',
-    letterSpacing: 0.1,
+    fontSize: 14,
+    fontWeight: '600',
   },
   emptyBox: {
-    backgroundColor: colors.surface,
     borderRadius: radii.md,
     borderWidth: 1,
+    borderStyle: 'dashed',
     borderColor: colors.border,
     padding: spacing.xxl,
     alignItems: 'center',
     gap: spacing.sm,
   },
-  emptyIconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: colors.primarySoft,
-    borderWidth: 1,
-    borderColor: colors.primaryBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xs,
-  },
   emptyTitle: {
-    ...typography.h3,
+    ...typography.h2,
     color: colors.ink,
     textAlign: 'center',
   },

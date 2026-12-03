@@ -73,7 +73,7 @@ export const PanchangDetail: React.FC<PanchangDetailProps> = ({
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Text style={styles.todayHeading}>{dateMeta.label}</Text>
-              <AppIcon name="chevronDown" size={16} color="#111827" />
+              <AppIcon name="chevronDown" size={16} color="#2A211B" />
             </View>
             <Text style={styles.dateSub}>{dateMeta.full}</Text>
           </TouchableOpacity>
@@ -83,7 +83,7 @@ export const PanchangDetail: React.FC<PanchangDetailProps> = ({
             style={styles.cityPill}
           >
             <Text style={styles.cityText}>{city.name}</Text>
-            <AppIcon name="chevronDown" size={16} color="#374151" />
+            <AppIcon name="chevronDown" size={16} color="#5B4E44" />
           </TouchableOpacity>
         </View>
 
@@ -123,7 +123,7 @@ export const PanchangDetail: React.FC<PanchangDetailProps> = ({
             { label: 'Moonset', time: '01:08 PM', icon: 'planet' as const },
           ].map((item) => (
             <View key={item.label} style={styles.sunMoonCell}>
-              <AppIcon name={item.icon} size={24} color="#D97706" />
+              <AppIcon name={item.icon} size={24} color="#B5761A" />
               <Text style={styles.sunMoonLabel}>{item.label}</Text>
               <Text style={styles.sunMoonTime}>{item.time}</Text>
             </View>
@@ -134,19 +134,19 @@ export const PanchangDetail: React.FC<PanchangDetailProps> = ({
         <View style={{ gap: 10 }}>
           <Text style={styles.sectionTitle}>Auspicious/ Inauspicious Time</Text>
           <View style={styles.timeGrid}>
-            <View style={[styles.timeCard, { backgroundColor: '#E0F2FE' }]}>
+            <View style={[styles.timeCard, { backgroundColor: '#E2EDEC' }]}>
               <Text style={styles.timeTitle}>Abhijeet Muhurat</Text>
               <Text style={styles.timeValue}>{panchang.abhijit}</Text>
             </View>
-            <View style={[styles.timeCard, { backgroundColor: '#FEF3C7' }]}>
+            <View style={[styles.timeCard, { backgroundColor: '#F7EDD3' }]}>
               <Text style={styles.timeTitle}>GuliKaal</Text>
               <Text style={styles.timeValue}>10:52 AM - 12:10 PM</Text>
             </View>
-            <View style={[styles.timeCard, { backgroundColor: '#FFE4E6' }]}>
+            <View style={[styles.timeCard, { backgroundColor: '#F5E3E2' }]}>
               <Text style={styles.timeTitle}>Rahukaal</Text>
               <Text style={styles.timeValue}>{panchang.rahuKaal}</Text>
             </View>
-            <View style={[styles.timeCard, { backgroundColor: '#EDE9FE' }]}>
+            <View style={[styles.timeCard, { backgroundColor: '#F1E5EA' }]}>
               <Text style={styles.timeTitle}>Yamghant kaal</Text>
               <Text style={styles.timeValue}>08:15 AM - 09:34 AM</Text>
             </View>
@@ -229,43 +229,43 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  todayHeading: { fontSize: 16, fontWeight: '800', color: '#111827' },
-  dateSub: { fontSize: 12, color: '#6B7280' },
+  todayHeading: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
+  dateSub: { fontSize: 12, color: '#7A6B5E' },
   cityPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     borderWidth: 1,
-    borderColor: '#FDE68A',
-    backgroundColor: '#FFFBEB',
+    borderColor: '#EBD597',
+    backgroundColor: '#F7EDD3',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 10,
   },
-  cityText: { fontSize: 13, fontWeight: '700', color: '#111827' },
+  cityText: { fontSize: 13, fontWeight: '700', color: '#2A211B' },
   dateChipRow: { flexDirection: 'row', gap: 8 },
   dateChip: {
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 16,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
   },
-  dateChipActive: { backgroundColor: '#F97316' },
-  dateChipText: { fontSize: 12, fontWeight: '700', color: '#374151' },
+  dateChipActive: { backgroundColor: '#C8531A' },
+  dateChipText: { fontSize: 12, fontWeight: '700', color: '#5B4E44' },
   sunMoonGrid: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 12,
     paddingHorizontal: 8,
     borderRadius: 14,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1,
-    borderColor: '#FEF3C7',
+    borderColor: '#F7EDD3',
   },
   sunMoonCell: { flex: 1, alignItems: 'center', gap: 4 },
-  sunMoonLabel: { fontSize: 11, fontWeight: '600', color: '#6B7280' },
-  sunMoonTime: { fontSize: 12, fontWeight: '800', color: '#111827' },
-  sectionTitle: { fontSize: 16, fontWeight: '800', color: '#111827' },
+  sunMoonLabel: { fontSize: 11, fontWeight: '600', color: '#7A6B5E' },
+  sunMoonTime: { fontSize: 12, fontWeight: '800', color: '#2A211B' },
+  sectionTitle: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
   timeGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -277,40 +277,40 @@ const styles = StyleSheet.create({
     padding: 12,
     gap: 4,
   },
-  timeTitle: { fontSize: 13, fontWeight: '800', color: '#111827' },
-  timeValue: { fontSize: 12, fontWeight: '600', color: '#374151' },
+  timeTitle: { fontSize: 13, fontWeight: '800', color: '#2A211B' },
+  timeValue: { fontSize: 12, fontWeight: '600', color: '#5B4E44' },
   panchangBox: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    backgroundColor: '#F9FAFB',
+    borderColor: '#E8DECD',
+    backgroundColor: '#FAF5EC',
     overflow: 'hidden',
   },
   panchangTop: {
     padding: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    borderBottomColor: '#E8DECD',
     gap: 4,
   },
-  panchangLabel: { fontSize: 11, color: '#6B7280', fontWeight: '600' },
-  panchangVal: { fontSize: 13, color: '#111827', fontWeight: '800' },
+  panchangLabel: { fontSize: 11, color: '#7A6B5E', fontWeight: '600' },
+  panchangVal: { fontSize: 13, color: '#2A211B', fontWeight: '800' },
   panchangBottomRow: { flexDirection: 'row' },
   panchangSubCell: { flex: 1, padding: 12, gap: 4 },
-  panchangSubVal: { fontSize: 12, color: '#111827', fontWeight: '800' },
+  panchangSubVal: { fontSize: 12, color: '#2A211B', fontWeight: '800' },
   cellDivider: {
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
   tableBox: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     backgroundColor: '#FFFFFF',
     overflow: 'hidden',
   },
   tableRow: { flexDirection: 'row' },
   tableCell: { flex: 1, padding: 12, gap: 4 },
-  cellLeftBorder: { borderLeftWidth: 1, borderLeftColor: '#E5E7EB' },
-  rowTopBorder: { borderTopWidth: 1, borderTopColor: '#E5E7EB' },
+  cellLeftBorder: { borderLeftWidth: 1, borderLeftColor: '#E8DECD' },
+  rowTopBorder: { borderTopWidth: 1, borderTopColor: '#E8DECD' },
 });

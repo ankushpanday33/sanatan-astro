@@ -110,7 +110,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={name}
               onChangeText={setName}
               placeholder="Enter full name"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -120,7 +120,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={dob}
               onChangeText={setDob}
               placeholder="DD MMM YYYY"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -130,7 +130,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={tob}
               onChangeText={setTob}
               placeholder="HH:MM AM/PM"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -140,7 +140,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={place}
               onChangeText={setPlace}
               placeholder="City, State, Country"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -195,7 +195,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
                   }
                   hitSlop={10}
                 >
-                  <AppIcon name="trash" size={16} color="#9CA3AF" />
+                  <AppIcon name="trash" size={16} color="#A39484" />
                 </TouchableOpacity>
               </TouchableOpacity>
             ))
@@ -264,7 +264,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
                   <Text
                     style={[
                       styles.statusCircleText,
-                      activeProfile.manglik && { color: '#B45309' },
+                      activeProfile.manglik && { color: '#956019' },
                     ]}
                   >
                     {activeProfile.manglik ? 'Yes' : 'No'}
@@ -427,10 +427,10 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
                 <Text style={styles.astroRate}>₹{astro.pricePerMin}/min</Text>
                 <View style={styles.astroActions}>
                   <View style={styles.astroIconBtn}>
-                    <AppIcon name="phone" size={16} color="#EA580C" />
+                    <AppIcon name="phone" size={16} color="#C8531A" />
                   </View>
                   <View style={styles.astroIconBtn}>
-                    <AppIcon name="chat" size={16} color="#EA580C" />
+                    <AppIcon name="chat" size={16} color="#C8531A" />
                   </View>
                 </View>
               </TouchableOpacity>
@@ -446,33 +446,33 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
-  recentTitle: { fontSize: 15, fontWeight: '800', color: '#111827' },
+  recentTitle: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
   emptyBox: {
     padding: 20,
     borderRadius: 12,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     alignItems: 'center',
   },
-  emptyText: { fontSize: 13, color: '#6B7280', textAlign: 'center' },
+  emptyText: { fontSize: 13, color: '#7A6B5E', textAlign: 'center' },
   profileCard: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     backgroundColor: '#FFFFFF',
   },
-  profileName: { fontSize: 15, fontWeight: '800', color: '#111827' },
-  profileMeta: { fontSize: 12, color: '#6B7280' },
+  profileName: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
+  profileMeta: { fontSize: 12, color: '#7A6B5E' },
   stickyFooter: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
+    borderTopColor: '#F2EADC',
     backgroundColor: '#FFFFFF',
   },
   orangeFooterBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: 'center',
@@ -484,27 +484,27 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
   fieldGroup: { gap: 6 },
-  fieldLabel: { fontSize: 13, fontWeight: '700', color: '#374151' },
+  fieldLabel: { fontSize: 13, fontWeight: '700', color: '#5B4E44' },
   input: {
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#111827',
+    color: '#2A211B',
     backgroundColor: '#FFFFFF',
   },
-  tabRow: { gap: 18, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
+  tabRow: { gap: 18, borderBottomWidth: 1, borderBottomColor: '#E8DECD' },
   tabBtn: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  tabBtnActive: { borderBottomColor: '#F97316' },
-  tabText: { fontSize: 14, fontWeight: '600', color: '#6B7280' },
-  tabTextActive: { color: '#EA580C', fontWeight: '800' },
-  analysisHeading: { fontSize: 15, fontWeight: '800', color: '#111827' },
+  tabBtnActive: { borderBottomColor: '#C8531A' },
+  tabText: { fontSize: 14, fontWeight: '600', color: '#7A6B5E' },
+  tabTextActive: { color: '#C8531A', fontWeight: '800' },
+  analysisHeading: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
   doshaCard: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     gap: 10,
     backgroundColor: '#FFFFFF',
@@ -515,32 +515,32 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     borderWidth: 2,
-    borderColor: '#86EFAC',
-    backgroundColor: '#F0FDF4',
+    borderColor: '#C5D8BD',
+    backgroundColor: '#E7EFE1',
     alignItems: 'center',
     justifyContent: 'center',
   },
   statusCircleWarn: {
-    borderColor: '#FCD34D',
-    backgroundColor: '#FFFBEB',
+    borderColor: '#D9B45A',
+    backgroundColor: '#F7EDD3',
   },
-  statusCircleText: { fontSize: 13, fontWeight: '800', color: '#15803D' },
-  doshaLead: { flex: 1, fontSize: 13, fontWeight: '600', color: '#111827', lineHeight: 19 },
-  doshaSub: { fontSize: 12.5, color: '#6B7280', lineHeight: 18 },
+  statusCircleText: { fontSize: 13, fontWeight: '800', color: '#3B6E45' },
+  doshaLead: { flex: 1, fontSize: 13, fontWeight: '600', color: '#2A211B', lineHeight: 19 },
+  doshaSub: { fontSize: 12.5, color: '#7A6B5E', lineHeight: 18 },
   insightBox: {
     borderRadius: 12,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1,
-    borderColor: '#FEF3C7',
+    borderColor: '#F7EDD3',
     padding: 14,
     gap: 6,
   },
-  insightTitle: { fontSize: 14, fontWeight: '800', color: '#92400E' },
-  insightBody: { fontSize: 13, color: '#374151', lineHeight: 19 },
+  insightTitle: { fontSize: 14, fontWeight: '800', color: '#6E4614' },
+  insightBody: { fontSize: 13, color: '#5B4E44', lineHeight: 19 },
   tableBox: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     overflow: 'hidden',
   },
   kvRow: {
@@ -549,18 +549,18 @@ const styles = StyleSheet.create({
     padding: 12,
     gap: 12,
   },
-  kvRowBorder: { borderTopWidth: 1, borderTopColor: '#F3F4F6' },
-  kvKey: { fontSize: 13, fontWeight: '600', color: '#6B7280' },
-  kvVal: { fontSize: 13, fontWeight: '700', color: '#111827', textAlign: 'right', flex: 1 },
+  kvRowBorder: { borderTopWidth: 1, borderTopColor: '#F2EADC' },
+  kvKey: { fontSize: 13, fontWeight: '600', color: '#7A6B5E' },
+  kvVal: { fontSize: 13, fontWeight: '700', color: '#2A211B', textAlign: 'right', flex: 1 },
   chartCard: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#FDBA74',
-    backgroundColor: '#FFF7ED',
+    borderColor: '#E3A877',
+    backgroundColor: '#FBEFE2',
     padding: 14,
     gap: 12,
   },
-  chartTitle: { fontSize: 14, fontWeight: '800', color: '#9A3412' },
+  chartTitle: { fontSize: 14, fontWeight: '800', color: '#7F3414' },
   houseGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   houseCell: {
     width: '48%',
@@ -568,31 +568,31 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     borderWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: '#EFC9A4',
     gap: 2,
   },
-  houseNum: { fontSize: 11, fontWeight: '700', color: '#EA580C' },
-  housePlanets: { fontSize: 13, fontWeight: '700', color: '#111827' },
+  houseNum: { fontSize: 11, fontWeight: '700', color: '#C8531A' },
+  housePlanets: { fontSize: 13, fontWeight: '700', color: '#2A211B' },
   astroCard: {
     width: 122,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 10,
     alignItems: 'center',
     gap: 4,
     backgroundColor: '#FFFFFF',
   },
-  astroAvatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#F3F4F6' },
-  astroName: { fontSize: 12, fontWeight: '700', color: '#111827' },
-  astroRate: { fontSize: 11, fontWeight: '600', color: '#6B7280' },
+  astroAvatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#F2EADC' },
+  astroName: { fontSize: 12, fontWeight: '700', color: '#2A211B' },
+  astroRate: { fontSize: 11, fontWeight: '600', color: '#7A6B5E' },
   astroActions: { flexDirection: 'row', gap: 10, marginTop: 4 },
   astroIconBtn: {
     width: 28,
     height: 28,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#FDBA74',
+    borderColor: '#E3A877',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -44,29 +44,29 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
     {
       title: 'Love',
       icon: 'heartSolid' as const,
-      color: '#E11D48',
-      bg: '#FFE4E6',
+      color: '#A23B4A',
+      bg: '#F5E3E2',
       body: `${activeRashi.love} Planetary alignment ${timeframeSuffix[timeframe]} supports heartfelt honesty and deeper emotional trust.`,
     },
     {
       title: 'Emotions',
       icon: 'sparkles' as const,
-      color: '#0284C7',
-      bg: '#E0F2FE',
+      color: '#245E6A',
+      bg: '#E2EDEC',
       body: `Moon & ${activeRashi.ruler} encourage calm, steady reflection ${timeframeSuffix[timeframe]}. Keep a grounded evening routine and chant "${activeRashi.mantra}" for inner clarity.`,
     },
     {
       title: 'Travel',
       icon: 'compass' as const,
-      color: '#0D9488',
-      bg: '#CCFBF1',
+      color: '#2F6B63',
+      bg: '#DDECE8',
       body: `Short journeys or purposeful planning ${timeframeSuffix[timeframe]} bring fresh momentum. North and East directions favour productive meetings.`,
     },
     {
       title: 'Career & Finance',
       icon: 'star' as const,
-      color: '#D97706',
-      bg: '#FEF3C7',
+      color: '#B5761A',
+      bg: '#F7EDD3',
       body: `${activeRashi.vedic} Stay consistent with long-term goals ${timeframeSuffix[timeframe]}.`,
     },
   ];
@@ -93,14 +93,14 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
       <View style={styles.topBar}>
         {onBack && (
           <TouchableOpacity onPress={onBack} style={styles.backBtn} accessibilityLabel="Back">
-            <AppIcon name="arrowLeft" size={20} color="#111827" />
+            <AppIcon name="arrowLeft" size={20} color="#2A211B" />
           </TouchableOpacity>
         )}
         <Text style={styles.topTitle}>
           {initialFocus === 'love' ? 'Love Horoscope' : 'Horoscope'}
         </Text>
         <TouchableOpacity onPress={handleShare} style={styles.shareBtn}>
-          <AppIcon name="send" size={16} color="#16A34A" />
+          <AppIcon name="send" size={16} color="#4A8A55" />
           <Text style={styles.shareText}>Share</Text>
         </TouchableOpacity>
       </View>
@@ -171,8 +171,8 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
             <View style={styles.luckyCol}>
               <Text style={styles.luckyLabel}>Colours</Text>
               <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
-                <View style={[styles.colorDot, { backgroundColor: '#16A34A' }]} />
-                <View style={[styles.colorDot, { backgroundColor: '#F59E0B' }]} />
+                <View style={[styles.colorDot, { backgroundColor: '#4A8A55' }]} />
+                <View style={[styles.colorDot, { backgroundColor: '#C68A1E' }]} />
               </View>
               <Text style={styles.luckySub}>{activeRashi.luckyColor}</Text>
             </View>
@@ -232,8 +232,8 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
           <Text style={styles.sectionTitle}>Tips for you</Text>
           <View style={styles.tipsCard}>
             <View style={styles.tipItem}>
-              <View style={[styles.tipIcon, { backgroundColor: '#FEF3C7' }]}>
-                <AppIcon name="sun" size={16} color="#D97706" />
+              <View style={[styles.tipIcon, { backgroundColor: '#F7EDD3' }]}>
+                <AppIcon name="sun" size={16} color="#B5761A" />
               </View>
               <View style={{ flex: 1, gap: 3 }}>
                 <Text style={styles.tipTitle}>Cosmic Tip</Text>
@@ -245,8 +245,8 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
             </View>
 
             <View style={styles.tipItem}>
-              <View style={[styles.tipIcon, { backgroundColor: '#FFE4E6' }]}>
-                <AppIcon name="user" size={16} color="#E11D48" />
+              <View style={[styles.tipIcon, { backgroundColor: '#F5E3E2' }]}>
+                <AppIcon name="user" size={16} color="#A23B4A" />
               </View>
               <View style={{ flex: 1, gap: 3 }}>
                 <Text style={styles.tipTitle}>Tips for Singles</Text>
@@ -258,8 +258,8 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
             </View>
 
             <View style={styles.tipItem}>
-              <View style={[styles.tipIcon, { backgroundColor: '#DCFCE7' }]}>
-                <AppIcon name="heart" size={16} color="#16A34A" />
+              <View style={[styles.tipIcon, { backgroundColor: '#E7EFE1' }]}>
+                <AppIcon name="heart" size={16} color="#4A8A55" />
               </View>
               <View style={{ flex: 1, gap: 3 }}>
                 <Text style={styles.tipTitle}>Tips for Couples</Text>
@@ -283,7 +283,7 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
               <AppIcon
                 name="check"
                 size={16}
-                color={usefulVote === 'up' ? '#FFFFFF' : '#4B5563'}
+                color={usefulVote === 'up' ? '#FFFFFF' : '#5B4E44'}
               />
               <Text style={[styles.voteText, usefulVote === 'up' && { color: '#FFFFFF' }]}>
                 Yes
@@ -296,7 +296,7 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
               <AppIcon
                 name="close"
                 size={16}
-                color={usefulVote === 'down' ? '#FFFFFF' : '#4B5563'}
+                color={usefulVote === 'down' ? '#FFFFFF' : '#5B4E44'}
               />
               <Text style={[styles.voteText, usefulVote === 'down' && { color: '#FFFFFF' }]}>
                 No
@@ -345,10 +345,10 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
               contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}
             >
               {[
-                { id: 'tarot' as const, label: 'Daily Tarot', icon: 'sparkles' as const, bg: '#FCE7F3', color: '#DB2777' },
-                { id: 'panchang' as const, label: 'Panchang', icon: 'calendar' as const, bg: '#E0F2FE', color: '#0284C7' },
-                { id: 'vaastu' as const, label: 'Vaastu', icon: 'compass' as const, bg: '#EDE9FE', color: '#7C3AED' },
-                { id: 'love' as const, label: 'Love', icon: 'heart' as const, bg: '#DCFCE7', color: '#16A34A' },
+                { id: 'tarot' as const, label: 'Daily Tarot', icon: 'sparkles' as const, bg: '#F5E3E2', color: '#A23B4A' },
+                { id: 'panchang' as const, label: 'Panchang', icon: 'calendar' as const, bg: '#E2EDEC', color: '#245E6A' },
+                { id: 'vaastu' as const, label: 'Vaastu', icon: 'compass' as const, bg: '#F1E5EA', color: '#6B3550' },
+                { id: 'love' as const, label: 'Love', icon: 'heart' as const, bg: '#E7EFE1', color: '#4A8A55' },
               ].map((exp) => (
                 <TouchableOpacity
                   key={exp.id}
@@ -376,11 +376,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: '#F2EADC',
     gap: 10,
   },
   backBtn: { padding: 4 },
-  topTitle: { flex: 1, color: '#111827', fontSize: 18, fontWeight: '800' },
+  topTitle: { flex: 1, color: '#2A211B', fontSize: 18, fontWeight: '800' },
   shareBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -389,11 +389,11 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
   },
-  shareText: { color: '#111827', fontSize: 12, fontWeight: '700' },
+  shareText: { color: '#2A211B', fontSize: 12, fontWeight: '700' },
   promptBanner: {
-    backgroundColor: '#0F766E',
+    backgroundColor: '#2F6B63',
     borderRadius: 14,
     padding: 10,
     flexDirection: 'row',
@@ -423,21 +423,21 @@ const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 29,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1.5,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  zodiacRingActive: { borderColor: '#F97316', borderWidth: 2.5, backgroundColor: '#FFF7ED' },
-  zodiacSymbol: { fontSize: 24, color: '#B45309' },
-  zodiacName: { color: '#4B5563', fontSize: 12, fontWeight: '600' },
-  zodiacNameActive: { color: '#111827', fontWeight: '800' },
-  zodiacDates: { color: '#6B7280', fontSize: 9, textAlign: 'center' },
+  zodiacRingActive: { borderColor: '#C8531A', borderWidth: 2.5, backgroundColor: '#FBEFE2' },
+  zodiacSymbol: { fontSize: 24, color: '#956019' },
+  zodiacName: { color: '#5B4E44', fontSize: 12, fontWeight: '600' },
+  zodiacNameActive: { color: '#2A211B', fontWeight: '800' },
+  zodiacDates: { color: '#7A6B5E', fontSize: 9, textAlign: 'center' },
   timeTabs: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    borderBottomColor: '#E8DECD',
     paddingHorizontal: 16,
   },
   timeTab: {
@@ -447,31 +447,31 @@ const styles = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },
-  timeTabActive: { borderBottomColor: '#F97316' },
-  timeTabText: { color: '#6B7280', fontSize: 13, fontWeight: '700' },
-  timeTabTextActive: { color: '#111827', fontWeight: '800' },
-  sectionTitle: { color: '#111827', fontSize: 16, fontWeight: '800' },
+  timeTabActive: { borderBottomColor: '#C8531A' },
+  timeTabText: { color: '#7A6B5E', fontSize: 13, fontWeight: '700' },
+  timeTabTextActive: { color: '#2A211B', fontWeight: '800' },
+  sectionTitle: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
   luckyCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
   },
   luckyCol: { flex: 1, gap: 4 },
-  luckyLabel: { color: '#6B7280', fontSize: 11, fontWeight: '600' },
-  luckyValue: { color: '#111827', fontSize: 13, fontWeight: '800' },
-  luckySub: { color: '#374151', fontSize: 10, fontWeight: '600' },
+  luckyLabel: { color: '#7A6B5E', fontSize: 11, fontWeight: '600' },
+  luckyValue: { color: '#2A211B', fontSize: 13, fontWeight: '800' },
+  luckySub: { color: '#5B4E44', fontSize: 10, fontWeight: '600' },
   colorDot: { width: 14, height: 14, borderRadius: 7 },
-  luckyDivider: { width: 1, height: 36, backgroundColor: '#E5E7EB', marginHorizontal: 10 },
+  luckyDivider: { width: 1, height: 36, backgroundColor: '#E8DECD', marginHorizontal: 10 },
   aspectCard: {
     width: 280,
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     gap: 10,
   },
@@ -482,16 +482,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  aspectTitle: { color: '#111827', fontSize: 15, fontWeight: '800' },
-  aspectBody: { color: '#374151', fontSize: 13, lineHeight: 20 },
+  aspectTitle: { color: '#2A211B', fontSize: 15, fontWeight: '800' },
+  aspectBody: { color: '#5B4E44', fontSize: 13, lineHeight: 20 },
   dotsRow: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#D1D5DB' },
-  dotActive: { backgroundColor: '#16A34A', width: 14 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#D9CCB8' },
+  dotActive: { backgroundColor: '#4A8A55', width: 14 },
   tipsCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     gap: 14,
   },
@@ -503,8 +503,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tipTitle: { color: '#111827', fontSize: 13, fontWeight: '800' },
-  tipBody: { color: '#4B5563', fontSize: 12, lineHeight: 18 },
+  tipTitle: { color: '#2A211B', fontSize: 13, fontWeight: '800' },
+  tipBody: { color: '#5B4E44', fontSize: 12, lineHeight: 18 },
   usefulBar: {
     marginHorizontal: 16,
     flexDirection: 'row',
@@ -513,9 +513,9 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#F3F4F6',
+    borderColor: '#F2EADC',
   },
-  usefulText: { color: '#6B7280', fontSize: 12, fontWeight: '700' },
+  usefulText: { color: '#7A6B5E', fontSize: 12, fontWeight: '700' },
   voteBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -523,32 +523,32 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
   },
-  voteBtnActive: { backgroundColor: '#2563EB' },
-  voteBtnDown: { backgroundColor: '#6B7280' },
-  voteText: { color: '#374151', fontSize: 12, fontWeight: '700' },
+  voteBtnActive: { backgroundColor: '#245E6A' },
+  voteBtnDown: { backgroundColor: '#7A6B5E' },
+  voteText: { color: '#5B4E44', fontSize: 12, fontWeight: '700' },
   liveAstroItem: { alignItems: 'center', width: 70, gap: 6 },
   liveRing: {
     width: 56,
     height: 56,
     borderRadius: 28,
     borderWidth: 2,
-    borderColor: '#DC2626',
-    backgroundColor: '#FFF7ED',
+    borderColor: '#B3341F',
+    backgroundColor: '#FBEFE2',
     alignItems: 'center',
     justifyContent: 'center',
   },
   livePill: {
     position: 'absolute',
     bottom: -4,
-    backgroundColor: '#DC2626',
+    backgroundColor: '#B3341F',
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 6,
   },
   livePillText: { color: '#FFFFFF', fontSize: 8, fontWeight: '800' },
-  liveName: { color: '#111827', fontSize: 11, fontWeight: '600' },
+  liveName: { color: '#2A211B', fontSize: 11, fontWeight: '600' },
   exploreCard: {
     width: 96,
     height: 92,
@@ -558,5 +558,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  exploreLabel: { color: '#111827', fontSize: 12, fontWeight: '700' },
+  exploreLabel: { color: '#2A211B', fontSize: 12, fontWeight: '700' },
 });

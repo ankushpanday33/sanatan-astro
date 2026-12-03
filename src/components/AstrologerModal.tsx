@@ -113,7 +113,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
               </View>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn} accessibilityLabel="Close">
-              <AppIcon name="close" size={20} color="#374151" />
+              <AppIcon name="close" size={20} color="#5B4E44" />
             </TouchableOpacity>
           </View>
 
@@ -122,7 +122,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
               <View style={styles.statsRow}>
                 <View style={styles.statBox}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                    <AppIcon name="star" size={16} color="#F59E0B" />
+                    <AppIcon name="star" size={16} color="#C68A1E" />
                     <Text style={styles.statVal}>{astrologer.rating}</Text>
                   </View>
                   <Text style={styles.statLbl}>{astrologer.reviews} reviews</Text>
@@ -213,7 +213,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
                   value={input}
                   onChangeText={setInput}
                   placeholder="Ask about marriage, career, kundli..."
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor="#A39484"
                   style={styles.input}
                 />
                 <TouchableOpacity onPress={handleSend} style={styles.sendBtn} accessibilityLabel="Send">
@@ -242,102 +242,102 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 14,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
     borderBottomWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: '#EFC9A4',
   },
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
   avatar: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#FFEDD5',
+    backgroundColor: '#F8E4CF',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  name: { color: '#111827', fontSize: 15, fontWeight: '800' },
-  meta: { color: '#EA580C', fontSize: 11, fontWeight: '600', marginTop: 2 },
+  name: { color: '#2A211B', fontSize: 15, fontWeight: '800' },
+  meta: { color: '#C8531A', fontSize: 11, fontWeight: '600', marginTop: 2 },
   closeBtn: { padding: 8 },
-  closeText: { color: '#374151', fontSize: 18, fontWeight: '700' },
+  closeText: { color: '#5B4E44', fontSize: 18, fontWeight: '700' },
   body: { padding: 16 },
   statsRow: { flexDirection: 'row', gap: 8 },
   statBox: {
     flex: 1,
     padding: 10,
     borderRadius: 14,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     alignItems: 'center',
   },
-  statVal: { color: '#F97316', fontWeight: '800', fontSize: 14 },
-  statLbl: { color: '#6B7280', fontSize: 11, marginTop: 2 },
-  sectionTitle: { color: '#EA580C', fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  bio: { color: '#374151', fontSize: 13, lineHeight: 20 },
+  statVal: { color: '#C8531A', fontWeight: '800', fontSize: 14 },
+  statLbl: { color: '#7A6B5E', fontSize: 11, marginTop: 2 },
+  sectionTitle: { color: '#C8531A', fontSize: 11, fontWeight: '800', letterSpacing: 1 },
+  bio: { color: '#5B4E44', fontSize: 13, lineHeight: 20 },
   pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   pill: {
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 999,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
     borderWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: '#EFC9A4',
   },
-  pillText: { color: '#C2410C', fontSize: 11, fontWeight: '600' },
-  pillGreen: { backgroundColor: '#ECFDF5', borderColor: '#A7F3D0' },
-  pillGreenText: { color: '#047857', fontSize: 11, fontWeight: '600' },
+  pillText: { color: '#A4421A', fontSize: 11, fontWeight: '600' },
+  pillGreen: { backgroundColor: '#E7EFE1', borderColor: '#C5D8BD' },
+  pillGreenText: { color: '#3B6E45', fontSize: 11, fontWeight: '600' },
   ctaBtn: {
     flexDirection: 'row',
     gap: 8,
     justifyContent: 'center',
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingVertical: 14,
     borderRadius: 14,
     alignItems: 'center',
     marginTop: 6,
   },
   ctaText: { color: '#FFFFFF', fontWeight: '800', fontSize: 14 },
-  walletNote: { textAlign: 'center', color: '#6B7280', fontSize: 11 },
+  walletNote: { textAlign: 'center', color: '#7A6B5E', fontSize: 11 },
   chatSubBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 14,
     paddingVertical: 8,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
   },
-  chatRate: { color: '#9A3412', fontSize: 12, fontWeight: '600' },
-  viewProf: { color: '#EA580C', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
-  chatArea: { flex: 1, backgroundColor: '#F9FAFB' },
+  chatRate: { color: '#7F3414', fontSize: 12, fontWeight: '600' },
+  viewProf: { color: '#C8531A', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
+  chatArea: { flex: 1, backgroundColor: '#FAF5EC' },
   bubble: { maxWidth: '82%', padding: 12, borderRadius: 16 },
-  userBubble: { alignSelf: 'flex-end', backgroundColor: '#F97316' },
+  userBubble: { alignSelf: 'flex-end', backgroundColor: '#C8531A' },
   astroBubble: {
     alignSelf: 'flex-start',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
-  bubbleText: { color: '#1F2937', fontSize: 13, lineHeight: 19 },
+  bubbleText: { color: '#2A211B', fontSize: 13, lineHeight: 19 },
   inputRow: {
     flexDirection: 'row',
     gap: 8,
     padding: 12,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
   input: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: '#111827',
+    color: '#2A211B',
     fontSize: 13,
   },
   sendBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingHorizontal: 16,
     borderRadius: 12,
     justifyContent: 'center',

@@ -26,7 +26,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
                 key={i}
                 style={[
                   styles.progressBar,
-                  { backgroundColor: i <= slideIdx ? '#fbbf24' : 'rgba(255,255,255,0.2)' },
+                  { backgroundColor: i <= slideIdx ? '#D9B45A' : 'rgba(255,255,255,0.2)' },
                 ]}
               />
             ))}
@@ -36,7 +36,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
           <View style={styles.header}>
             <View style={styles.headerLeft}>
               <View style={styles.iconWrap}>
-                <AppIcon name="sparkles" size={20} color="#FDE68A" />
+                <AppIcon name="sparkles" size={20} color="#EBD597" />
               </View>
               <View>
                 <Text style={styles.title}>{story.title}</Text>
@@ -48,7 +48,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
               style={styles.closeBtn}
               accessibilityLabel="Close story"
             >
-              <AppIcon name="close" size={20} color="#FEF3C7" />
+              <AppIcon name="close" size={20} color="#F7EDD3" />
             </TouchableOpacity>
           </View>
 
@@ -84,7 +84,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
                 onPress={() => setSlideIdx((i) => Math.max(0, i - 1))}
                 style={[styles.navBtn, slideIdx === 0 && { opacity: 0.35 }]}
               >
-                <AppIcon name="chevronLeft" size={16} color="#FEF3C7" />
+                <AppIcon name="chevronLeft" size={16} color="#F7EDD3" />
                 <Text style={styles.navBtnText}>Prev</Text>
               </TouchableOpacity>
               <Text style={styles.counter}>
@@ -103,7 +103,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
                 <Text style={styles.navBtnText}>
                   {slideIdx === story.slides.length - 1 ? 'Done' : 'Next'}
                 </Text>
-                <AppIcon name="chevronRight" size={16} color="#FEF3C7" />
+                <AppIcon name="chevronRight" size={16} color="#F7EDD3" />
               </TouchableOpacity>
             </View>
           </View>
@@ -143,8 +143,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: '#fef3c7', fontSize: 15, fontWeight: '700' },
-  subtitle: { color: '#fcd34d', fontSize: 12, opacity: 0.75 },
+  title: { color: '#F7EDD3', fontSize: 15, fontWeight: '700' },
+  subtitle: { color: '#D9B45A', fontSize: 12, opacity: 0.75 },
   closeBtn: {
     width: 34,
     height: 34,
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeText: { color: '#fef3c7', fontSize: 16, fontWeight: '700' },
+  closeText: { color: '#F7EDD3', fontSize: 16, fontWeight: '700' },
   bodyWrap: { alignItems: 'center', paddingVertical: 24, gap: 12 },
   headingPill: {
     paddingHorizontal: 12,
@@ -163,9 +163,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(245,158,11,0.35)',
   },
-  headingText: { color: '#fcd34d', fontSize: 12, fontWeight: '600' },
+  headingText: { color: '#D9B45A', fontSize: 12, fontWeight: '600' },
   highlight: { color: '#ffffff', fontSize: 22, fontWeight: '800', textAlign: 'center' },
-  body: { color: '#fde68a', fontSize: 14, lineHeight: 22, textAlign: 'center', opacity: 0.92 },
+  body: { color: '#EBD597', fontSize: 14, lineHeight: 22, textAlign: 'center', opacity: 0.92 },
   metaBox: {
     marginTop: 6,
     paddingHorizontal: 14,
@@ -173,10 +173,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: 'rgba(0,0,0,0.35)',
   },
-  metaText: { color: '#fcd34d', fontSize: 12, textAlign: 'center' },
+  metaText: { color: '#D9B45A', fontSize: 12, textAlign: 'center' },
   footer: { gap: 10 },
   bhagyaBtn: {
-    backgroundColor: '#f59e0b',
+    backgroundColor: '#C68A1E',
     paddingVertical: 12,
     borderRadius: 14,
     alignItems: 'center',
@@ -192,6 +192,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: 'rgba(255,255,255,0.1)',
   },
-  navBtnText: { color: '#fef3c7', fontSize: 12, fontWeight: '600' },
+  navBtnText: { color: '#F7EDD3', fontSize: 12, fontWeight: '600' },
   counter: { color: 'rgba(253,230,138,0.7)', fontSize: 12 },
 });

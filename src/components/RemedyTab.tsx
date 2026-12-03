@@ -86,7 +86,7 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
         {!skippedToCatalog ? (
           <TouchableOpacity onPress={() => setSkippedToCatalog(true)} style={styles.skipBtn}>
             <Text style={styles.skipText}>Skip to Remedies</Text>
-            <AppIcon name="skipForward" size={16} color="#374151" />
+            <AppIcon name="skipForward" size={16} color="#5B4E44" />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity onPress={() => setSkippedToCatalog(false)} style={styles.backBtn}>
@@ -105,7 +105,7 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
                 Sanatan Remedy AI
               </Text>
             </View>
-            <Text style={{ color: '#86EFAC', fontSize: 11, fontWeight: '700' }}>● Online</Text>
+            <Text style={{ color: '#C5D8BD', fontSize: 11, fontWeight: '700' }}>● Online</Text>
           </View>
 
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 14, gap: 10 }}>
@@ -132,17 +132,17 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
                   if (!item) return null;
                   return (
                     <View key={item.id} style={styles.recCard}>
-                      <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#FFF7ED', alignItems: 'center', justifyContent: 'center' }}>
-                        <AppIcon name={item.type === 'pooja' ? 'flame' : 'sparkles'} size={20} color="#EA580C" />
+                      <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#FBEFE2', alignItems: 'center', justifyContent: 'center' }}>
+                        <AppIcon name={item.type === 'pooja' ? 'flame' : 'sparkles'} size={20} color="#C8531A" />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={{ color: '#EA580C', fontSize: 10, fontWeight: '700' }}>
+                        <Text style={{ color: '#C8531A', fontSize: 10, fontWeight: '700' }}>
                           {item.type.toUpperCase()} • {item.planet}
                         </Text>
-                        <Text style={{ color: '#111827', fontSize: 13, fontWeight: '700' }}>
+                        <Text style={{ color: '#2A211B', fontSize: 13, fontWeight: '700' }}>
                           {item.name}
                         </Text>
-                        <Text style={{ color: '#16A34A', fontSize: 12, fontWeight: '800' }}>
+                        <Text style={{ color: '#4A8A55', fontSize: 12, fontWeight: '800' }}>
                           ₹{item.price}
                         </Text>
                       </View>
@@ -176,7 +176,7 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
               value={input}
               onChangeText={setInput}
               placeholder="Describe your problem..."
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
             <TouchableOpacity onPress={() => handleQuery(input)} style={styles.sendBtn} accessibilityLabel="Send">
@@ -194,10 +194,10 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
                 style={[styles.segBtn, filter === f && styles.segActive]}
               >
                 {f === 'pooja' && (
-                  <AppIcon name="flame" size={16} color={filter === f ? '#FFFFFF' : '#4B5563'} />
+                  <AppIcon name="flame" size={16} color={filter === f ? '#FFFFFF' : '#5B4E44'} />
                 )}
                 {f === 'stone' && (
-                  <AppIcon name="sparkles" size={16} color={filter === f ? '#FFFFFF' : '#4B5563'} />
+                  <AppIcon name="sparkles" size={16} color={filter === f ? '#FFFFFF' : '#5B4E44'} />
                 )}
                 <Text style={[styles.segText, filter === f && { color: '#FFFFFF' }]}>
                   {f === 'all' ? 'All' : f === 'pooja' ? 'Pooja' : 'Stones'}
@@ -209,19 +209,19 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
           {filtered.map((item) => (
             <View key={item.id} style={styles.catalogCard}>
               <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-                <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#FFF7ED', alignItems: 'center', justifyContent: 'center' }}>
-                  <AppIcon name={item.type === 'pooja' ? 'flame' : 'sparkles'} size={24} color="#EA580C" />
+                <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#FBEFE2', alignItems: 'center', justifyContent: 'center' }}>
+                  <AppIcon name={item.type === 'pooja' ? 'flame' : 'sparkles'} size={24} color="#C8531A" />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: '#EA580C', fontSize: 10, fontWeight: '700' }}>
+                  <Text style={{ color: '#C8531A', fontSize: 10, fontWeight: '700' }}>
                     {item.type.toUpperCase()} • {item.planet}
                   </Text>
-                  <Text style={{ color: '#111827', fontSize: 14, fontWeight: '800' }}>{item.name}</Text>
+                  <Text style={{ color: '#2A211B', fontSize: 14, fontWeight: '800' }}>{item.name}</Text>
                   <Text style={styles.sub}>{item.durationOrWeight}</Text>
                 </View>
-                <Text style={{ color: '#111827', fontSize: 16, fontWeight: '800' }}>₹{item.price}</Text>
+                <Text style={{ color: '#2A211B', fontSize: 16, fontWeight: '800' }}>₹{item.price}</Text>
               </View>
-              <Text style={{ color: '#4B5563', fontSize: 12, lineHeight: 18 }}>{item.description}</Text>
+              <Text style={{ color: '#5B4E44', fontSize: 12, lineHeight: 18 }}>{item.description}</Text>
               <TouchableOpacity onPress={() => onOrderRemedy(item)} style={styles.fullOrderBtn}>
                 <Text style={styles.orderBtnText}>
                   {item.type === 'pooja' ? 'Book Pooja' : 'Order Certified Stone'}
@@ -238,8 +238,8 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.canvas, padding: 16, gap: 14 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  heading: { color: '#111827', fontSize: 20, fontWeight: '800' },
-  sub: { color: '#6B7280', fontSize: 12 },
+  heading: { color: '#2A211B', fontSize: 20, fontWeight: '800' },
+  sub: { color: '#7A6B5E', fontSize: 12 },
   skipBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -247,11 +247,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F2EADC',
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
   },
-  skipText: { color: '#374151', fontSize: 11, fontWeight: '700' },
+  skipText: { color: '#5B4E44', fontSize: 11, fontWeight: '700' },
   backBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -259,32 +259,32 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
   },
   backText: { color: '#FFFFFF', fontSize: 11, fontWeight: '800' },
   botBox: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     overflow: 'hidden',
   },
   botHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 12,
-    backgroundColor: '#0F766E',
+    backgroundColor: '#2F6B63',
   },
   bubble: { maxWidth: '85%', padding: 11, borderRadius: 14 },
-  userBubble: { alignSelf: 'flex-end', backgroundColor: '#F97316' },
+  userBubble: { alignSelf: 'flex-end', backgroundColor: '#C8531A' },
   botBubble: {
     alignSelf: 'flex-start',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
-  bubbleText: { color: '#1F2937', fontSize: 13, lineHeight: 19 },
+  bubbleText: { color: '#2A211B', fontSize: 13, lineHeight: 19 },
   recCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -293,42 +293,42 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: '#EFC9A4',
   },
-  orderBtn: { backgroundColor: '#F97316', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10 },
+  orderBtn: { backgroundColor: '#C8531A', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10 },
   orderBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
-  quickBar: { maxHeight: 44, paddingVertical: 6, backgroundColor: '#F3F4F6' },
+  quickBar: { maxHeight: 44, paddingVertical: 6, backgroundColor: '#F2EADC' },
   quickChip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
   },
-  quickChipText: { color: '#374151', fontSize: 11, fontWeight: '600' },
+  quickChipText: { color: '#5B4E44', fontSize: 11, fontWeight: '600' },
   inputRow: {
     flexDirection: 'row',
     gap: 8,
     padding: 10,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
+    borderTopColor: '#E8DECD',
   },
   input: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 9,
-    color: '#111827',
+    color: '#2A211B',
     fontSize: 13,
   },
-  sendBtn: { backgroundColor: '#F97316', paddingHorizontal: 14, borderRadius: 12, justifyContent: 'center' },
+  sendBtn: { backgroundColor: '#C8531A', paddingHorizontal: 14, borderRadius: 12, justifyContent: 'center' },
   sendText: { color: '#FFFFFF', fontWeight: '800', fontSize: 13 },
-  segment: { flexDirection: 'row', backgroundColor: '#F3F4F6', borderRadius: 12, padding: 4 },
+  segment: { flexDirection: 'row', backgroundColor: '#F2EADC', borderRadius: 12, padding: 4 },
   segBtn: {
     flex: 1,
     flexDirection: 'row',
@@ -338,18 +338,18 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   },
-  segActive: { backgroundColor: '#F97316' },
-  segText: { color: '#4B5563', fontSize: 12, fontWeight: '700' },
+  segActive: { backgroundColor: '#C8531A' },
+  segText: { color: '#5B4E44', fontSize: 12, fontWeight: '700' },
   catalogCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
     gap: 10,
   },
   fullOrderBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingVertical: 10,
     borderRadius: 12,
     alignItems: 'center',

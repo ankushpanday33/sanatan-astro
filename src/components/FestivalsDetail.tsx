@@ -255,7 +255,7 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
             disabled={monthIdx === 0}
             style={{ opacity: monthIdx === 0 ? 0.3 : 1, padding: 6 }}
           >
-            <AppIcon name="chevronLeft" size={20} color="#111827" />
+            <AppIcon name="chevronLeft" size={20} color="#2A211B" />
           </TouchableOpacity>
           <View style={{ alignItems: 'center' }}>
             <Text style={styles.monthTitle}>{month.title}</Text>
@@ -272,7 +272,7 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
               padding: 6,
             }}
           >
-            <AppIcon name="chevronRight" size={20} color="#111827" />
+            <AppIcon name="chevronRight" size={20} color="#2A211B" />
           </TouchableOpacity>
         </View>
 
@@ -334,7 +334,7 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
                 {group.items.map((fest) => (
                   <View key={fest.name} style={styles.festCard}>
                     <View style={styles.festIcon}>
-                      <AppIcon name="flame" size={20} color="#EA580C" />
+                      <AppIcon name="flame" size={20} color="#C8531A" />
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text style={styles.festName}>{fest.name}</Text>
@@ -362,12 +362,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 12,
   },
-  monthTitle: { fontSize: 17, fontWeight: '800', color: '#111827' },
-  monthYear: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
+  monthTitle: { fontSize: 17, fontWeight: '800', color: '#2A211B' },
+  monthYear: { fontSize: 12, fontWeight: '600', color: '#7A6B5E' },
   calendarBox: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#F3F4F6',
+    borderColor: '#F2EADC',
     padding: 10,
     backgroundColor: '#FFFFFF',
     gap: 8,
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 12,
     fontWeight: '700',
-    color: '#6B7280',
+    color: '#7A6B5E',
   },
   daysGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   dayCell: {
@@ -395,11 +395,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dayCircleSelected: {
-    backgroundColor: '#FDE047',
+    backgroundColor: '#D9B45A',
   },
-  dayNum: { fontSize: 13, fontWeight: '700', color: '#111827' },
+  dayNum: { fontSize: 13, fontWeight: '700', color: '#2A211B' },
   dayNumSelected: { fontWeight: '900' },
-  dayTithi: { fontSize: 9, color: '#9CA3AF', fontWeight: '600' },
+  dayTithi: { fontSize: 9, color: '#A39484', fontWeight: '600' },
   groupRow: {
     flexDirection: 'row',
     gap: 12,
@@ -410,15 +410,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 6,
   },
-  groupDayNum: { fontSize: 18, fontWeight: '800', color: '#111827' },
-  groupWeekday: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
+  groupDayNum: { fontSize: 18, fontWeight: '800', color: '#2A211B' },
+  groupWeekday: { fontSize: 12, fontWeight: '600', color: '#7A6B5E' },
   festCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#FEFCE8',
+    backgroundColor: '#F7EDD3',
     borderWidth: 1,
-    borderColor: '#FEF08A',
+    borderColor: '#EBD597',
     borderRadius: 12,
     padding: 12,
   },
@@ -426,10 +426,10 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#FFEDD5',
+    backgroundColor: '#F8E4CF',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  festName: { fontSize: 14, fontWeight: '800', color: '#111827' },
-  festMeta: { fontSize: 12, color: '#4B5563' },
+  festName: { fontSize: 14, fontWeight: '800', color: '#2A211B' },
+  festMeta: { fontSize: 12, color: '#5B4E44' },
 });

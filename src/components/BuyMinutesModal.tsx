@@ -40,7 +40,7 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
               <Text style={styles.sub}>Available Balance: {minutesBalance} mins</Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn} accessibilityLabel="Close modal">
-              <AppIcon name="close" size={20} color="#374151" />
+              <AppIcon name="close" size={20} color="#5B4E44" />
             </TouchableOpacity>
           </View>
 
@@ -51,7 +51,7 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
                 onPress={() => setTab('minutes')}
                 style={[styles.segBtn, tab === 'minutes' && styles.segActive]}
               >
-                <AppIcon name="clock" size={16} color={tab === 'minutes' ? '#FFFFFF' : '#4B5563'} />
+                <AppIcon name="clock" size={16} color={tab === 'minutes' ? '#FFFFFF' : '#5B4E44'} />
                 <Text style={[styles.segText, tab === 'minutes' && { color: '#FFFFFF' }]}>
                   Buy Minutes
                 </Text>
@@ -60,7 +60,7 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
                 onPress={() => setTab('plans')}
                 style={[styles.segBtn, tab === 'plans' && styles.segActive]}
               >
-                <AppIcon name="crown" size={16} color={tab === 'plans' ? '#FFFFFF' : '#4B5563'} />
+                <AppIcon name="crown" size={16} color={tab === 'plans' ? '#FFFFFF' : '#5B4E44'} />
                 <Text style={[styles.segText, tab === 'plans' && { color: '#FFFFFF' }]}>
                   Subscriptions
                 </Text>
@@ -118,7 +118,7 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
                   return (
                     <View
                       key={plan.id}
-                      style={[styles.planCard, isCurrent && { borderColor: '#22C55E', borderWidth: 2 }]}
+                      style={[styles.planCard, isCurrent && { borderColor: '#4A8A55', borderWidth: 2 }]}
                     >
                       <View style={styles.rowBetween}>
                         <View>
@@ -135,11 +135,11 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
                               </View>
                             )}
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                              <AppIcon name="reports" size={16} color="#4B5563" />
+                              <AppIcon name="reports" size={16} color="#5B4E44" />
                               <Text style={styles.planPerks}>{plan.freeReports} Free Reports</Text>
                             </View>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                              <AppIcon name="clock" size={16} color="#4B5563" />
+                              <AppIcon name="clock" size={16} color="#5B4E44" />
                               <Text style={styles.planPerks}>+{plan.bonusMinutes} Mins</Text>
                             </View>
                           </View>
@@ -198,16 +198,16 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 16,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
     borderBottomWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: '#EFC9A4',
   },
-  title: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  sub: { color: '#16A34A', fontSize: 12, fontWeight: '700', marginTop: 2 },
+  title: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
+  sub: { color: '#4A8A55', fontSize: 12, fontWeight: '700', marginTop: 2 },
   closeBtn: { padding: 6 },
-  closeText: { color: '#374151', fontSize: 18, fontWeight: '700' },
+  closeText: { color: '#5B4E44', fontSize: 18, fontWeight: '700' },
   segmentWrap: { paddingHorizontal: 16, paddingTop: 12 },
-  segment: { flexDirection: 'row', backgroundColor: '#F3F4F6', borderRadius: 12, padding: 4 },
+  segment: { flexDirection: 'row', backgroundColor: '#F2EADC', borderRadius: 12, padding: 4 },
   segBtn: {
     flex: 1,
     flexDirection: 'row',
@@ -217,29 +217,29 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  segActive: { backgroundColor: '#F97316' },
-  segText: { color: '#4B5563', fontSize: 12, fontWeight: '800' },
-  sectionHint: { color: '#6B7280', fontSize: 12 },
+  segActive: { backgroundColor: '#C8531A' },
+  segText: { color: '#5B4E44', fontSize: 12, fontWeight: '800' },
+  sectionHint: { color: '#7A6B5E', fontSize: 12 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   minCard: {
     width: '48%',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 12,
     gap: 6,
   },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  minCount: { color: '#111827', fontSize: 17, fontWeight: '900' },
-  tagPill: { backgroundColor: '#FEF3C7', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
-  tagText: { color: '#B45309', fontSize: 9, fontWeight: '800' },
-  minDesc: { color: '#6B7280', fontSize: 11, minHeight: 30 },
+  minCount: { color: '#2A211B', fontSize: 17, fontWeight: '900' },
+  tagPill: { backgroundColor: '#F7EDD3', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
+  tagText: { color: '#956019', fontSize: 9, fontWeight: '800' },
+  minDesc: { color: '#7A6B5E', fontSize: 11, minHeight: 30 },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  price: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  strike: { color: '#9CA3AF', fontSize: 11, textDecorationLine: 'line-through' },
+  price: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
+  strike: { color: '#A39484', fontSize: 11, textDecorationLine: 'line-through' },
   buyBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     paddingVertical: 9,
     paddingHorizontal: 14,
     borderRadius: 10,
@@ -250,9 +250,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     padding: 14,
   },
-  planName: { color: '#111827', fontSize: 15, fontWeight: '800' },
-  planPerks: { color: '#4B5563', fontSize: 12, marginTop: 2 },
+  planName: { color: '#2A211B', fontSize: 15, fontWeight: '800' },
+  planPerks: { color: '#5B4E44', fontSize: 12, marginTop: 2 },
 });

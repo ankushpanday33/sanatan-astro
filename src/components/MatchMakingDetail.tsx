@@ -183,8 +183,8 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               onPress={() => selectMalePreset('akshay')}
               style={styles.presetItem}
             >
-              <View style={[styles.presetAvatar, { backgroundColor: '#FEF3C7' }]}>
-                <Text style={[styles.presetInitial, { color: '#B45309' }]}>
+              <View style={[styles.presetAvatar, { backgroundColor: '#F7EDD3' }]}>
+                <Text style={[styles.presetInitial, { color: '#956019' }]}>
                   A
                 </Text>
               </View>
@@ -198,7 +198,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={maleName}
               onChangeText={setMaleName}
               placeholder="Enter Name"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -208,7 +208,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={maleDob}
               onChangeText={setMaleDob}
               placeholder="Jan 1, 2000"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -218,7 +218,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={maleTob}
               onChangeText={setMaleTob}
               placeholder="00:00:00"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -228,7 +228,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={malePlace}
               onChangeText={setMalePlace}
               placeholder="City, State, India"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -251,8 +251,8 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               onPress={() => selectFemalePreset('priya')}
               style={styles.presetItem}
             >
-              <View style={[styles.presetAvatar, { backgroundColor: '#FCE7F3' }]}>
-                <Text style={[styles.presetInitial, { color: '#BE185D' }]}>
+              <View style={[styles.presetAvatar, { backgroundColor: '#F5E3E2' }]}>
+                <Text style={[styles.presetInitial, { color: '#A23B4A' }]}>
                   P
                 </Text>
               </View>
@@ -266,7 +266,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={femaleName}
               onChangeText={setFemaleName}
               placeholder="Enter Name"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -276,7 +276,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={femaleDob}
               onChangeText={setFemaleDob}
               placeholder="Mar 14, 2001"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -286,7 +286,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={femaleTob}
               onChangeText={setFemaleTob}
               placeholder="06:15 AM"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -296,7 +296,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               value={femalePlace}
               onChangeText={setFemalePlace}
               placeholder="City, State, India"
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor="#A39484"
               style={styles.input}
             />
           </View>
@@ -321,9 +321,9 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: '#F2EADC',
   },
-  personHeading: { fontSize: 16, fontWeight: '800', color: '#111827' },
+  personHeading: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
   presetRow: { flexDirection: 'row', gap: 16 },
   presetItem: { alignItems: 'center', gap: 4 },
   presetPlus: {
@@ -331,12 +331,12 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: '#D9CCB8',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FAF5EC',
   },
-  presetPlusText: { fontSize: 20, color: '#374151', fontWeight: '600' },
+  presetPlusText: { fontSize: 20, color: '#5B4E44', fontWeight: '600' },
   presetAvatar: {
     width: 44,
     height: 44,
@@ -345,27 +345,27 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   presetInitial: { fontSize: 16, fontWeight: '800' },
-  presetLabel: { fontSize: 11, color: '#4B5563', fontWeight: '600' },
+  presetLabel: { fontSize: 11, color: '#5B4E44', fontWeight: '600' },
   fieldGroup: { gap: 4 },
-  fieldLabel: { fontSize: 12, fontWeight: '700', color: '#374151' },
+  fieldLabel: { fontSize: 12, fontWeight: '700', color: '#5B4E44' },
   input: {
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#111827',
+    color: '#2A211B',
     backgroundColor: '#FFFFFF',
   },
   stickyFooter: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
+    borderTopColor: '#F2EADC',
     backgroundColor: '#FFFFFF',
   },
   orangeFooterBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: 'center',
@@ -378,39 +378,39 @@ const styles = StyleSheet.create({
   },
   scoreCard: {
     borderRadius: 16,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: '#FBEFE2',
     borderWidth: 1,
-    borderColor: '#FDBA74',
+    borderColor: '#E3A877',
     padding: 18,
     alignItems: 'center',
     gap: 8,
   },
-  coupleTitle: { fontSize: 15, fontWeight: '800', color: '#9A3412' },
+  coupleTitle: { fontSize: 15, fontWeight: '800', color: '#7F3414' },
   scoreCircle: {
     width: 96,
     height: 96,
     borderRadius: 48,
     backgroundColor: '#FFFFFF',
     borderWidth: 4,
-    borderColor: '#F97316',
+    borderColor: '#C8531A',
     alignItems: 'center',
     justifyContent: 'center',
     marginVertical: 4,
   },
-  scoreNum: { fontSize: 26, fontWeight: '900', color: '#EA580C' },
-  scoreDen: { fontSize: 12, fontWeight: '700', color: '#6B7280' },
-  scoreVerdict: { fontSize: 15, fontWeight: '800', color: '#15803D' },
+  scoreNum: { fontSize: 26, fontWeight: '900', color: '#C8531A' },
+  scoreDen: { fontSize: 12, fontWeight: '700', color: '#7A6B5E' },
+  scoreVerdict: { fontSize: 15, fontWeight: '800', color: '#3B6E45' },
   scoreSub: {
     fontSize: 12.5,
-    color: '#4B5563',
+    color: '#5B4E44',
     textAlign: 'center',
     lineHeight: 18,
   },
-  sectionHeading: { fontSize: 16, fontWeight: '800', color: '#111827' },
+  sectionHeading: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
   tableBox: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: '#E8DECD',
     overflow: 'hidden',
   },
   kootaRow: {
@@ -419,18 +419,18 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: '#FFFFFF',
   },
-  kootaBorder: { borderTopWidth: 1, borderTopColor: '#F3F4F6' },
-  kootaName: { fontSize: 14, fontWeight: '800', color: '#111827' },
-  kootaArea: { fontSize: 12, color: '#6B7280' },
+  kootaBorder: { borderTopWidth: 1, borderTopColor: '#F2EADC' },
+  kootaName: { fontSize: 14, fontWeight: '800', color: '#2A211B' },
+  kootaArea: { fontSize: 12, color: '#7A6B5E' },
   kootaScorePill: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E7EFE1',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 12,
   },
-  kootaScoreText: { fontSize: 12, fontWeight: '800', color: '#15803D' },
+  kootaScoreText: { fontSize: 12, fontWeight: '800', color: '#3B6E45' },
   consultBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C8531A',
     borderRadius: 10,
     paddingVertical: 13,
     alignItems: 'center',
