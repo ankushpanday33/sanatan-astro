@@ -37,6 +37,11 @@ interface HomeTabProps {
   onNavigateTab: (tab: TabId) => void;
   couponApplied: boolean;
   onApplyCoupon: () => void;
+  streakDay: number;
+  streakClaimedToday: boolean;
+  streakWallet: number;
+  streakFreeQuestions: number;
+  onOpenStreakModal: () => void;
 }
 
 export const HomeTab: React.FC<HomeTabProps> = ({
@@ -45,6 +50,11 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   onNavigateTab,
   couponApplied,
   onApplyCoupon,
+  streakDay,
+  streakClaimedToday,
+  streakWallet,
+  streakFreeQuestions,
+  onOpenStreakModal,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(true);
@@ -91,6 +101,40 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             <Text style={styles.filterToggleText}>Filter</Text>
           </TouchableOpacity>
         </View>
+      </View>
+
+      {/* Daily Check-in Streak Strip */}
+      <View style={styles.section}>
+        <TouchableOpacity
+          onPress={onOpenStreakModal}
+          style={styles.streakBanner}
+          activeOpacity={0.85}
+        >
+          <View style={styles.streakIconWrap}>
+            <AppIcon name="flame" size={20} color="#EA580C" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.streakTitle}>
+              Daily Check-in • Day {streakDay}
+            </Text>
+            <Text style={styles.streakSub}>
+              ₹{streakWallet} Wallet •{' '}
+              {streakClaimedToday
+                ? `${streakFreeQuestions} Free Q left (expires 12 AM)`
+                : 'Claim coins + Free Question'}
+            </Text>
+          </View>
+          <View
+            style={[
+              styles.streakPill,
+              streakClaimedToday && { backgroundColor: colors.success },
+            ]}
+          >
+            <Text style={styles.streakPillText}>
+              {streakClaimedToday ? 'Claimed' : 'Claim'}
+            </Text>
+          </View>
+        </TouchableOpacity>
       </View>
 
       {/* 1. WhatsApp-style Stories Row */}
@@ -560,6 +604,34 @@ const styles = StyleSheet.create({
     borderLeftColor: colors.border,
   },
   filterToggleText: { color: colors.inkSecondary, fontSize: 12, fontWeight: '700' },
+  streakBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: '#FFF7ED',
+    borderWidth: 1,
+    borderColor: '#FED7AA',
+    borderRadius: radii.md,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  streakIconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#FFEDD5',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  streakTitle: { fontSize: 13.5, fontWeight: '800', color: colors.ink },
+  streakSub: { fontSize: 11.5, color: colors.inkSecondary, marginTop: 1 },
+  streakPill: {
+    backgroundColor: colors.primary,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radii.pill,
+  },
+  streakPillText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
   section: { paddingHorizontal: 16 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   heading: { color: colors.ink, fontSize: 17, fontWeight: '700', letterSpacing: -0.2 },

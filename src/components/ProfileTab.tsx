@@ -4,6 +4,7 @@ import { MINUTE_PACKS, SUBSCRIPTION_PLANS } from '../data/mockData';
 import { MinutePack, OrderRecord, SubscriptionPlan, SubscriptionPlanId } from '../types';
 import { colors, radii, shadows } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
+import { StreakRewardsHub } from './StreakRewardsHub';
 import { EmptyState } from './ui';
 
 interface ProfileTabProps {
@@ -15,6 +16,13 @@ interface ProfileTabProps {
   orders: OrderRecord[];
   onBuyMinutes: (pack: MinutePack) => void;
   onBuySubscription: (plan: SubscriptionPlan) => void;
+  streakDay: number;
+  streakClaimedToday: boolean;
+  streakWallet: number;
+  streakFreeQuestions: number;
+  mantraClaimed: boolean;
+  onOpenStreakModal: () => void;
+  onClaimMantra: () => void;
 }
 
 export const ProfileTab: React.FC<ProfileTabProps> = ({
@@ -26,6 +34,13 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   orders,
   onBuyMinutes,
   onBuySubscription,
+  streakDay,
+  streakClaimedToday,
+  streakWallet,
+  streakFreeQuestions,
+  mantraClaimed,
+  onOpenStreakModal,
+  onClaimMantra,
 }) => {
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
@@ -46,6 +61,17 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           </View>
         </View>
       </View>
+
+      {/* Streak Tracking & Rewards Hub */}
+      <StreakRewardsHub
+        activeDay={streakDay}
+        streakClaimedToday={streakClaimedToday}
+        streakWallet={streakWallet}
+        streakFreeQuestions={streakFreeQuestions}
+        mantraClaimed={mantraClaimed}
+        onOpenStreakModal={onOpenStreakModal}
+        onClaimMantra={onClaimMantra}
+      />
 
       {/* Buy Minutes Section (5, 10, 30, 60 mins) */}
       <View style={styles.card}>

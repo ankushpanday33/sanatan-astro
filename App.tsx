@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Platform,
   SafeAreaView,
@@ -17,6 +17,10 @@ import {
   CashfreeCheckoutModal,
   PendingCashfreeCheckout,
 } from './src/components/CashfreeCheckoutModal';
+import {
+  DailyStreakModal,
+  getLocalDateKey,
+} from './src/components/DailyStreakModal';
 import { HomeTab } from './src/components/HomeTab';
 import { ProfileTab } from './src/components/ProfileTab';
 import { RemedyTab } from './src/components/RemedyTab';
@@ -55,6 +59,40 @@ export default function App() {
   const [questionCredits, setQuestionCredits] = useState(2);
   const [toast, setToast] = useState<string | null>(null);
   const [pendingCheckout, setPendingCheckout] = useState<PendingCashfreeCheckout | null>(null);
+
+  const [streakDay, setStreakDay] = useState(2);
+  const [streakClaimedToday, setStreakClaimedToday] = useState(false);
+  const [streakWallet, setStreakWallet] = useState(30);
+  const [streakFreeQuestions, setStreakFreeQuestions] = useState(0);
+  const [streakFreeQuestionsDate, setStreakFreeQuestionsDate] = useState(() =>
+    getLocalDateKey()
+  );
+  const [mantraClaimed, setMantraClaimed] = useState(false);
+  const [showStreakModal, setShowStreakModal] = useState(false);
+
+  const todayKey = getLocalDateKey();
+  const effectiveStreakQuestions =
+    streakFreeQuestionsDate === todayKey ? streakFreeQuestions : 0;
+
+  useEffect(() => {
+    const now = new Date();
+    const nextMidnight = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1,
+      0,
+      0,
+      1
+    );
+    const msUntilMidnight = nextMidnight.getTime() - now.getTime();
+    const timer = setTimeout(() => {
+      setStreakFreeQuestions(0);
+      setStreakFreeQuestionsDate(getLocalDateKey());
+      setStreakClaimedToday(false);
+      setStreakDay((d) => (d >= 7 ? 1 : d + 1));
+    }, msUntilMidnight);
+    return () => clearTimeout(timer);
+  }, [streakFreeQuestionsDate]);
 
   const hasUnlimitedAi = activePlan !== null;
 
@@ -256,20 +294,49 @@ export default function App() {
   };
 
   const handleStartChatSession = (astro: Astrologer) => {
-    if (!hasUnlimitedAi) {
+    const usedFreeStreakQ = !hasUnlimitedAi && effectiveStreakQuestions > 0;
+    if (usedFreeStreakQ) {
+      setStreakFreeQuestions((q) => Math.max(0, q - 1));
+      notify(`1 Free Streak Question used (${effectiveStreakQuestions - 1} left today).`);
+    } else if (!hasUnlimitedAi) {
       setMinutesBalance((m) => Math.max(0, m - 1));
     }
     setOrders((p) => [
       {
         id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: `Chat with ${astro.name}${hasUnlimitedAi ? ' (Unlimited Pass)' : ''}`,
+        title: `Chat with ${astro.name}${
+          hasUnlimitedAi
+            ? ' (Unlimited Pass)'
+            : usedFreeStreakQ
+            ? ' (Free Streak Q)'
+            : ''
+        }`,
         category: 'Chat',
-        amount: hasUnlimitedAi ? 0 : astro.pricePerMin,
+        amount: hasUnlimitedAi || usedFreeStreakQ ? 0 : astro.pricePerMin,
         date: todayStr,
         status: 'Active',
       },
       ...p,
     ]);
+  };
+
+  const handleClaimDailyStreak = (amount: number, freeQuestions: number) => {
+    setStreakClaimedToday(true);
+    setStreakWallet((w) => w + amount);
+    setStreakFreeQuestions(freeQuestions);
+    setStreakFreeQuestionsDate(getLocalDateKey());
+    notify(
+      `Day ${streakDay} Claimed! +₹${amount} & +${freeQuestions} Free ${
+        freeQuestions === 1 ? 'Question' : 'Questions'
+      } (expires 12:00 AM).`
+    );
+  };
+
+  const handleClaimMantra = () => {
+    if (mantraClaimed) return;
+    setMantraClaimed(true);
+    setStreakWallet((w) => w + 1);
+    notify('Mantra Jaap completed! +₹1 added to Streak Wallet.');
   };
 
   const tabs: { id: TabId; label: string; icon: AppIconName }[] = [
@@ -285,7 +352,16 @@ export default function App() {
       <ExpoStatusBar style="dark" />
       <StatusBar barStyle="dark-content" />
 
-      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+      {showSplash && (
+        <SplashScreen
+          onComplete={() => {
+            setShowSplash(false);
+            if (!streakClaimedToday) {
+              setShowStreakModal(true);
+            }
+          }}
+        />
+      )}
 
       {/* Top Header */}
       <View style={styles.header}>
@@ -339,6 +415,11 @@ export default function App() {
               setCouponApplied(true);
               notify('Coupon Astro20 applied! 20% off first month.');
             }}
+            streakDay={streakDay}
+            streakClaimedToday={streakClaimedToday}
+            streakWallet={streakWallet}
+            streakFreeQuestions={effectiveStreakQuestions}
+            onOpenStreakModal={() => setShowStreakModal(true)}
           />
         )}
         {activeTab === 'reports' && (
@@ -363,6 +444,13 @@ export default function App() {
             orders={orders}
             onBuyMinutes={handleBuyMinutes}
             onBuySubscription={handleBuySubscription}
+            streakDay={streakDay}
+            streakClaimedToday={streakClaimedToday}
+            streakWallet={streakWallet}
+            streakFreeQuestions={effectiveStreakQuestions}
+            mantraClaimed={mantraClaimed}
+            onOpenStreakModal={() => setShowStreakModal(true)}
+            onClaimMantra={handleClaimMantra}
           />
         )}
       </View>
@@ -411,6 +499,7 @@ export default function App() {
         initialMode={selectedAstro?.mode ?? 'profile'}
         minutesBalance={minutesBalance}
         hasUnlimitedAi={hasUnlimitedAi}
+        streakFreeQuestions={effectiveStreakQuestions}
         onClose={() => setSelectedAstro(null)}
         onStartChatSession={handleStartChatSession}
         onOpenBuyMinutes={() => {
@@ -421,6 +510,14 @@ export default function App() {
       <CashfreeCheckoutModal
         checkout={pendingCheckout}
         onClose={() => setPendingCheckout(null)}
+      />
+      <DailyStreakModal
+        visible={showStreakModal}
+        activeDay={streakDay}
+        alreadyClaimed={streakClaimedToday}
+        onClaim={handleClaimDailyStreak}
+        onClose={() => setShowStreakModal(false)}
+        onGoToProfileStreak={() => setActiveTab('profile')}
       />
     </SafeAreaView>
   );

@@ -20,6 +20,7 @@ interface AstrologerModalProps {
   initialMode: 'profile' | 'chat';
   minutesBalance: number;
   hasUnlimitedAi?: boolean;
+  streakFreeQuestions?: number;
   onClose: () => void;
   onStartChatSession: (astro: Astrologer) => void;
   onOpenBuyMinutes?: () => void;
@@ -30,6 +31,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
   initialMode,
   minutesBalance,
   hasUnlimitedAi = false,
+  streakFreeQuestions = 0,
   onClose,
   onStartChatSession,
   onOpenBuyMinutes,
@@ -56,8 +58,10 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
       ? `Busy • Wait ~${astrologer.waitMinutes ?? 5}m`
       : `Offline • Back in ${astrologer.waitMinutes ?? 20}m`;
 
+  const canChatFree = hasUnlimitedAi || streakFreeQuestions > 0;
+
   const handleConnect = () => {
-    if (!hasUnlimitedAi && minutesBalance <= 0 && onOpenBuyMinutes) {
+    if (!canChatFree && minutesBalance <= 0 && onOpenBuyMinutes) {
       onOpenBuyMinutes();
       return;
     }
@@ -70,7 +74,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
 
   const handleSend = () => {
     if (!input.trim()) return;
-    if (!hasUnlimitedAi && minutesBalance <= 0 && onOpenBuyMinutes) {
+    if (!canChatFree && minutesBalance <= 0 && onOpenBuyMinutes) {
       onOpenBuyMinutes();
       return;
     }
@@ -163,6 +167,8 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
                 <Text style={styles.ctaText}>
                   {hasUnlimitedAi
                     ? 'Unlimited AI Chat (Pass Active)'
+                    : streakFreeQuestions > 0
+                    ? `Ask Free Streak Question (${streakFreeQuestions} left today)`
                     : minutesBalance <= 0
                     ? 'Buy Minutes to Connect'
                     : `Connect Chat Now (₹${astrologer.pricePerMin}/min)`}
@@ -171,6 +177,8 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
               <Text style={styles.walletNote}>
                 {hasUnlimitedAi
                   ? 'Unlimited Monthly AI Astrologer Pass Active • ₹0/session'
+                  : streakFreeQuestions > 0
+                  ? `${streakFreeQuestions} Free Streak Question available today (expires 12:00 AM)`
                   : `Minutes Available: ${minutesBalance} mins • First 2 mins AI pre-check free`}
               </Text>
             </ScrollView>
@@ -180,6 +188,8 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
                 <Text style={styles.chatRate}>
                   {hasUnlimitedAi
                     ? 'Unlimited AI Pass • Free Chat'
+                    : streakFreeQuestions > 0
+                    ? `Free Streak Question • ${streakFreeQuestions} left today`
                     : `Live Session • ₹${astrologer.pricePerMin}/min`}
                 </Text>
                 <TouchableOpacity onPress={() => setMode('profile')}>
