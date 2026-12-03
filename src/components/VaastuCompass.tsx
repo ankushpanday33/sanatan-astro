@@ -16,6 +16,7 @@ import {
   getDirectionLabel,
 } from '../data/vaastuData';
 import { VaastuArea } from '../types';
+import { colors, fonts, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 
 interface VaastuCompassProps {
@@ -162,12 +163,16 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
     const hasInterference = liveSensorOn && sensorAvailable && (microTesla < 20 || microTesla > 75);
 
     const verdictColor =
-      verdict === 'Favourable' ? '#16A34A' : verdict === 'Not Favourable' ? '#DC2626' : '#D97706';
+      verdict === 'Favourable'
+        ? colors.success
+        : verdict === 'Not Favourable'
+        ? colors.danger
+        : colors.gold;
 
     const handleShare = async () => {
       try {
         await Share.share({
-          message: `Sanatan Astro Vaastu Check — ${selectedArea.name} at ${degree}° (${dirLabel}): ${verdict}`,
+          message: `Sanatan Astro Vaastu check: ${selectedArea.name} at ${degree}° (${dirLabel}): ${verdict}`,
         });
       } catch {
         // Ignore cancelled share
@@ -186,36 +191,27 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
             style={styles.iconBtn}
             accessibilityLabel="Back to Vaastu list"
           >
-            <AppIcon name="arrowLeft" size={20} color="#111827" />
+            <AppIcon name="arrowLeft" size={20} color={colors.ink} />
           </TouchableOpacity>
           <Text style={styles.topTitle} numberOfLines={1}>
             {selectedArea.name}
           </Text>
-          <TouchableOpacity onPress={handleShare} style={styles.shareBtn}>
-            <AppIcon name="send" size={16} color="#16A34A" />
+          <TouchableOpacity onPress={handleShare} hitSlop={8}>
             <Text style={styles.shareText}>Share</Text>
           </TouchableOpacity>
         </View>
 
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
-          {/* Prompt Banner */}
-          <View style={styles.promptBanner}>
-            <View style={styles.promptIcon}>
-              <AppIcon name="refresh" size={16} color="#FFFFFF" />
-            </View>
-            <Text style={styles.promptText}>What changes are coming in my life?</Text>
-            <TouchableOpacity onPress={onNavigateHome} style={styles.promptCircle}>
-              <AppIcon name="phone" size={16} color="#FFFFFF" />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={onNavigateHome} style={styles.promptCircle}>
-              <AppIcon name="chat" size={16} color="#FFFFFF" />
-            </TouchableOpacity>
-          </View>
+        <ScrollView contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 32 }}>
+          {/* Gentle nudge to talk to someone */}
+          <TouchableOpacity onPress={onNavigateHome} style={styles.promptBanner} activeOpacity={0.8}>
+            <Text style={styles.promptText}>Kya badlav aane wale hain meri zindagi mein?</Text>
+            <Text style={styles.promptLink}>Ask</Text>
+          </TouchableOpacity>
 
           {/* Instruction */}
           <Text style={styles.instruction}>
-            Point this towards the direction for your{'\n'}
-            <Text style={{ fontWeight: '800', color: '#111827' }}>{selectedArea.name}</Text> to be
+            Hold your phone flat and point it the way your{'\n'}
+            <Text style={styles.instructionStrong}>{selectedArea.name.toLowerCase()}</Text> faces
           </Text>
 
           {/* Sensor / Lock Controls */}
@@ -226,49 +222,41 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
                 setLiveSensorOn((v) => !v);
                 setBearingLocked(false);
               }}
-              style={[
-                styles.ctrlBadge,
-                liveSensorOn && sensorAvailable ? styles.ctrlLive : styles.ctrlManual,
-              ]}
+              style={styles.ctrlBadge}
+              hitSlop={8}
             >
-              <AppIcon
-                name={liveSensorOn && sensorAvailable ? 'sensor' : 'settings'}
-                size={16}
-                color={liveSensorOn && sensorAvailable ? '#15803D' : '#4B5563'}
+              <View
+                style={[
+                  styles.ctrlDot,
+                  {
+                    backgroundColor:
+                      liveSensorOn && sensorAvailable ? colors.success : colors.inkMuted,
+                  },
+                ]}
               />
-              <Text
-                style={{
-                  fontSize: 11,
-                  fontWeight: '700',
-                  color: liveSensorOn && sensorAvailable ? '#15803D' : '#4B5563',
-                }}
-              >
-                {liveSensorOn && sensorAvailable ? 'Live Sensor' : 'Manual'}
+              <Text style={styles.ctrlText}>
+                {liveSensorOn && sensorAvailable ? 'Using phone compass' : 'Setting by hand'}
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               onPress={() => setBearingLocked((l) => !l)}
-              style={[styles.ctrlBadge, bearingLocked ? styles.ctrlLocked : styles.ctrlManual]}
+              style={styles.ctrlBadge}
+              hitSlop={8}
             >
               <AppIcon
                 name={bearingLocked ? 'lock' : 'pin'}
                 size={16}
-                color={bearingLocked ? '#FFFFFF' : '#374151'}
+                color={bearingLocked ? colors.primary : colors.inkMuted}
+                strokeWidth={1.4}
               />
-              <Text
-                style={{
-                  fontSize: 11,
-                  fontWeight: '700',
-                  color: bearingLocked ? '#FFFFFF' : '#374151',
-                }}
-              >
-                {bearingLocked ? 'Locked' : 'Pin Bearing'}
+              <Text style={[styles.ctrlText, bearingLocked && { color: colors.primary }]}>
+                {bearingLocked ? 'Held' : 'Hold reading'}
               </Text>
             </TouchableOpacity>
           </View>
 
-          {/* Precision SVG 360° Tick Compass (matching Image 5) */}
+          {/* 360° tick compass */}
           <View style={{ alignItems: 'center', gap: 10 }}>
             <Text style={styles.pointerQuestion}>▼</Text>
             <Svg width={250} height={250} viewBox="0 0 260 260">
@@ -278,7 +266,7 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
                   cy="130"
                   r="96"
                   fill="#FFFFFF"
-                  stroke="#1F2937"
+                  stroke="#2A211B"
                   strokeWidth="1.5"
                 />
                 {ticks.map((deg) => {
@@ -301,7 +289,7 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
                         y1={y1}
                         x2={x2}
                         y2={y2}
-                        stroke="#111827"
+                        stroke="#2A211B"
                         strokeWidth={isMajor ? 2 : 1}
                       />
                       {isMajor && (
@@ -310,7 +298,7 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
                           y={ly + 4}
                           fontSize="10"
                           fontWeight="700"
-                          fill="#111827"
+                          fill="#2A211B"
                           textAnchor="middle"
                         >
                           {deg}
@@ -321,44 +309,43 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
                 })}
 
                 {/* Cardinal Labels inside ring */}
-                <SvgText x="130" y="64" fontSize="14" fontWeight="800" fill="#DC2626" textAnchor="middle">
+                <SvgText x="130" y="64" fontSize="14" fontWeight="800" fill="#B3341F" textAnchor="middle">
                   N
                 </SvgText>
-                <SvgText x="196" y="135" fontSize="14" fontWeight="800" fill="#111827" textAnchor="middle">
+                <SvgText x="196" y="135" fontSize="14" fontWeight="800" fill="#2A211B" textAnchor="middle">
                   E
                 </SvgText>
-                <SvgText x="130" y="206" fontSize="14" fontWeight="800" fill="#111827" textAnchor="middle">
+                <SvgText x="130" y="206" fontSize="14" fontWeight="800" fill="#2A211B" textAnchor="middle">
                   S
                 </SvgText>
-                <SvgText x="64" y="135" fontSize="14" fontWeight="800" fill="#111827" textAnchor="middle">
+                <SvgText x="64" y="135" fontSize="14" fontWeight="800" fill="#2A211B" textAnchor="middle">
                   W
                 </SvgText>
 
                 {/* Crosshair lines */}
-                <Line x1="130" y1="74" x2="130" y2="186" stroke="#9CA3AF" strokeWidth="1.2" />
-                <Line x1="74" y1="130" x2="186" y2="130" stroke="#9CA3AF" strokeWidth="1.2" />
+                <Line x1="130" y1="74" x2="130" y2="186" stroke="#A39484" strokeWidth="1.2" />
+                <Line x1="74" y1="130" x2="186" y2="130" stroke="#A39484" strokeWidth="1.2" />
 
                 {/* Center Emblem */}
-                <Circle cx="130" cy="130" r="22" fill="#FFFFFF" stroke="#9CA3AF" strokeWidth="1.5" />
-                <SvgText x="130" y="136" fontSize="20" fontWeight="800" fill="#F97316" textAnchor="middle">
+                <Circle cx="130" cy="130" r="22" fill="#FFFFFF" stroke="#A39484" strokeWidth="1.5" />
+                <SvgText x="130" y="136" fontSize="20" fontWeight="800" fill="#C8531A" textAnchor="middle">
                   ॐ
                 </SvgText>
               </G>
             </Svg>
 
-            {/* Degree Pill + Verdict */}
-            <View style={styles.degreePill}>
-              <Text style={styles.degreePillText}>
-                {degree}° {dirLabel}
-              </Text>
-            </View>
+            {/* Reading + verdict */}
+            <Text style={styles.degreePillText}>
+              {degree}° <Text style={styles.degreeDir}>{dirLabel}</Text>
+            </Text>
             <Text style={[styles.verdictText, { color: verdictColor }]}>{verdict}</Text>
 
             {hasInterference && (
               <View style={styles.warnBox}>
-                <AppIcon name="warning" size={16} color="#B91C1C" />
+                <AppIcon name="warning" size={16} color={colors.danger} strokeWidth={1.4} />
                 <Text style={styles.warnText}>
-                  Magnetic interference ({microTesla} μT) — move away from metal or use Manual mode
+                  Something metal nearby is confusing the compass ({microTesla} μT). Step away from
+                  it, or set the direction by hand.
                 </Text>
               </View>
             )}
@@ -379,26 +366,28 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
             )}
           </View>
 
-          {/* Vaastu Q&A Guidance Cards (Images 1 & 4) */}
-          <View style={{ gap: 12 }}>
-            {tips.map((tip, i) => (
-              <View key={i} style={styles.qaCard}>
-                <Text style={styles.qaQuestion}>{tip.q}</Text>
-                <Text style={styles.qaAnswer}>{tip.a}</Text>
-              </View>
-            ))}
+          {/* Vaastu questions people usually ask */}
+          <View>
+            <Text style={styles.eyebrow}>Common questions</Text>
+            <Text style={styles.sectionTitle}>For your {selectedArea.name.toLowerCase()}</Text>
+            <View style={styles.qaList}>
+              {tips.map((tip, i) => (
+                <View key={i} style={[styles.qaCard, i > 0 && styles.qaDivider]}>
+                  <Text style={styles.qaQuestion}>{tip.q}</Text>
+                  <Text style={styles.qaAnswer}>{tip.a}</Text>
+                </View>
+              ))}
+            </View>
           </View>
 
-          {/* Talk to Vaastu Expert Bar (Image 4) */}
+          {/* Talk to a Vaastu expert */}
           <View style={styles.expertBar}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
-              <View style={styles.expertIcon}>
-                <AppIcon name="phone" size={16} color="#FFFFFF" />
-              </View>
-              <Text style={styles.expertText}>Talk to Vaastu expert.</Text>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={styles.expertText}>Not sure about your layout?</Text>
+              <Text style={styles.expertSub}>A Vaastu Acharya can look at it with you.</Text>
             </View>
             <TouchableOpacity onPress={onNavigateHome} style={styles.consultBtn}>
-              <Text style={styles.consultBtnText}>Consult now</Text>
+              <Text style={styles.consultBtnText}>Talk now</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
@@ -406,18 +395,21 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
     );
   }
 
-  // ================= HOME / OFFICE ROOM LIST SCREEN (Images 2, 3 & 6) =================
+  // ================= HOME / OFFICE ROOM LIST SCREEN =================
   return (
     <View style={styles.listRoot}>
       {/* Top Bar */}
       <View style={styles.topBar}>
-        <Text style={styles.listTitle}>Vaastu</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.eyebrow}>Vaastu Shastra</Text>
+          <Text style={styles.listTitle}>Which room are you checking?</Text>
+        </View>
         <TouchableOpacity
           onPress={() => setShowAboutModal(true)}
           style={styles.iconBtn}
           accessibilityLabel="About Vaastu"
         >
-          <AppIcon name="help" size={20} color="#374151" />
+          <AppIcon name="help" size={20} color={colors.inkMuted} strokeWidth={1.4} />
         </TouchableOpacity>
       </View>
 
@@ -460,12 +452,12 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
             style={[styles.listRow, idx === areas.length - 1 && { borderBottomWidth: 0 }]}
           >
             <Text style={styles.listRowText}>{area.name}</Text>
-            <AppIcon name="chevronRight" size={16} color="#6B7280" />
+            <AppIcon name="chevronRight" size={16} color={colors.inkMuted} />
           </TouchableOpacity>
         ))}
       </View>
 
-      {/* About Vaastu Modal (Image 6) */}
+      {/* About Vaastu modal */}
       <Modal visible={showAboutModal} animationType="fade" transparent>
         <View style={styles.modalOverlay}>
           <View style={styles.aboutCard}>
@@ -474,19 +466,18 @@ export const VaastuCompass: React.FC<VaastuCompassProps> = ({ onNavigateHome }) 
               style={styles.aboutClose}
               accessibilityLabel="Close"
             >
-              <AppIcon name="close" size={20} color="#111827" />
+              <AppIcon name="close" size={20} color={colors.inkMuted} />
             </TouchableOpacity>
-            <Text style={styles.aboutTitle}>About Vaastu</Text>
+            <Text style={styles.aboutTitle}>What is Vaastu?</Text>
             <Text style={styles.aboutBody}>
-              Vaastu is an ancient Indian science which helps to identify energy associated with
-              each space, building or land. It focuses on creating harmonious and balanced living
-              spaces with energy flows.
+              Vaastu is the old Indian way of reading the energy of a space. It looks at which
+              direction each room faces, so your home or office feels balanced and easy to live in.
             </Text>
             <TouchableOpacity
               onPress={() => setShowAboutModal(false)}
               style={styles.aboutBtn}
             >
-              <Text style={styles.aboutBtnText}>Explore Home/Office</Text>
+              <Text style={styles.aboutBtnText}>Pick a room</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -506,40 +497,37 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   iconBtn: { padding: 4 },
-  listTitle: { color: '#111827', fontSize: 18, fontWeight: '800' },
-  topTitle: { flex: 1, color: '#111827', fontSize: 17, fontWeight: '800' },
-  shareBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    backgroundColor: '#FFFFFF',
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
+  listTitle: { ...typography.h1, color: colors.ink },
+  topTitle: { flex: 1, ...typography.h2, color: colors.ink },
+  shareText: {
+    color: colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
-  shareText: { color: '#111827', fontSize: 12, fontWeight: '700' },
   underlineTabs: {
     flexDirection: 'row',
+    gap: 22,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-    marginBottom: 4,
+    borderBottomColor: colors.border,
+    marginTop: 6,
+    marginBottom: 10,
   },
   underlineTab: {
     paddingVertical: 10,
-    paddingHorizontal: 22,
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
+    marginBottom: -1,
   },
-  underlineTabActive: { borderBottomColor: '#F97316' },
-  underlineTabText: { color: '#6B7280', fontSize: 14, fontWeight: '700' },
-  underlineTabTextActive: { color: '#F97316' },
+  underlineTabActive: { borderBottomColor: colors.primary },
+  underlineTabText: { color: colors.inkMuted, fontSize: 15, fontWeight: '500' },
+  underlineTabTextActive: { color: colors.ink, fontWeight: '600' },
   listCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   listRow: {
@@ -547,142 +535,120 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 15,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: colors.borderSubtle,
   },
-  listRowText: { color: '#111827', fontSize: 15, fontWeight: '600' },
+  listRowText: { color: colors.ink, fontSize: 15 },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(42,33,27,0.5)',
     justifyContent: 'center',
     padding: 24,
   },
   aboutCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     padding: 22,
-    alignItems: 'center',
-    gap: 14,
+    gap: 12,
   },
   aboutClose: { alignSelf: 'flex-end' },
-  aboutTitle: { color: '#111827', fontSize: 18, fontWeight: '800' },
-  aboutBody: { color: '#374151', fontSize: 14, lineHeight: 21, textAlign: 'center' },
+  aboutTitle: { ...typography.h1, color: colors.ink },
+  aboutBody: { ...typography.body, color: colors.inkSecondary },
   aboutBtn: {
-    width: '100%',
-    backgroundColor: '#F97316',
+    backgroundColor: colors.primary,
     paddingVertical: 13,
-    borderRadius: 12,
+    borderRadius: radii.md,
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: 6,
   },
-  aboutBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  aboutBtnText: { color: colors.inkInverse, fontSize: 15, fontWeight: '600' },
 
-  // Detail Compass
+  // Detail compass
   promptBanner: {
-    backgroundColor: '#0F766E',
-    borderRadius: 14,
-    padding: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.gold,
+    backgroundColor: colors.surface,
+    borderRadius: radii.sm,
   },
-  promptIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  promptText: {
+    flex: 1,
+    fontFamily: fonts.serif,
+    fontStyle: 'italic',
+    color: colors.ink,
+    fontSize: 15,
   },
-  promptText: { flex: 1, color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
-  promptCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.55)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  instruction: { color: '#6B7280', fontSize: 14, textAlign: 'center', lineHeight: 20 },
+  promptLink: { color: colors.primary, fontSize: 13, fontWeight: '600', textDecorationLine: 'underline' },
+  instruction: { color: colors.inkMuted, fontSize: 14, textAlign: 'center', lineHeight: 21 },
+  instructionStrong: { color: colors.ink, fontWeight: '600' },
   controlsRow: { flexDirection: 'row', justifyContent: 'space-between' },
   ctrlBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    borderWidth: 1,
+    gap: 6,
+    paddingVertical: 4,
   },
-  ctrlLive: { backgroundColor: '#DCFCE7', borderColor: '#86EFAC' },
-  ctrlManual: { backgroundColor: '#F3F4F6', borderColor: '#D1D5DB' },
-  ctrlLocked: { backgroundColor: '#F97316', borderColor: '#EA580C' },
-  pointerQuestion: { color: '#EF4444', fontSize: 18, fontWeight: '900', marginBottom: -8 },
-  degreePill: {
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
-  },
-  degreePillText: { color: '#1D4ED8', fontSize: 14, fontWeight: '700' },
-  verdictText: { fontSize: 22, fontWeight: '900' },
+  ctrlDot: { width: 7, height: 7, borderRadius: 4 },
+  ctrlText: { color: colors.inkSecondary, fontSize: 12.5, fontWeight: '500' },
+  pointerQuestion: { color: colors.danger, fontSize: 18, fontWeight: '700', marginBottom: -8 },
+  degreePillText: { fontFamily: fonts.serif, color: colors.ink, fontSize: 30, fontWeight: '600' },
+  degreeDir: { fontSize: 16, fontStyle: 'italic', color: colors.inkMuted, fontWeight: '400' },
+  verdictText: { fontFamily: fonts.serif, fontSize: 20, fontWeight: '600', marginTop: -4 },
   warnBox: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FECACA',
-    padding: 8,
-    borderRadius: 10,
+    alignItems: 'flex-start',
+    gap: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.danger,
+    backgroundColor: colors.dangerSoft,
+    borderRadius: radii.sm,
   },
-  warnText: { color: '#B91C1C', fontSize: 11, fontWeight: '600', flex: 1 },
+  warnText: { color: colors.ink, fontSize: 12.5, lineHeight: 18, flex: 1 },
   adjBtn: {
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 10,
-    backgroundColor: '#FFEDD5',
+    borderRadius: radii.sm,
     borderWidth: 1,
-    borderColor: '#FDBA74',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  adjBtnText: { color: '#C2410C', fontSize: 12, fontWeight: '800' },
-  qaCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+  adjBtnText: { color: colors.ink, fontSize: 13, fontWeight: '600' },
+  sectionTitle: { ...typography.h2, color: colors.ink, marginBottom: 8 },
+  qaList: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    padding: 14,
-    gap: 6,
+    borderColor: colors.border,
+    paddingHorizontal: 14,
   },
-  qaQuestion: { color: '#111827', fontSize: 14, fontWeight: '800' },
-  qaAnswer: { color: '#4B5563', fontSize: 13, lineHeight: 19 },
+  qaCard: { paddingVertical: 14, gap: 5 },
+  qaDivider: { borderTopWidth: 1, borderTopColor: colors.borderSubtle },
+  qaQuestion: { color: colors.ink, fontSize: 14.5, fontWeight: '600', lineHeight: 20 },
+  qaAnswer: { color: colors.inkSecondary, fontSize: 13.5, lineHeight: 20 },
   expertBar: {
-    backgroundColor: '#FDE047',
-    borderRadius: 14,
-    padding: 12,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.goldBorder,
+    backgroundColor: colors.goldSoft,
+    padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
+    gap: 12,
   },
-  expertIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F97316',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  expertText: { color: '#111827', fontSize: 14, fontWeight: '800' },
+  expertText: { fontFamily: fonts.serif, color: colors.ink, fontSize: 16, fontWeight: '600' },
+  expertSub: { color: colors.inkSecondary, fontSize: 12.5 },
   consultBtn: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.primary,
     paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
+    paddingVertical: 9,
+    borderRadius: radii.sm,
   },
-  consultBtnText: { color: '#111827', fontSize: 12, fontWeight: '800' },
+  consultBtnText: { color: colors.inkInverse, fontSize: 13, fontWeight: '600' },
 });

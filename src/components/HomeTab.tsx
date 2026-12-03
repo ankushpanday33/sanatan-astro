@@ -17,19 +17,21 @@ import {
   STORIES,
 } from '../data/mockData';
 import { Astrologer, StoryItem, TabId } from '../types';
-import { colors, radii, shadows } from '../theme/tokens';
+import { colors, fonts, radii, spacing, typography } from '../theme/tokens';
 import { AppIcon, AppIconName } from './AppIcon';
 import { AvatarBadge } from './AvatarBadge';
-import { EmptyState } from './ui';
+import { EmptyState, SectionHeader } from './ui';
 
-const STORY_ICON_MAP: { icon: AppIconName; color: string; bg: string }[] = [
-  { icon: 'sun', color: '#D97706', bg: '#FEF3C7' },
-  { icon: 'sparkles', color: '#BE185D', bg: '#FCE7F3' },
-  { icon: 'compass', color: '#6D28D9', bg: '#F5F3FF' },
-  { icon: 'calendar', color: '#0369A1', bg: '#F0F9FF' },
-  { icon: 'heart', color: '#15803D', bg: '#F0FDF4' },
-  { icon: 'flame', color: '#EA580C', bg: '#FFF7ED' },
-];
+// One quiet tone for every story, instead of a different hue per circle.
+const STORY_ICONS: AppIconName[] = ['sun', 'sparkles', 'compass', 'calendar', 'heart', 'flame'];
+
+const HINDI_DAYS = ['Ravivaar', 'Somvaar', 'Mangalvaar', 'Budhvaar', 'Guruvaar', 'Shukravaar', 'Shanivaar'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function todayLine(): string {
+  const d = new Date();
+  return `${HINDI_DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+}
 
 interface HomeTabProps {
   onOpenStory: (story: StoryItem) => void;
@@ -47,7 +49,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   onApplyCoupon,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [showFilters, setShowFilters] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
   const [selectedModality, setSelectedModality] = useState('All');
   const [selectedProblem, setSelectedProblem] = useState('All');
   const [badgeFilter, setBadgeFilter] = useState<'All' | 'VIP' | 'Celebrity'>('All');
@@ -70,148 +72,138 @@ export const HomeTab: React.FC<HomeTabProps> = ({
     return qMatch && modMatch && probMatch && badgeMatch;
   });
 
+  const activeFilterCount =
+    (selectedModality !== 'All' ? 1 : 0) + (selectedProblem !== 'All' ? 1 : 0);
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 32, gap: 18 }}>
-      {/* Search + Filter Bar matching Reference 1 */}
-      <View style={styles.searchWrap}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40, gap: 28 }}>
+      {/* Greeting */}
+      <View style={styles.greeting}>
+        <Text style={styles.dateLine}>{todayLine()}</Text>
+        <Text style={styles.hello}>Namaste. Aaj kya poochna hai?</Text>
         <View style={styles.searchBox}>
-          <AppIcon name="search" size={16} color="#6B7280" />
+          <AppIcon name="search" size={16} color={colors.inkMuted} />
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholder="Search by name, modality, problem..."
-            placeholderTextColor="#9CA3AF"
+            placeholder="Shaadi, career, Vaastu, ya kisi jyotishi ka naam"
+            placeholderTextColor={colors.inkMuted}
             style={styles.searchInput}
           />
-          <TouchableOpacity
-            onPress={() => setShowFilters((s) => !s)}
-            style={styles.filterToggle}
-          >
-            <AppIcon name="filter" size={16} color="#4B5563" />
-            <Text style={styles.filterToggleText}>Filter</Text>
+          <TouchableOpacity onPress={() => setShowFilters((s) => !s)} hitSlop={8}>
+            <Text style={styles.filterLink}>
+              Filter{activeFilterCount ? ` (${activeFilterCount})` : ''}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
 
-      {/* 1. WhatsApp-style Stories Row */}
+      {/* Stories */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }}
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: 14, paddingVertical: 2 }}
       >
-        {STORIES.map((story, idx) => {
-          const storyMeta = STORY_ICON_MAP[idx % STORY_ICON_MAP.length];
-          return (
-            <TouchableOpacity
-              key={story.id}
-              onPress={() => onOpenStory(story)}
-              style={styles.storyItem}
-              activeOpacity={0.8}
-            >
-              <View style={styles.storyRing}>
-                <View style={[styles.storyInner, { backgroundColor: storyMeta.bg }]}>
-                  <AppIcon name={storyMeta.icon} size={24} color={storyMeta.color} />
-                </View>
-                {story.badge && (
-                  <View
-                    style={[
-                      styles.storyBadge,
-                      { backgroundColor: story.badge === 'LIVE' ? colors.danger : colors.primary },
-                    ]}
-                  >
-                    <Text style={styles.storyBadgeText}>{story.badge}</Text>
-                  </View>
-                )}
+        {STORIES.map((story, idx) => (
+          <TouchableOpacity
+            key={story.id}
+            onPress={() => onOpenStory(story)}
+            style={styles.storyItem}
+            activeOpacity={0.8}
+          >
+            <View style={styles.storyRing}>
+              <View style={styles.storyInner}>
+                <AppIcon
+                  name={STORY_ICONS[idx % STORY_ICONS.length]}
+                  size={24}
+                  color={colors.primary}
+                  strokeWidth={1.4}
+                />
               </View>
-              <Text style={styles.storyTitle} numberOfLines={1}>
-                {story.title}
+            </View>
+            {story.badge ? (
+              <Text
+                style={[
+                  styles.storyBadge,
+                  { color: story.badge === 'LIVE' ? colors.danger : colors.gold },
+                ]}
+              >
+                {story.badge === 'LIVE' ? '● LIVE' : story.badge}
               </Text>
-            </TouchableOpacity>
-          );
-        })}
+            ) : null}
+            <Text style={styles.storyTitle} numberOfLines={2}>
+              {story.title}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </ScrollView>
 
-      {/* 2. Deep Indigo/Purple Promo Banner matching Reference 1 */}
+      {/* Offer, styled like a torn coupon stub */}
       <View style={styles.section}>
-        <View style={styles.promoBanner}>
+        <View style={styles.offer}>
           <View style={{ flex: 1, gap: 6 }}>
-            <Text style={styles.promoTop}>First Month Subscription</Text>
-            <View style={styles.promoHighlightRow}>
-              <View style={styles.redPill}>
-                <Text style={styles.redPillText}>20% OFF</Text>
-              </View>
-              <Text style={styles.promoExtra}>Astro20</Text>
-            </View>
-            <Text style={styles.promoSub}>+ Get 2 Vedic Reports FREE</Text>
-            <TouchableOpacity onPress={onApplyCoupon} style={styles.claimBtn} activeOpacity={0.85}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                {couponApplied && <AppIcon name="check" size={16} color={colors.success} />}
-                <Text style={styles.claimBtnText}>
-                  {couponApplied ? 'Astro20 Active' : 'Claim Now'}
-                </Text>
-              </View>
+            <Text style={styles.offerEyebrow}>Pehle mahine ke liye</Text>
+            <Text style={styles.offerTitle}>Subscription par 20% kam, aur 2 Vedic reports muft.</Text>
+            <TouchableOpacity
+              onPress={onApplyCoupon}
+              style={styles.offerBtn}
+              activeOpacity={0.85}
+              disabled={couponApplied}
+            >
+              {couponApplied ? <AppIcon name="check" size={16} color={colors.ink} /> : null}
+              <Text style={styles.offerBtnText}>
+                {couponApplied ? 'Code lag gaya' : 'Code lagayein'}
+              </Text>
             </TouchableOpacity>
           </View>
-          <View style={styles.promoRightIcon}>
-            <AppIcon name="lotus" size={48} color="#FDE68A" strokeWidth={1.5} />
-            <Text style={styles.limitedText}>Limited Time Offer</Text>
+          <View style={styles.offerStub}>
+            <Text style={styles.stubLabel}>CODE</Text>
+            <Text style={styles.stubCode}>ASTRO20</Text>
           </View>
         </View>
       </View>
 
-      {/* 3. Our Astrologers (6 Personas + Filters) */}
+      {/* Astrologers */}
       <View style={styles.section}>
-        <View style={styles.rowBetween}>
-          <Text style={styles.heading}>Our Astrologers</Text>
-          <View style={styles.segment}>
-            {(['All', 'VIP', 'Celebrity'] as const).map((b) => (
-              <TouchableOpacity
-                key={b}
-                onPress={() => setBadgeFilter(b)}
-                style={[styles.segBtn, badgeFilter === b && styles.segBtnActive]}
-              >
-                <Text style={[styles.segText, badgeFilter === b && styles.segTextActive]}>{b}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
+        <SectionHeader eyebrow="Baat karein" title="Hamare jyotishi" />
+
+        <View style={styles.tabs}>
+          {(['All', 'VIP', 'Celebrity'] as const).map((b) => (
+            <TouchableOpacity key={b} onPress={() => setBadgeFilter(b)} style={styles.tabBtn}>
+              <Text style={[styles.tabText, badgeFilter === b && styles.tabTextActive]}>
+                {b === 'All' ? 'Sabhi' : b}
+              </Text>
+              <View style={[styles.tabRule, badgeFilter === b && styles.tabRuleActive]} />
+            </TouchableOpacity>
+          ))}
         </View>
 
         {showFilters && (
-          <View style={{ marginTop: 10, gap: 8 }}>
-            <Text style={styles.filterLabel}>Modalities</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+          <View style={{ marginTop: spacing.md, gap: spacing.sm }}>
+            <Text style={styles.filterLabel}>Vidya</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
               {MODALITIES_FILTER.map((mod) => (
                 <TouchableOpacity
                   key={mod}
                   onPress={() => setSelectedModality(mod)}
-                  style={[styles.filterPill, selectedModality === mod && styles.filterPillActive]}
+                  style={[styles.chip, selectedModality === mod && styles.chipActive]}
                 >
-                  <Text
-                    style={[
-                      styles.filterPillText,
-                      selectedModality === mod && styles.filterPillTextActive,
-                    ]}
-                  >
+                  <Text style={[styles.chipText, selectedModality === mod && styles.chipTextActive]}>
                     {mod}
                   </Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
 
-            <Text style={styles.filterLabel}>Problems They Solve</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+            <Text style={styles.filterLabel}>Kis baat mein madad chahiye</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
               {PROBLEMS_FILTER.map((prob) => (
                 <TouchableOpacity
                   key={prob}
                   onPress={() => setSelectedProblem(prob)}
-                  style={[styles.filterPill, selectedProblem === prob && styles.filterPillGreen]}
+                  style={[styles.chip, selectedProblem === prob && styles.chipActive]}
                 >
-                  <Text
-                    style={[
-                      styles.filterPillText,
-                      selectedProblem === prob && styles.filterPillTextActive,
-                    ]}
-                  >
+                  <Text style={[styles.chipText, selectedProblem === prob && styles.chipTextActive]}>
                     {prob}
                   </Text>
                 </TouchableOpacity>
@@ -220,14 +212,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </View>
         )}
 
-        {/* Astrologer Cards matching Reference 1 */}
-        <View style={{ gap: 12, marginTop: 12 }}>
+        <View style={{ marginTop: spacing.md }}>
           {filteredAstrologers.length === 0 ? (
             <EmptyState
               icon="search"
-              title="No matching astrologers"
-              description="Try clearing your search or switching modality and problem filters."
-              actionLabel="Reset Filters"
+              title="Koi jyotishi nahi mila"
+              description="Search thoda chhota karke dekhiye, ya filters hata dijiye."
+              actionLabel="Filters hatayein"
               onAction={() => {
                 setSearchQuery('');
                 setSelectedModality('All');
@@ -236,87 +227,65 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               }}
             />
           ) : (
-            filteredAstrologers.map((astro) => {
+            filteredAstrologers.map((astro, i) => {
+              const online = astro.status === 'online';
               const statusColor =
-                astro.status === 'online'
-                  ? '#22C55E'
-                  : astro.status === 'busy'
-                  ? '#F59E0B'
-                  : '#9CA3AF';
-              const statusLabel =
-                astro.status === 'online'
-                  ? 'Available'
-                  : astro.status === 'busy'
-                  ? `Busy (${astro.waitMinutes}m)`
-                  : `Offline (${astro.waitMinutes}m)`;
+                online ? colors.success : astro.status === 'busy' ? colors.gold : colors.inkMuted;
+              const statusLabel = online
+                ? 'Abhi available'
+                : astro.status === 'busy'
+                ? `Busy, ${astro.waitMinutes} min mein free`
+                : `Offline, ${astro.waitMinutes} min mein`;
 
               return (
-                <View key={astro.id} style={styles.astroCard}>
-                  <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
-                    {/* Left Avatar + Star Rating Pill */}
-                    <TouchableOpacity
-                      onPress={() => onSelectAstrologer(astro, 'profile')}
-                      style={{ alignItems: 'center' }}
-                      activeOpacity={0.8}
-                    >
-                      <AvatarBadge name={astro.name} size={58} ringColor={statusColor} />
-                      <View style={styles.ratingBadge}>
-                        <Text style={styles.ratingBadgeText}>{astro.rating}</Text>
-                        <AppIcon name="star" size={16} color={colors.ink} />
-                      </View>
-                    </TouchableOpacity>
+                <View
+                  key={astro.id}
+                  style={[styles.astroRow, i < filteredAstrologers.length - 1 && styles.astroDivider]}
+                >
+                  <TouchableOpacity
+                    onPress={() => onSelectAstrologer(astro, 'profile')}
+                    activeOpacity={0.8}
+                  >
+                    <AvatarBadge name={astro.name} size={64} ringColor={colors.border} />
+                  </TouchableOpacity>
 
-                    {/* Center Info */}
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <View style={styles.rowBetween}>
-                        <TouchableOpacity
-                          onPress={() => onSelectAstrologer(astro, 'profile')}
-                          style={{ flex: 1, marginRight: 6 }}
-                        >
-                          <Text style={styles.astroName} numberOfLines={1}>
-                            {astro.name}
-                          </Text>
-                        </TouchableOpacity>
-                        <View
-                          style={[
-                            styles.badgePill,
-                            astro.badge === 'Celebrity' ? styles.celebBadge : styles.vipBadge,
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              styles.badgePillText,
-                              astro.badge === 'Celebrity' && { color: '#78350F' },
-                            ]}
-                          >
-                            {astro.badge}
-                          </Text>
-                        </View>
-                      </View>
-                      <Text style={styles.astroSub}>{astro.modalities.join(', ')}</Text>
-                      <Text style={styles.astroSub}>{astro.languages.join(', ')}</Text>
-                      <Text style={styles.astroSub}>
-                        Exp: {astro.experienceYears} Years •{' '}
-                        <Text style={{ color: statusColor, fontWeight: '700' }}>{statusLabel}</Text>
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <Text style={styles.astroBadge}>{astro.badge}</Text>
+                    <TouchableOpacity onPress={() => onSelectAstrologer(astro, 'profile')}>
+                      <Text style={styles.astroName} numberOfLines={1}>
+                        {astro.name}
                       </Text>
-                      <Text style={styles.priceText}>₹{astro.pricePerMin}/min</Text>
+                    </TouchableOpacity>
+                    <Text style={styles.astroSub} numberOfLines={1}>
+                      {astro.modalities.join(', ')}
+                    </Text>
+                    <Text style={styles.astroMeta}>
+                      {astro.experienceYears} saal ka anubhav · {astro.languages.join(', ')} ·{' '}
+                      <Text style={{ color: colors.ink, fontWeight: '600' }}>★ {astro.rating}</Text>
+                    </Text>
+                    <View style={styles.statusRow}>
+                      <View style={[styles.statusDot, { backgroundColor: statusColor }]} />
+                      <Text style={[styles.statusText, { color: statusColor }]}>{statusLabel}</Text>
                     </View>
-                  </View>
 
-                  <View style={styles.astroActions}>
-                    <TouchableOpacity
-                      onPress={() => onSelectAstrologer(astro, 'profile')}
-                      style={styles.outlineBtn}
-                    >
-                      <Text style={styles.outlineBtnText}>View Profile</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => onSelectAstrologer(astro, 'chat')}
-                      style={styles.chatCtaBtn}
-                    >
-                      <AppIcon name="chat" size={16} color="#FFFFFF" />
-                      <Text style={styles.chatCtaText}>Connect Chat</Text>
-                    </TouchableOpacity>
+                    <View style={styles.astroActions}>
+                      <Text style={styles.price}>
+                        ₹{astro.pricePerMin}
+                        <Text style={styles.priceUnit}>/min</Text>
+                      </Text>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+                        <TouchableOpacity onPress={() => onSelectAstrologer(astro, 'profile')} hitSlop={8}>
+                          <Text style={styles.textLink}>Profile</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          onPress={() => onSelectAstrologer(astro, 'chat')}
+                          style={styles.chatBtn}
+                          activeOpacity={0.85}
+                        >
+                          <Text style={styles.chatBtnText}>Baat karein</Text>
+                        </TouchableOpacity>
+                      </View>
+                    </View>
                   </View>
                 </View>
               );
@@ -325,56 +294,54 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         </View>
       </View>
 
-      {/* 4. Reports You Can Buy */}
-      <View style={styles.section}>
-        <View style={styles.rowBetween}>
-          <View>
-            <Text style={styles.heading}>Reports You Can Buy</Text>
-            <Text style={styles.muted}>₹149/report • Or 2 FREE with Subscription</Text>
-          </View>
-          <TouchableOpacity onPress={() => onNavigateTab('reports')}>
-            <Text style={styles.viewAll}>View All</Text>
-          </TouchableOpacity>
+      {/* Reports */}
+      <View>
+        <View style={styles.section}>
+          <SectionHeader
+            eyebrow="Likhit report"
+            title="Aapki kundli, vistaar se"
+            subtitle="₹149 har report, ya subscription ke saath 2 muft"
+            actionLabel="Sab dekhein"
+            onAction={() => onNavigateTab('reports')}
+          />
         </View>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 12, marginTop: 10 }}
+          contentContainerStyle={{ gap: spacing.md, paddingHorizontal: spacing.lg, marginTop: spacing.md }}
         >
-          {REPORTS.slice(0, 4).map((rep) => (
+          {REPORTS.slice(0, 4).map((rep, i) => (
             <TouchableOpacity
               key={rep.id}
               onPress={() => onNavigateTab('reports')}
               style={styles.reportCard}
+              activeOpacity={0.85}
             >
-              <View style={styles.rowBetween}>
-                <View style={styles.reportIconBox}>
-                  <AppIcon name="book" size={20} color={colors.primary} />
-                </View>
-                <View style={styles.pricePill}>
-                  <Text style={styles.pricePillText}>₹{rep.price}</Text>
-                </View>
-              </View>
-              <Text style={styles.cardTitle} numberOfLines={2}>
+              <Text style={styles.reportNum}>{String(i + 1).padStart(2, '0')}</Text>
+              <Text style={styles.reportTitle} numberOfLines={2}>
                 {rep.title}
               </Text>
-              <Text style={styles.muted} numberOfLines={2}>
+              <Text style={styles.reportDesc} numberOfLines={3}>
                 {rep.shortDesc}
               </Text>
-              <Text style={styles.orangeLink}>{rep.pages} Pages PDF • Buy →</Text>
+              <View style={styles.reportFoot}>
+                <Text style={styles.reportPrice}>₹{rep.price}</Text>
+                <Text style={styles.reportPages}>{rep.pages} pages</Text>
+              </View>
             </TouchableOpacity>
           ))}
         </ScrollView>
       </View>
 
-      {/* 5. Testimonials as Reels */}
-      <View style={styles.section}>
-        <Text style={styles.heading}>Devotee Reels</Text>
-        <Text style={styles.muted}>Real stories of clarity & transformation</Text>
+      {/* Testimonials */}
+      <View>
+        <View style={styles.section}>
+          <SectionHeader eyebrow="Unki zubaani" title="Jinhe raah mili" />
+        </View>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 12, marginTop: 10 }}
+          contentContainerStyle={{ gap: spacing.md, paddingHorizontal: spacing.lg, marginTop: spacing.md }}
         >
           {REEL_TESTIMONIALS.map((reel) => {
             const isPlaying = playingReel === reel.id;
@@ -383,44 +350,40 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               <View key={reel.id} style={styles.reelCard}>
                 <View style={styles.rowBetween}>
                   <Text style={styles.reelTopic}>{reel.topic}</Text>
-                  <Text style={{ color: '#E5E7EB', fontSize: 11 }}>{reel.duration}</Text>
+                  <TouchableOpacity
+                    onPress={() => setPlayingReel(isPlaying ? null : reel.id)}
+                    style={styles.reelPlay}
+                    accessibilityLabel={isPlaying ? 'Pause reel' : 'Play reel'}
+                  >
+                    <AppIcon name={isPlaying ? 'pause' : 'play'} size={16} color={colors.goldBorder} />
+                    <Text style={styles.reelDuration}>{reel.duration}</Text>
+                  </TouchableOpacity>
                 </View>
 
-                <TouchableOpacity
-                  onPress={() => setPlayingReel(isPlaying ? null : reel.id)}
-                  style={styles.reelPlayBtn}
-                  accessibilityLabel={isPlaying ? 'Pause reel' : 'Play reel'}
-                >
-                  <AppIcon name={isPlaying ? 'pause' : 'play'} size={20} color="#111827" />
-                </TouchableOpacity>
+                <Text style={styles.reelQuoteMark}>“</Text>
+                <Text style={styles.reelQuote} numberOfLines={5}>
+                  {reel.quote.replace(/^[“"]|[”"]$/g, '')}
+                </Text>
 
-                <View style={{ gap: 6 }}>
-                  <Text style={styles.reelQuote} numberOfLines={3}>
-                    {reel.quote}
-                  </Text>
-                  <View style={styles.rowBetween}>
-                    <View>
-                      <Text style={{ color: '#FDE68A', fontSize: 12, fontWeight: '700' }}>
-                        {reel.userName}
-                      </Text>
-                      <Text style={{ color: '#D1D5DB', fontSize: 10 }}>
-                        {reel.city} • {reel.astrologerName}
-                      </Text>
-                    </View>
-                    <TouchableOpacity
-                      onPress={() => setLikedReels((p) => ({ ...p, [reel.id]: !p[reel.id] }))}
-                      style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
-                    >
-                      <AppIcon
-                        name={isLiked ? 'heartSolid' : 'heart'}
-                        size={16}
-                        color={isLiked ? '#FB7185' : '#FFFFFF'}
-                      />
-                      <Text style={{ color: isLiked ? '#FB7185' : '#FFFFFF', fontSize: 12 }}>
-                        {reel.likes + (isLiked ? 1 : 0)}
-                      </Text>
-                    </TouchableOpacity>
+                <View style={[styles.rowBetween, { marginTop: 'auto' }]}>
+                  <View>
+                    <Text style={styles.reelName}>{reel.userName}</Text>
+                    <Text style={styles.reelCity}>
+                      {reel.city}, with {reel.astrologerName}
+                    </Text>
                   </View>
+                  <TouchableOpacity
+                    onPress={() => setLikedReels((p) => ({ ...p, [reel.id]: !p[reel.id] }))}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
+                    hitSlop={8}
+                  >
+                    <AppIcon
+                      name={isLiked ? 'heartSolid' : 'heart'}
+                      size={16}
+                      color={isLiked ? colors.roseBorder : colors.goldSoft}
+                    />
+                    <Text style={styles.reelLikes}>{reel.likes + (isLiked ? 1 : 0)}</Text>
+                  </TouchableOpacity>
                 </View>
               </View>
             );
@@ -428,47 +391,44 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         </ScrollView>
       </View>
 
-      {/* 6. News & Media */}
+      {/* Press */}
       <View style={styles.section}>
-        <Text style={styles.heading}>In the News & Media</Text>
-        <View style={{ gap: 8, marginTop: 8 }}>
-          {MEDIA_COVERAGE.map((m) => (
-            <View key={m.outlet} style={styles.mediaCard}>
-              <View style={styles.rowBetween}>
-                <Text style={{ color: '#EA580C', fontSize: 12, fontWeight: '800' }}>{m.outlet}</Text>
-                <Text style={styles.muted}>{m.tag}</Text>
-              </View>
-              <Text style={{ color: '#374151', fontSize: 12, marginTop: 4 }}>{m.headline}</Text>
+        <SectionHeader eyebrow="Charcha mein" title="Akhbaaron ne kya likha" />
+        <View style={{ marginTop: spacing.sm }}>
+          {MEDIA_COVERAGE.map((m, i) => (
+            <View
+              key={m.outlet}
+              style={[styles.pressRow, i < MEDIA_COVERAGE.length - 1 && styles.astroDivider]}
+            >
+              <Text style={styles.pressOutlet}>{m.outlet}</Text>
+              <Text style={styles.pressHeadline}>{m.headline}</Text>
             </View>
           ))}
         </View>
       </View>
 
-      {/* 7. Feedback to the CEO Office! + 3-Column Trust Row matching Reference */}
+      {/* Feedback */}
       <View style={styles.section}>
-        <View style={styles.feedbackCard}>
-          <Text style={styles.feedbackTitle}>Feedback to the CEO Office!</Text>
-          <Text style={styles.feedbackSub}>Share your feedback to help us improve the app</Text>
+        <View style={styles.letter}>
+          <Text style={styles.letterTitle}>Seedha CEO ko likhiye</Text>
+          <Text style={styles.letterSub}>
+            Har chitthi hum khud padhte hain. Kya achha laga, kya khala, sab batayein.
+          </Text>
           <TextInput
             value={feedbackText}
             onChangeText={(t) => {
               setFeedbackText(t);
               if (feedbackSent) setFeedbackSent(false);
             }}
-            placeholder="Start typing here..."
-            placeholderTextColor="#9CA3AF"
+            placeholder="Namaste, mujhe yeh kehna tha..."
+            placeholderTextColor={colors.inkMuted}
             multiline
             numberOfLines={4}
             textAlignVertical="top"
-            style={styles.feedbackInput}
+            style={styles.letterInput}
           />
           {feedbackSent && (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <AppIcon name="check" size={16} color={colors.success} />
-              <Text style={styles.feedbackSuccess}>
-                Thank you! Your feedback was sent to the CEO Office.
-              </Text>
-            </View>
+            <Text style={styles.letterThanks}>Dhanyavaad. Aapki baat pahunch gayi.</Text>
           )}
           <TouchableOpacity
             onPress={() => {
@@ -476,59 +436,24 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               setFeedbackText('');
               setFeedbackSent(true);
             }}
-            style={styles.sendFeedbackBtn}
+            style={styles.letterBtn}
+            activeOpacity={0.85}
           >
-            <Text style={styles.sendFeedbackText}>Send Feedback</Text>
+            <Text style={styles.letterBtnText}>Bhejein</Text>
           </TouchableOpacity>
         </View>
       </View>
 
-      {/* 3-Column Trust Badges */}
-      <View style={styles.trustGrid}>
-        <View style={styles.trustCol}>
-          <View style={styles.trustIconCircle}>
-            <AppIcon name="lock" size={24} color="#111827" strokeWidth={1.75} />
-          </View>
-          <Text style={styles.trustColText}>Private &amp;{'\n'}Confidential</Text>
-        </View>
-
-        <View style={styles.trustDivider} />
-
-        <View style={styles.trustCol}>
-          <View style={styles.trustIconCircle}>
-            <AppIcon name="user" size={24} color="#111827" strokeWidth={1.75} />
-          </View>
-          <Text style={styles.trustColText}>Verified{'\n'}Astrologers</Text>
-        </View>
-
-        <View style={styles.trustDivider} />
-
-        <View style={styles.trustCol}>
-          <View style={styles.trustIconCircle}>
-            <AppIcon name="shield" size={24} color="#111827" strokeWidth={1.75} />
-          </View>
-          <Text style={styles.trustColText}>Secure{'\n'}Payments</Text>
-        </View>
-      </View>
-
-      {/* 8. Footer */}
-      <View style={[styles.section, styles.footerBox]}>
-        <Text style={{ color: '#F97316', fontSize: 16, fontWeight: '800' }}>Sanatan Astro</Text>
-        <View style={styles.footerRow}>
-          <AppIcon name="mail" size={16} color="#6B7280" />
-          <Text style={styles.muted}>care@sanatanastro.ai</Text>
-        </View>
-        <View style={styles.footerRow}>
-          <AppIcon name="phone" size={16} color="#6B7280" />
-          <Text style={styles.muted}>+91 80 4568 1080 (24×7 Support)</Text>
-        </View>
-        <View style={styles.footerRow}>
-          <AppIcon name="mapPin" size={16} color="#6B7280" />
-          <Text style={styles.muted}>Dashashwamedh Marg, Varanasi & Bengaluru</Text>
-        </View>
-        <Text style={{ color: '#374151', fontSize: 11, fontWeight: '600', marginTop: 4 }}>
-          Follow: Instagram • YouTube • X • WhatsApp
+      {/* Trust + footer, set as plain text */}
+      <View style={[styles.section, styles.footer]}>
+        <Text style={styles.trustLine}>
+          Baatein private rehti hain · Har jyotishi verified · Payment surakshit
         </Text>
+        <View style={styles.footerRule} />
+        <Text style={styles.footerBrand}>Sanatan Astro</Text>
+        <Text style={styles.footerText}>Dashashwamedh Marg, Varanasi aur Bengaluru</Text>
+        <Text style={styles.footerText}>care@sanatanastro.ai · +91 80 4568 1080, din raat</Text>
+        <Text style={styles.footerText}>Instagram · YouTube · X · WhatsApp</Text>
       </View>
     </ScrollView>
   );
@@ -536,293 +461,224 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.canvas },
-  searchWrap: { paddingHorizontal: 16, paddingTop: 12 },
+  section: { paddingHorizontal: spacing.lg },
+  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+
+  greeting: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, gap: 4 },
+  dateLine: { ...typography.eyebrow, color: colors.gold },
+  hello: { ...typography.display, color: colors.ink, marginBottom: spacing.md },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radii.md,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    gap: 8,
-    ...shadows.card,
+    gap: spacing.sm,
+    borderBottomWidth: 1.5,
+    borderBottomColor: colors.ink,
+    paddingVertical: spacing.sm,
   },
-  searchIcon: { fontSize: 15 },
-  searchInput: { flex: 1, fontSize: 13.5, color: colors.ink, paddingVertical: 2 },
-  filterToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingLeft: 10,
-    borderLeftWidth: 1,
-    borderLeftColor: colors.border,
-  },
-  filterToggleText: { color: colors.inkSecondary, fontSize: 12, fontWeight: '700' },
-  section: { paddingHorizontal: 16 },
-  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  heading: { color: colors.ink, fontSize: 17, fontWeight: '700', letterSpacing: -0.2 },
-  muted: { color: colors.inkMuted, fontSize: 12 },
-  viewAll: { color: colors.primary, fontSize: 13, fontWeight: '700' },
-  storyItem: { alignItems: 'center', width: 70 },
+  searchInput: { flex: 1, fontSize: 14, color: colors.ink, paddingVertical: 2 },
+  filterLink: { color: colors.primary, fontSize: 13, fontWeight: '600' },
+
+  storyItem: { alignItems: 'center', width: 68, paddingTop: 4 },
   storyRing: {
     padding: 3,
     borderRadius: 34,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.gold,
   },
   storyInner: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  storyBadge: {
-    position: 'absolute',
-    bottom: -4,
-    paddingHorizontal: 7,
-    paddingVertical: 1.5,
-    borderRadius: radii.pill,
+  storyBadge: { fontSize: 9, fontWeight: '700', letterSpacing: 0.8, marginTop: 5 },
+  storyTitle: {
+    color: colors.inkSecondary,
+    fontSize: 11,
+    lineHeight: 14,
+    marginTop: 3,
+    textAlign: 'center',
   },
-  storyBadgeText: { color: colors.inkInverse, fontSize: 9, fontWeight: '800' },
-  storyTitle: { color: colors.ink, fontSize: 11, fontWeight: '600', marginTop: 6, textAlign: 'center' },
-  promoBanner: {
+
+  offer: {
+    flexDirection: 'row',
     backgroundColor: colors.indigoDeep,
-    borderRadius: radii.lg,
-    padding: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    ...shadows.card,
+    borderRadius: radii.md,
+    overflow: 'hidden',
   },
-  promoTop: { color: '#E9D5FF', fontSize: 13, fontWeight: '600' },
-  promoHighlightRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  redPill: { backgroundColor: '#DC2626', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },
-  redPillText: { color: '#FFFFFF', fontSize: 16, fontWeight: '900' },
-  promoExtra: { color: '#FFFFFF', fontSize: 18, fontWeight: '900' },
-  promoSub: { color: '#DDD6FE', fontSize: 11 },
-  claimBtn: {
+  offerEyebrow: { ...typography.eyebrow, color: colors.goldBorder, paddingTop: spacing.lg, paddingLeft: spacing.lg },
+  offerTitle: {
+    fontFamily: fonts.serif,
+    color: colors.inkInverse,
+    fontSize: 18,
+    lineHeight: 24,
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.sm,
+  },
+  offerBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FACC15',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 10,
-    marginTop: 4,
-  },
-  claimBtnText: { color: '#111827', fontSize: 12, fontWeight: '800' },
-  promoRightIcon: { alignItems: 'center', gap: 4 },
-  limitedText: { color: '#C4B5FD', fontSize: 9 },
-  segment: {
-    flexDirection: 'row',
-    backgroundColor: '#F3F4F6',
-    borderRadius: 10,
-    padding: 3,
-  },
-  segBtn: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 8 },
-  segBtnActive: { backgroundColor: '#F97316' },
-  segText: { color: '#6B7280', fontSize: 11, fontWeight: '700' },
-  segTextActive: { color: '#FFFFFF' },
-  filterLabel: { color: '#374151', fontSize: 11, fontWeight: '700' },
-  filterPill: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: '#F9FAFB',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-  },
-  filterPillActive: { backgroundColor: '#F97316', borderColor: '#EA580C' },
-  filterPillGreen: { backgroundColor: '#16A34A', borderColor: '#15803D' },
-  filterPillText: { color: '#374151', fontSize: 11, fontWeight: '600' },
-  filterPillTextActive: { color: '#FFFFFF', fontWeight: '800' },
-  emptyBox: {
-    padding: 20,
-    borderRadius: 16,
-    backgroundColor: '#F9FAFB',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    alignItems: 'center',
-    gap: 10,
-  },
-  resetBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, backgroundColor: '#FFEDD5' },
-  resetText: { color: '#EA580C', fontSize: 12, fontWeight: '700' },
-  astroCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    padding: 14,
-    gap: 10,
-    shadowColor: '#000',
-    shadowOpacity: 0.04,
-    shadowRadius: 6,
-    elevation: 2,
-  },
-  astroAvatarRing: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    borderWidth: 2,
-    backgroundColor: '#FFF7ED',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ratingBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 2,
-    marginTop: -8,
-    backgroundColor: '#FACC15',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-  },
-  ratingBadgeText: { color: '#111827', fontSize: 10, fontWeight: '800' },
-  astroName: { color: '#F59E0B', fontSize: 15, fontWeight: '800' },
-  astroSub: { color: '#4B5563', fontSize: 12 },
-  priceText: { color: '#111827', fontSize: 13, fontWeight: '800', marginTop: 2 },
-  badgePill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
-  celebBadge: { backgroundColor: '#FEF3C7', borderWidth: 1, borderColor: '#F59E0B' },
-  vipBadge: { backgroundColor: '#F3E8FF', borderWidth: 1, borderColor: '#C084FC' },
-  badgePillText: { color: '#7E22CE', fontSize: 10, fontWeight: '800' },
-  astroActions: {
-    flexDirection: 'row',
-    gap: 8,
-    borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
-    paddingTop: 10,
-  },
-  outlineBtn: {
-    flex: 1,
-    paddingVertical: 8,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    alignItems: 'center',
-  },
-  outlineBtnText: { color: '#374151', fontSize: 12, fontWeight: '700' },
-  chatCtaBtn: {
-    flex: 1.2,
-    flexDirection: 'row',
     gap: 6,
-    justifyContent: 'center',
+    backgroundColor: colors.goldBorder,
+    paddingHorizontal: spacing.lg,
     paddingVertical: 9,
     borderRadius: radii.sm,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
+    margin: spacing.lg,
+    marginTop: spacing.sm,
   },
-  chatCtaText: { color: colors.inkInverse, fontSize: 12, fontWeight: '700' },
+  offerBtnText: { color: colors.ink, fontSize: 13, fontWeight: '600' },
+  offerStub: {
+    width: 84,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderLeftWidth: 1.5,
+    borderStyle: 'dashed',
+    borderLeftColor: 'rgba(235,213,151,0.5)',
+    gap: 2,
+  },
+  stubLabel: { ...typography.eyebrow, color: colors.goldBorder, fontSize: 9 },
+  stubCode: {
+    fontFamily: fonts.serif,
+    color: colors.goldBorder,
+    fontSize: 13,
+    fontWeight: '600',
+    letterSpacing: 0.5,
+  },
+
+  tabs: { flexDirection: 'row', gap: spacing.xl, marginTop: spacing.md },
+  tabBtn: { alignItems: 'flex-start' },
+  tabText: { color: colors.inkMuted, fontSize: 13, fontWeight: '500', paddingBottom: 4 },
+  tabTextActive: { color: colors.ink, fontWeight: '600' },
+  tabRule: { height: 2, alignSelf: 'stretch', backgroundColor: 'transparent' },
+  tabRuleActive: { backgroundColor: colors.primary },
+
+  filterLabel: { color: colors.inkSecondary, fontSize: 12, fontWeight: '500' },
+  chip: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  chipActive: { backgroundColor: colors.ink, borderColor: colors.ink },
+  chipText: { color: colors.inkSecondary, fontSize: 12 },
+  chipTextActive: { color: colors.inkInverse, fontWeight: '600' },
+
+  astroRow: { flexDirection: 'row', gap: 14, paddingVertical: spacing.lg },
+  astroDivider: { borderBottomWidth: 1, borderBottomColor: colors.border },
+  astroBadge: { ...typography.eyebrow, color: colors.gold, fontSize: 9.5 },
+  astroName: { fontFamily: fonts.serif, color: colors.ink, fontSize: 17, fontWeight: '600' },
+  astroSub: { color: colors.inkSecondary, fontSize: 12.5 },
+  astroMeta: { color: colors.inkMuted, fontSize: 12, lineHeight: 17 },
+  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  statusDot: { width: 6, height: 6, borderRadius: 3 },
+  statusText: { fontSize: 12, fontWeight: '500' },
+  astroActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: spacing.sm,
+  },
+  price: { color: colors.ink, fontSize: 16, fontWeight: '700' },
+  priceUnit: { color: colors.inkMuted, fontSize: 12, fontWeight: '400' },
+  textLink: { color: colors.inkSecondary, fontSize: 13, fontWeight: '500', textDecorationLine: 'underline' },
+  chatBtn: {
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 8,
+    borderRadius: radii.sm,
+  },
+  chatBtnText: { color: colors.inkInverse, fontSize: 13, fontWeight: '600' },
+
   reportCard: {
-    width: 205,
+    width: 200,
     backgroundColor: colors.surface,
     borderRadius: radii.md,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 12,
+    padding: spacing.lg,
     gap: 6,
-    ...shadows.card,
   },
-  reportIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: radii.sm,
-    backgroundColor: colors.primarySoft,
-    borderWidth: 1,
-    borderColor: colors.primaryBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pricePill: { backgroundColor: '#FFEDD5', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 99 },
-  pricePillText: { color: '#EA580C', fontSize: 11, fontWeight: '800' },
-  cardTitle: { color: '#111827', fontSize: 13, fontWeight: '700' },
-  orangeLink: { color: '#F97316', fontSize: 11, fontWeight: '800', marginTop: 4 },
-  reelCard: {
-    width: 205,
-    height: 280,
-    borderRadius: 18,
-    backgroundColor: '#3B0764',
-    padding: 12,
-    justifyContent: 'space-between',
-  },
-  reelTopic: { color: '#FDE68A', fontSize: 10, fontWeight: '700' },
-  reelPlayBtn: {
-    alignSelf: 'center',
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: '#FACC15',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  reelQuote: { color: '#FFFFFF', fontSize: 12, fontStyle: 'italic', lineHeight: 17 },
-  mediaCard: {
-    backgroundColor: '#F9FAFB',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    padding: 12,
-  },
-  feedbackCard: {
-    backgroundColor: '#F3F4F6',
-    borderRadius: 18,
-    padding: 16,
-    gap: 10,
-  },
-  feedbackTitle: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  feedbackSub: { color: '#4B5563', fontSize: 12, marginTop: -4 },
-  feedbackInput: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 10,
-    padding: 12,
-    minHeight: 110,
-    fontSize: 13,
-    color: '#111827',
-  },
-  feedbackSuccess: { color: '#15803D', fontSize: 12, fontWeight: '700', textAlign: 'center' },
-  sendFeedbackBtn: {
-    alignSelf: 'center',
-    backgroundColor: '#F97316',
-    paddingHorizontal: 36,
-    paddingVertical: 12,
-    borderRadius: 999,
-    marginTop: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  sendFeedbackText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
-  trustGrid: {
+  reportNum: { fontFamily: fonts.serif, color: colors.primaryBorder, fontSize: 26, lineHeight: 30 },
+  reportTitle: { fontFamily: fonts.serif, color: colors.ink, fontSize: 15, fontWeight: '600', lineHeight: 20 },
+  reportDesc: { color: colors.inkMuted, fontSize: 12, lineHeight: 17 },
+  reportFoot: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    alignItems: 'baseline',
+    marginTop: 'auto',
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.borderSubtle,
   },
-  trustCol: { flex: 1, alignItems: 'center', gap: 8 },
-  trustIconCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#F3F4F6',
-    alignItems: 'center',
-    justifyContent: 'center',
+  reportPrice: { color: colors.ink, fontSize: 15, fontWeight: '700' },
+  reportPages: { color: colors.inkMuted, fontSize: 12 },
+
+  reelCard: {
+    width: 230,
+    minHeight: 250,
+    borderRadius: radii.md,
+    backgroundColor: colors.indigoDeep,
+    padding: spacing.lg,
   },
-  trustColText: { color: '#111827', fontSize: 12, fontWeight: '600', textAlign: 'center' },
-  trustDivider: { width: 1, height: 64, backgroundColor: '#E5E7EB' },
-  footerBox: {
-    marginHorizontal: 16,
-    backgroundColor: '#F9FAFB',
-    borderRadius: 16,
+  reelTopic: { ...typography.eyebrow, color: colors.goldBorder, fontSize: 9.5, flex: 1, marginRight: 8 },
+  reelPlay: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  reelDuration: { color: colors.goldSoft, fontSize: 11 },
+  reelQuoteMark: { fontFamily: fonts.serif, color: colors.gold, fontSize: 44, lineHeight: 44, marginTop: spacing.sm },
+  reelQuote: {
+    fontFamily: fonts.serif,
+    color: colors.inkInverse,
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: -8,
+    marginBottom: spacing.lg,
+  },
+  reelName: { color: colors.goldBorder, fontSize: 13, fontWeight: '600' },
+  reelCity: { color: 'rgba(255,253,248,0.65)', fontSize: 11 },
+  reelLikes: { color: colors.goldSoft, fontSize: 12 },
+
+  pressRow: { paddingVertical: spacing.md, gap: 3 },
+  pressOutlet: { ...typography.eyebrow, color: colors.inkMuted, fontSize: 9.5 },
+  pressHeadline: { fontFamily: fonts.serif, color: colors.ink, fontSize: 15, lineHeight: 21 },
+
+  letter: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    padding: 14,
-    gap: 6,
+    borderColor: colors.border,
+    padding: spacing.xl,
+    gap: spacing.sm,
   },
-  footerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  letterTitle: { ...typography.h2, color: colors.ink },
+  letterSub: { color: colors.inkSecondary, fontSize: 13, lineHeight: 19 },
+  letterInput: {
+    marginTop: spacing.xs,
+    backgroundColor: colors.surfaceSubtle,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.borderSubtle,
+    padding: spacing.md,
+    minHeight: 110,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.ink,
+  },
+  letterThanks: { color: colors.success, fontSize: 13 },
+  letterBtn: {
+    alignSelf: 'flex-end',
+    backgroundColor: colors.ink,
+    paddingHorizontal: spacing.xxl,
+    paddingVertical: 10,
+    borderRadius: radii.sm,
+  },
+  letterBtnText: { color: colors.inkInverse, fontSize: 14, fontWeight: '600' },
+
+  footer: { gap: 4, paddingBottom: spacing.sm },
+  trustLine: { color: colors.inkSecondary, fontSize: 12, textAlign: 'center' },
+  footerRule: { height: 1, backgroundColor: colors.border, marginVertical: spacing.md },
+  footerBrand: { fontFamily: fonts.serif, color: colors.primary, fontSize: 18, fontWeight: '600' },
+  footerText: { color: colors.inkMuted, fontSize: 12, lineHeight: 18 },
 });

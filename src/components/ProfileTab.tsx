@@ -2,7 +2,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { MINUTE_PACKS, SUBSCRIPTION_PLANS } from '../data/mockData';
 import { MinutePack, OrderRecord, SubscriptionPlan, SubscriptionPlanId } from '../types';
-import { colors, radii, shadows } from '../theme/tokens';
+import { colors, fonts, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 import { EmptyState } from './ui';
 
@@ -27,217 +27,208 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   onBuyMinutes,
   onBuySubscription,
 }) => {
+  const stats = [
+    { value: minutesBalance, label: 'minutes' },
+    { value: freeReportCredits, label: 'free reports' },
+    { value: questionCredits, label: 'sawaal' },
+  ];
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
-      {/* User Card */}
-      <View style={styles.userCard}>
-        <View style={styles.avatar}>
-          <AppIcon name="user" size={24} color="#EA580C" />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.userName}>
-            Aarav Sharma {activePlan ? `• ${activePlan.toUpperCase()} PLUS` : ''}
-          </Text>
-          <Text style={styles.sub}>Mesha Rashi • Ashwini Nakshatra • 14 Aug 1996</Text>
-          <View style={{ flexDirection: 'row', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
-            <Text style={styles.minPill}>{minutesBalance} mins</Text>
-            <Text style={styles.creditPill}>{freeReportCredits} Free Reports</Text>
-            <Text style={styles.qPill}>{questionCredits} Questions</Text>
+    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20, gap: 28, paddingBottom: 40 }}>
+      {/* User header */}
+      <View style={{ gap: 14 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>A</Text>
           </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            {activePlan ? (
+              <Text style={styles.eyebrow}>Sanatan Plus  ·  {activePlan}</Text>
+            ) : null}
+            <Text style={styles.userName}>Aarav Sharma</Text>
+            <Text style={styles.sub}>Mesha rashi  ·  Ashwini nakshatra  ·  14 Aug 1996</Text>
+          </View>
+        </View>
+
+        <View style={styles.statsRow}>
+          {stats.map((s, idx) => (
+            <View key={s.label} style={[styles.statCell, idx > 0 && styles.statDivider]}>
+              <Text style={styles.statValue}>{s.value}</Text>
+              <Text style={styles.statLabel}>{s.label}</Text>
+            </View>
+          ))}
         </View>
       </View>
 
-      {/* Buy Minutes Section (5, 10, 30, 60 mins) */}
-      <View style={styles.card}>
-        <View style={styles.rowBetween}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <AppIcon name="clock" size={20} color="#111827" />
-            <Text style={styles.cardTitle}>Buy Consultation Minutes</Text>
-          </View>
-          <Text style={styles.balance}>{minutesBalance} mins</Text>
-        </View>
-        <View style={styles.grid}>
-          {MINUTE_PACKS.map((pack) => (
+      {/* Minutes */}
+      <View style={{ gap: 12 }}>
+        <Text style={styles.sectionTitle}>Minutes top up</Text>
+        <View style={styles.listCard}>
+          {MINUTE_PACKS.map((pack, idx) => (
             <TouchableOpacity
               key={pack.id}
               onPress={() => onBuyMinutes(pack)}
-              style={styles.minPackBtn}
+              style={[styles.row, idx > 0 && styles.rowDivider]}
             >
-              <Text style={styles.minPackTitle}>{pack.minutes} mins</Text>
-              <Text style={styles.minPackPrice}>₹{pack.price}</Text>
+              <Text style={styles.rowTitle}>{pack.minutes} minutes</Text>
+              <Text style={styles.rowPrice}>₹{pack.price}</Text>
+              <AppIcon name="chevronRight" size={16} color={colors.inkMuted} />
             </TouchableOpacity>
           ))}
         </View>
       </View>
 
-      {/* Subscription Plans (Monthly / Quarterly / Yearly) */}
-      <View style={styles.card}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <AppIcon name="crown" size={20} color="#F59E0B" />
-          <Text style={styles.cardTitle}>Subscription Plans</Text>
+      {/* Subscription plans */}
+      <View style={{ gap: 12 }}>
+        <View style={{ gap: 2 }}>
+          <Text style={styles.eyebrow}>Sanatan Plus</Text>
+          <Text style={styles.sectionTitle}>Plans</Text>
         </View>
-        {SUBSCRIPTION_PLANS.map((plan) => {
-          const isCurrent = activePlan === plan.id;
-          const price =
-            plan.id === 'monthly' && couponApplied ? Math.round(plan.price * 0.8) : plan.price;
-          return (
-            <View key={plan.id} style={styles.planRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ color: '#111827', fontSize: 13, fontWeight: '800' }}>
-                  {plan.name} ({plan.durationLabel})
-                </Text>
-                <Text style={styles.sub}>
-                  {plan.unlimitedAiChat ? 'Unlimited AI Chat • ' : ''}
-                  {plan.freeReports} Free Reports • +{plan.bonusMinutes} Bonus Mins
-                </Text>
-              </View>
-              <TouchableOpacity
-                disabled={isCurrent}
-                onPress={() => onBuySubscription(plan)}
-                style={[styles.planBtn, isCurrent && { backgroundColor: '#15803D' }]}
+        <View style={styles.listCard}>
+          {SUBSCRIPTION_PLANS.map((plan, idx) => {
+            const isCurrent = activePlan === plan.id;
+            const price =
+              plan.id === 'monthly' && couponApplied ? Math.round(plan.price * 0.8) : plan.price;
+            return (
+              <View
+                key={plan.id}
+                style={[styles.planRow, idx > 0 && styles.rowDivider, isCurrent && styles.planRowCurrent]}
               >
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                  {isCurrent && <AppIcon name="check" size={16} color="#FFFFFF" />}
-                  <Text style={styles.planBtnText}>{isCurrent ? 'Active' : `₹${price}`}</Text>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={styles.rowTitle}>
+                    {plan.name}
+                    <Text style={styles.planDur}>  /{plan.durationLabel}</Text>
+                  </Text>
+                  <Text style={styles.sub}>
+                    {plan.unlimitedAiChat ? 'Unlimited AI chat  ·  ' : ''}
+                    {plan.freeReports} free reports  ·  +{plan.bonusMinutes} minutes
+                  </Text>
                 </View>
-              </TouchableOpacity>
-            </View>
-          );
-        })}
+                {isCurrent ? (
+                  <View style={styles.activeTag}>
+                    <AppIcon name="check" size={16} color={colors.success} strokeWidth={1.6} />
+                    <Text style={styles.activeText}>Active</Text>
+                  </View>
+                ) : (
+                  <TouchableOpacity onPress={() => onBuySubscription(plan)} style={styles.planBtn}>
+                    <Text style={styles.planBtnText}>₹{price}</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            );
+          })}
+        </View>
       </View>
 
-      {/* Order History */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <AppIcon name="package" size={20} color={colors.ink} />
-        <Text style={styles.cardTitle}>Order History ({orders.length})</Text>
-      </View>
-      {orders.length === 0 ? (
-        <EmptyState
-          icon="package"
-          title="No orders yet"
-          description="Your Vedic reports, poojas, and consultation packs will appear here."
-        />
-      ) : (
-        orders.map((ord) => (
-          <View key={ord.id} style={styles.orderCard}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ color: colors.primary, fontSize: 10, fontWeight: '700' }}>
-                {ord.category} • {ord.date}
-              </Text>
-              <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '700' }}>{ord.title}</Text>
-              <Text style={{ color: colors.success, fontSize: 11, fontWeight: '600' }}>{ord.status}</Text>
-            </View>
-            <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '800' }}>
-              {ord.usedFreeCredit ? 'FREE' : `₹${ord.amount}`}
-            </Text>
+      {/* Order history */}
+      <View style={{ gap: 12 }}>
+        <Text style={styles.sectionTitle}>
+          Aapke orders <Text style={styles.count}>({orders.length})</Text>
+        </Text>
+        {orders.length === 0 ? (
+          <EmptyState
+            icon="package"
+            title="Abhi tak koi order nahi"
+            description="Reports, pooja aur minutes jo aap lenge, sab yahan dikhenge."
+          />
+        ) : (
+          <View style={styles.listCard}>
+            {orders.map((ord, idx) => (
+              <View key={ord.id} style={[styles.orderRow, idx > 0 && styles.rowDivider]}>
+                <View style={{ flex: 1, gap: 3 }}>
+                  <Text style={styles.orderTitle}>{ord.title}</Text>
+                  <Text style={styles.sub}>
+                    {ord.category}  ·  {ord.date}  ·{' '}
+                    <Text style={styles.orderStatus}>{ord.status}</Text>
+                  </Text>
+                </View>
+                <Text style={styles.orderAmount}>
+                  {ord.usedFreeCredit ? 'Free' : `₹${ord.amount}`}
+                </Text>
+              </View>
+            ))}
           </View>
-        ))
-      )}
+        )}
+      </View>
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.canvas },
-  userCard: {
-    backgroundColor: colors.primarySoft,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.primaryBorder,
-    padding: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    ...shadows.card,
-  },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
   avatar: {
-    width: 54,
-    height: 54,
-    borderRadius: radii.md,
-    backgroundColor: '#FFEDD5',
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: colors.goldBorder,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  userName: { color: colors.ink, fontSize: 17, fontWeight: '800' },
-  sub: { color: colors.inkMuted, fontSize: 11 },
-  minPill: {
-    backgroundColor: colors.successSoft,
-    color: colors.success,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-    fontSize: 11,
-    fontWeight: '800',
+  avatarText: { fontFamily: fonts.serif, fontSize: 24, color: colors.primary },
+  userName: { ...typography.h1, color: colors.ink },
+  sub: { ...typography.caption, color: colors.inkMuted },
+  statsRow: {
+    flexDirection: 'row',
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: colors.border,
+    paddingVertical: 12,
   },
-  creditPill: {
-    backgroundColor: colors.infoSoft,
-    color: colors.info,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  qPill: {
-    backgroundColor: '#FFEDD5',
-    color: colors.primaryHover,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  card: {
+  statCell: { flex: 1, alignItems: 'center', gap: 2 },
+  statDivider: { borderLeftWidth: 1, borderLeftColor: colors.border },
+  statValue: { fontFamily: fonts.serif, fontSize: 22, color: colors.ink },
+  statLabel: { ...typography.caption, color: colors.inkMuted },
+  sectionTitle: { ...typography.h2, color: colors.ink },
+  count: { color: colors.inkMuted, fontSize: 14 },
+  listCard: {
     backgroundColor: colors.surface,
     borderRadius: radii.md,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 14,
-    gap: 10,
-    ...shadows.card,
+    overflow: 'hidden',
   },
-  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  cardTitle: { color: colors.ink, fontSize: 16, fontWeight: '700' },
-  balance: { color: colors.success, fontSize: 18, fontWeight: '800' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  minPackBtn: {
-    width: '48%',
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: radii.sm,
-    backgroundColor: colors.primarySoft,
-    borderWidth: 1,
-    borderColor: colors.primaryBorder,
+  row: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
   },
-  minPackTitle: { color: colors.ink, fontSize: 13, fontWeight: '700' },
-  minPackPrice: { color: colors.primary, fontSize: 13, fontWeight: '800' },
+  rowDivider: { borderTopWidth: 1, borderTopColor: colors.borderSubtle },
+  rowTitle: { flex: 1, color: colors.ink, fontSize: 14.5, fontWeight: '600' },
+  rowPrice: { color: colors.ink, fontSize: 14.5, fontWeight: '700' },
   planRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.borderSubtle,
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderLeftWidth: 3,
+    borderLeftColor: 'transparent',
   },
+  planRowCurrent: { borderLeftColor: colors.success },
+  planDur: { color: colors.inkMuted, fontSize: 12, fontWeight: '400' },
   planBtn: {
-    backgroundColor: colors.primary,
+    borderWidth: 1,
+    borderColor: colors.primary,
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: radii.sm,
   },
-  planBtnText: { color: colors.inkInverse, fontSize: 12, fontWeight: '700' },
-  orderCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 12,
+  planBtnText: { color: colors.primary, fontSize: 13, fontWeight: '600' },
+  activeTag: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  activeText: { color: colors.success, fontSize: 13, fontWeight: '600' },
+  orderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    ...shadows.card,
-    justifyContent: 'space-between',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
   },
+  orderTitle: { color: colors.ink, fontSize: 14, fontWeight: '600' },
+  orderStatus: { color: colors.success },
+  orderAmount: { color: colors.ink, fontSize: 14.5, fontWeight: '700' },
 });

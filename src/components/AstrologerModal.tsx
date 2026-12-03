@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { Astrologer } from '../types';
-import { colors } from '../theme/tokens';
+import { colors, fonts, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 import { AvatarBadge } from './AvatarBadge';
 
@@ -51,10 +51,10 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
 
   const statusText =
     astrologer.status === 'online'
-      ? 'Available Online'
+      ? 'Free to talk now'
       : astrologer.status === 'busy'
-      ? `Busy • Wait ~${astrologer.waitMinutes ?? 5}m`
-      : `Offline • Back in ${astrologer.waitMinutes ?? 20}m`;
+      ? `In a session, free in ~${astrologer.waitMinutes ?? 5} min`
+      : `Resting, back in ~${astrologer.waitMinutes ?? 20} min`;
 
   const handleConnect = () => {
     if (!hasUnlimitedAi && minutesBalance <= 0 && onOpenBuyMinutes) {
@@ -90,6 +90,15 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
     }, 500);
   };
 
+  const firstName =
+    astrologer.name.replace(/^(Acharya|Pandit|Maa|Swami|Dr\.?)\s+/i, '').split(' ')[0] || astrologer.name;
+  const statusColor =
+    astrologer.status === 'online'
+      ? colors.success
+      : astrologer.status === 'busy'
+      ? colors.gold
+      : colors.inkMuted;
+
   return (
     <Modal visible={!!astrologer} animationType="slide" transparent>
       <KeyboardAvoidingView
@@ -97,97 +106,92 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.sheet}>
-          <View style={{ alignItems: 'center', paddingTop: 10 }}>
-            <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border }} />
+          <View style={styles.grabberWrap}>
+            <View style={styles.grabber} />
           </View>
-          <View style={styles.header}>
-            <View style={styles.headerLeft}>
-              <AvatarBadge name={astrologer.name} size={48} />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.name} numberOfLines={1}>
-                  {astrologer.name}
-                </Text>
-                <Text style={styles.meta}>
-                  {astrologer.badge} • {statusText}
-                </Text>
-              </View>
-            </View>
-            <TouchableOpacity onPress={onClose} style={styles.closeBtn} accessibilityLabel="Close">
-              <AppIcon name="close" size={20} color="#374151" />
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity onPress={onClose} style={styles.closeBtn} accessibilityLabel="Close">
+            <AppIcon name="close" size={20} color={colors.inkMuted} />
+          </TouchableOpacity>
 
           {mode === 'profile' ? (
-            <ScrollView style={styles.body} contentContainerStyle={{ gap: 14, paddingBottom: 20 }}>
-              <View style={styles.statsRow}>
-                <View style={styles.statBox}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                    <AppIcon name="star" size={16} color="#F59E0B" />
-                    <Text style={styles.statVal}>{astrologer.rating}</Text>
-                  </View>
-                  <Text style={styles.statLbl}>{astrologer.reviews} reviews</Text>
+            <ScrollView style={styles.body} contentContainerStyle={{ gap: 18, paddingBottom: 24 }}>
+              <View style={styles.hero}>
+                <AvatarBadge name={astrologer.name} size={112} ringColor={colors.goldBorder} />
+                <Text style={styles.heroName}>{astrologer.name}</Text>
+                <View style={styles.statusRow}>
+                  <View style={[styles.statusDot, { backgroundColor: statusColor }]} />
+                  <Text style={styles.statusText}>{statusText}</Text>
                 </View>
-                <View style={styles.statBox}>
-                  <Text style={styles.statVal}>{astrologer.experienceYears} yrs</Text>
-                  <Text style={styles.statLbl}>Experience</Text>
+                <Text style={styles.intro}>
+                  “Namaste. I have been reading charts for {astrologer.experienceYears} years. Jo bhi mann mein hai, aaram se poochiye.”
+                </Text>
+              </View>
+
+              <View style={styles.factsRow}>
+                <View style={styles.fact}>
+                  <Text style={styles.factVal}>★ {astrologer.rating}</Text>
+                  <Text style={styles.factLbl}>{astrologer.reviews} reviews</Text>
                 </View>
-                <View style={styles.statBox}>
-                  <Text style={styles.statVal}>₹{astrologer.pricePerMin}/m</Text>
-                  <Text style={styles.statLbl}>Consult</Text>
+                <View style={styles.factDivider} />
+                <View style={styles.fact}>
+                  <Text style={styles.factVal}>{astrologer.experienceYears} yrs</Text>
+                  <Text style={styles.factLbl}>practising</Text>
+                </View>
+                <View style={styles.factDivider} />
+                <View style={styles.fact}>
+                  <Text style={styles.factVal}>₹{astrologer.pricePerMin}</Text>
+                  <Text style={styles.factLbl}>per minute</Text>
                 </View>
               </View>
 
-              <Text style={styles.sectionTitle}>ABOUT ACHARYA</Text>
-              <Text style={styles.bio}>{astrologer.bio}</Text>
-
-              <Text style={styles.sectionTitle}>MODALITIES</Text>
-              <View style={styles.pillRow}>
-                {astrologer.modalities.map((m) => (
-                  <View key={m} style={styles.pill}>
-                    <Text style={styles.pillText}>{m}</Text>
-                  </View>
-                ))}
+              <View style={{ gap: 6 }}>
+                <Text style={styles.eyebrow}>About</Text>
+                <Text style={styles.bio}>{astrologer.bio}</Text>
               </View>
 
-              <Text style={styles.sectionTitle}>PROBLEMS SOLVED</Text>
-              <View style={styles.pillRow}>
-                {astrologer.problemsSolved.map((p) => (
-                  <View key={p} style={[styles.pill, styles.pillGreen]}>
-                    <Text style={styles.pillGreenText}>{p}</Text>
-                  </View>
-                ))}
+              <View style={{ gap: 6 }}>
+                <Text style={styles.eyebrow}>Reads through</Text>
+                <Text style={styles.listText}>{astrologer.modalities.join('  ·  ')}</Text>
+              </View>
+
+              <View style={{ gap: 6 }}>
+                <Text style={styles.eyebrow}>People come for</Text>
+                <Text style={styles.listText}>{astrologer.problemsSolved.join('  ·  ')}</Text>
               </View>
 
               <TouchableOpacity onPress={handleConnect} style={styles.ctaBtn}>
-                <AppIcon name="chat" size={16} color="#FFFFFF" />
                 <Text style={styles.ctaText}>
                   {hasUnlimitedAi
-                    ? 'Unlimited AI Chat (Pass Active)'
+                    ? `Start chatting with ${firstName}`
                     : minutesBalance <= 0
-                    ? 'Buy Minutes to Connect'
-                    : `Connect Chat Now (₹${astrologer.pricePerMin}/min)`}
+                    ? 'Add minutes to start'
+                    : `Start chat · ₹${astrologer.pricePerMin}/min`}
                 </Text>
               </TouchableOpacity>
               <Text style={styles.walletNote}>
                 {hasUnlimitedAi
-                  ? 'Unlimited Monthly AI Astrologer Pass Active • ₹0/session'
-                  : `Minutes Available: ${minutesBalance} mins • First 2 mins AI pre-check free`}
+                  ? 'Your monthly pass covers this chat'
+                  : `You have ${minutesBalance} minutes. The first 2 are on us.`}
               </Text>
             </ScrollView>
           ) : (
             <View style={{ flex: 1 }}>
-              <View style={styles.chatSubBar}>
-                <Text style={styles.chatRate}>
-                  {hasUnlimitedAi
-                    ? 'Unlimited AI Pass • Free Chat'
-                    : `Live Session • ₹${astrologer.pricePerMin}/min`}
-                </Text>
-                <TouchableOpacity onPress={() => setMode('profile')}>
-                  <Text style={styles.viewProf}>View Profile</Text>
+              <View style={styles.chatHeader}>
+                <AvatarBadge name={astrologer.name} size={40} ringColor={statusColor} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.chatName} numberOfLines={1}>
+                    {astrologer.name}
+                  </Text>
+                  <Text style={styles.chatRate}>
+                    {hasUnlimitedAi ? 'Covered by your pass' : `₹${astrologer.pricePerMin}/min`}
+                  </Text>
+                </View>
+                <TouchableOpacity onPress={() => setMode('profile')} hitSlop={8}>
+                  <Text style={styles.viewProf}>Profile</Text>
                 </TouchableOpacity>
               </View>
 
-              <ScrollView style={styles.chatArea} contentContainerStyle={{ gap: 10, padding: 14 }}>
+              <ScrollView style={styles.chatArea} contentContainerStyle={{ gap: 10, padding: 16 }}>
                 {messages.map((m, idx) => (
                   <View
                     key={idx}
@@ -196,14 +200,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
                       m.sender === 'user' ? styles.userBubble : styles.astroBubble,
                     ]}
                   >
-                    <Text
-                      style={[
-                        styles.bubbleText,
-                        m.sender === 'user' && { color: '#FFFFFF', fontWeight: '600' },
-                      ]}
-                    >
-                      {m.text}
-                    </Text>
+                    <Text style={styles.bubbleText}>{m.text}</Text>
                   </View>
                 ))}
               </ScrollView>
@@ -212,12 +209,12 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
                 <TextInput
                   value={input}
                   onChangeText={setInput}
-                  placeholder="Ask about marriage, career, kundli..."
-                  placeholderTextColor="#9CA3AF"
+                  placeholder="Shaadi, naukri, kundli... kuch bhi poochiye"
+                  placeholderTextColor={colors.inkMuted}
                   style={styles.input}
                 />
                 <TouchableOpacity onPress={handleSend} style={styles.sendBtn} accessibilityLabel="Send">
-                  <AppIcon name="send" size={16} color="#FFFFFF" />
+                  <AppIcon name="send" size={16} color={colors.inkInverse} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -229,118 +226,109 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
 };
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
+  overlay: { flex: 1, backgroundColor: 'rgba(42,33,27,0.5)', justifyContent: 'flex-end' },
   sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    height: '84%',
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radii.lg + 6,
+    borderTopRightRadius: radii.lg + 6,
+    height: '86%',
     overflow: 'hidden',
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 14,
-    backgroundColor: '#FFF7ED',
-    borderBottomWidth: 1,
-    borderColor: '#FED7AA',
-  },
-  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
-  avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#FFEDD5',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  name: { color: '#111827', fontSize: 15, fontWeight: '800' },
-  meta: { color: '#EA580C', fontSize: 11, fontWeight: '600', marginTop: 2 },
-  closeBtn: { padding: 8 },
-  closeText: { color: '#374151', fontSize: 18, fontWeight: '700' },
-  body: { padding: 16 },
-  statsRow: { flexDirection: 'row', gap: 8 },
-  statBox: {
-    flex: 1,
-    padding: 10,
-    borderRadius: 14,
-    backgroundColor: '#F9FAFB',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    alignItems: 'center',
-  },
-  statVal: { color: '#F97316', fontWeight: '800', fontSize: 14 },
-  statLbl: { color: '#6B7280', fontSize: 11, marginTop: 2 },
-  sectionTitle: { color: '#EA580C', fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  bio: { color: '#374151', fontSize: 13, lineHeight: 20 },
-  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  pill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: '#FFF7ED',
-    borderWidth: 1,
-    borderColor: '#FED7AA',
-  },
-  pillText: { color: '#C2410C', fontSize: 11, fontWeight: '600' },
-  pillGreen: { backgroundColor: '#ECFDF5', borderColor: '#A7F3D0' },
-  pillGreenText: { color: '#047857', fontSize: 11, fontWeight: '600' },
-  ctaBtn: {
-    flexDirection: 'row',
-    gap: 8,
-    justifyContent: 'center',
-    backgroundColor: '#F97316',
-    paddingVertical: 14,
-    borderRadius: 14,
-    alignItems: 'center',
+  grabberWrap: { alignItems: 'center', paddingTop: 10, paddingBottom: 4 },
+  grabber: { width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border },
+  closeBtn: { position: 'absolute', top: 12, right: 12, padding: 8, zIndex: 2 },
+  body: { paddingHorizontal: 20 },
+  hero: { alignItems: 'center', gap: 8, paddingTop: 12 },
+  heroName: { ...typography.h1, color: colors.ink, textAlign: 'center', marginTop: 4 },
+  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  statusDot: { width: 7, height: 7, borderRadius: 4 },
+  statusText: { ...typography.caption, color: colors.inkSecondary },
+  intro: {
+    fontFamily: fonts.serif,
+    fontStyle: 'italic',
+    color: colors.inkSecondary,
+    fontSize: 15,
+    lineHeight: 23,
+    textAlign: 'center',
     marginTop: 6,
+    paddingHorizontal: 8,
   },
-  ctaText: { color: '#FFFFFF', fontWeight: '800', fontSize: 14 },
-  walletNote: { textAlign: 'center', color: '#6B7280', fontSize: 11 },
-  chatSubBar: {
+  factsRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    backgroundColor: '#FFF7ED',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: colors.borderSubtle,
+    paddingVertical: 12,
   },
-  chatRate: { color: '#9A3412', fontSize: 12, fontWeight: '600' },
-  viewProf: { color: '#EA580C', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
-  chatArea: { flex: 1, backgroundColor: '#F9FAFB' },
-  bubble: { maxWidth: '82%', padding: 12, borderRadius: 16 },
-  userBubble: { alignSelf: 'flex-end', backgroundColor: '#F97316' },
+  fact: { flex: 1, alignItems: 'center', gap: 2 },
+  factDivider: { width: 1, height: 28, backgroundColor: colors.borderSubtle },
+  factVal: { color: colors.ink, fontSize: 15, fontWeight: '700' },
+  factLbl: { color: colors.inkMuted, fontSize: 11.5 },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
+  bio: { ...typography.body, color: colors.inkSecondary },
+  listText: { color: colors.ink, fontSize: 14, lineHeight: 22 },
+  ctaBtn: {
+    backgroundColor: colors.primary,
+    paddingVertical: 14,
+    borderRadius: radii.md,
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  ctaText: { color: colors.inkInverse, fontWeight: '600', fontSize: 15 },
+  walletNote: { textAlign: 'center', color: colors.inkMuted, fontSize: 12 },
+  chatHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingRight: 52,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.borderSubtle,
+  },
+  chatName: { fontFamily: fonts.serif, color: colors.ink, fontSize: 16, fontWeight: '600' },
+  chatRate: { color: colors.inkMuted, fontSize: 12 },
+  viewProf: { color: colors.primary, fontSize: 13, fontWeight: '600', textDecorationLine: 'underline' },
+  chatArea: { flex: 1, backgroundColor: colors.canvas },
+  bubble: { maxWidth: '82%', paddingHorizontal: 13, paddingVertical: 10 },
+  userBubble: {
+    alignSelf: 'flex-end',
+    backgroundColor: colors.primarySoft,
+    borderRadius: 16,
+    borderBottomRightRadius: 4,
+  },
   astroBubble: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    borderBottomLeftRadius: 4,
   },
-  bubbleText: { color: '#1F2937', fontSize: 13, lineHeight: 19 },
+  bubbleText: { color: colors.ink, fontSize: 14, lineHeight: 21 },
   inputRow: {
     flexDirection: 'row',
     gap: 8,
     padding: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.borderSubtle,
   },
   input: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.surfaceSubtle,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 12,
+    borderColor: colors.border,
+    borderRadius: radii.md,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: '#111827',
-    fontSize: 13,
+    color: colors.ink,
+    fontSize: 14,
   },
   sendBtn: {
-    backgroundColor: '#F97316',
-    paddingHorizontal: 16,
-    borderRadius: 12,
+    backgroundColor: colors.primary,
+    width: 44,
+    borderRadius: radii.md,
+    alignItems: 'center',
     justifyContent: 'center',
   },
-  sendText: { color: '#FFFFFF', fontWeight: '800', fontSize: 13 },
 });

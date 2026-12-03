@@ -24,7 +24,7 @@ import { ReportsTab } from './src/components/ReportsTab';
 import { SplashScreen } from './src/components/SplashScreen';
 import { StoryModal } from './src/components/StoryModal';
 import { startCashfreePayment } from './src/services/cashfreeService';
-import { colors, radii, shadows, spacing } from './src/theme/tokens';
+import { colors, fonts, radii, shadows, spacing } from './src/theme/tokens';
 import {
   Astrologer,
   MinutePack,
@@ -290,9 +290,7 @@ export default function App() {
       {/* Top Header */}
       <View style={styles.header}>
         <View style={styles.brandRow}>
-          <View style={styles.brandMark}>
-            <AppIcon name="sun" size={16} color={colors.primary} />
-          </View>
+          <Text style={styles.brandOm}>ॐ</Text>
           <Text style={styles.brandPrimary}>Sanatan</Text>
           <Text style={styles.brandInk}>Astro</Text>
         </View>
@@ -303,11 +301,8 @@ export default function App() {
             activeOpacity={0.85}
             accessibilityLabel="Buy consultation minutes"
           >
-            <AppIcon name="wallet" size={16} color={colors.primary} />
-            <Text style={styles.minutesText}>{minutesBalance}m</Text>
-            <View style={styles.minutesPlus}>
-              <AppIcon name="plus" size={16} color={colors.inkInverse} strokeWidth={2.2} />
-            </View>
+            <Text style={styles.minutesText}>{minutesBalance} min</Text>
+            <AppIcon name="plus" size={16} color={colors.primary} strokeWidth={2} />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setActiveTab('remedy')}
@@ -315,7 +310,7 @@ export default function App() {
             activeOpacity={0.85}
             accessibilityLabel="Open Remedy AI chat"
           >
-            <AppIcon name="ai" size={16} color={colors.ink} />
+            <AppIcon name="ai" size={20} color={colors.inkSecondary} strokeWidth={1.5} />
           </TouchableOpacity>
         </View>
       </View>
@@ -429,7 +424,7 @@ export default function App() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.canvas,
     paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 28) + 4 : 4,
   },
   header: {
@@ -438,53 +433,29 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.canvas,
     borderBottomWidth: 1,
-    borderBottomColor: colors.borderSubtle,
+    borderBottomColor: colors.border,
   },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  brandMark: {
-    width: 28,
-    height: 28,
-    borderRadius: radii.sm,
-    backgroundColor: colors.primarySoft,
-    borderWidth: 1,
-    borderColor: colors.primaryBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 2,
-  },
-  brandPrimary: { color: colors.primary, fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
-  brandInk: { color: colors.ink, fontSize: 19, fontWeight: '700', letterSpacing: -0.4 },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  brandRow: { flexDirection: 'row', alignItems: 'baseline', gap: 5 },
+  brandOm: { color: colors.primary, fontSize: 20, marginRight: 2 },
+  brandPrimary: { fontFamily: fonts.serif, color: colors.primary, fontSize: 21, fontWeight: '600' },
+  brandInk: { fontFamily: fonts.serif, color: colors.ink, fontSize: 21, fontWeight: '400' },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   minutesPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: colors.primarySoft,
+    gap: 4,
     borderWidth: 1,
-    borderColor: colors.primaryBorder,
-    paddingLeft: 10,
-    paddingRight: 4,
-    paddingVertical: 4,
-    borderRadius: radii.pill,
+    borderColor: colors.border,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: radii.sm,
   },
-  minutesText: { color: colors.ink, fontSize: 12, fontWeight: '700' },
-  minutesPlus: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  minutesText: { color: colors.ink, fontSize: 13, fontWeight: '600' },
   chatCircle: {
     width: 32,
     height: 32,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceSubtle,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -507,7 +478,7 @@ const styles = StyleSheet.create({
   toastText: { color: colors.inkInverse, fontSize: 12.5, fontWeight: '600', textAlign: 'center' },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: colors.surface,
+    backgroundColor: colors.canvas,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     paddingBottom: 8,
@@ -524,6 +495,6 @@ const styles = StyleSheet.create({
   tabIndicatorActive: {
     backgroundColor: colors.primary,
   },
-  tabLabel: { color: colors.inkMuted, fontSize: 11, fontWeight: '600' },
-  tabLabelActive: { color: colors.primary, fontWeight: '700' },
+  tabLabel: { color: colors.inkMuted, fontSize: 11, fontWeight: '500' },
+  tabLabelActive: { color: colors.primary, fontWeight: '600' },
 });

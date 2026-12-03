@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { colors, fonts, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 import { BhagyaHeader } from './BhagyaShared';
 
@@ -239,13 +240,13 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
       <BhagyaHeader
         title="Festivals"
         onBack={onBack}
-        shareMessage={`Hindu Festivals List — ${month.title} ${month.year} on Sanatan Astro`}
+        shareMessage={`Hindu festivals in ${month.title} ${month.year}, from Sanatan Astro`}
       />
       <ScrollView
         style={styles.container}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 32 }}
       >
-        {/* Month Switcher */}
+        {/* Month switcher */}
         <View style={styles.monthHeader}>
           <TouchableOpacity
             onPress={() => {
@@ -254,12 +255,13 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
             }}
             disabled={monthIdx === 0}
             style={{ opacity: monthIdx === 0 ? 0.3 : 1, padding: 6 }}
+            accessibilityLabel="Previous month"
           >
-            <AppIcon name="chevronLeft" size={20} color="#111827" />
+            <AppIcon name="chevronLeft" size={20} color={colors.ink} />
           </TouchableOpacity>
           <View style={{ alignItems: 'center' }}>
-            <Text style={styles.monthTitle}>{month.title}</Text>
             <Text style={styles.monthYear}>{month.year}</Text>
+            <Text style={styles.monthTitle}>{month.title}</Text>
           </View>
           <TouchableOpacity
             onPress={() => {
@@ -271,16 +273,17 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
               opacity: monthIdx === MONTHS.length - 1 ? 0.3 : 1,
               padding: 6,
             }}
+            accessibilityLabel="Next month"
           >
-            <AppIcon name="chevronRight" size={20} color="#111827" />
+            <AppIcon name="chevronRight" size={20} color={colors.ink} />
           </TouchableOpacity>
         </View>
 
-        {/* Calendar Grid */}
+        {/* Calendar grid */}
         <View style={styles.calendarBox}>
           <View style={styles.weekRow}>
             {WEEKDAYS.map((wd) => (
-              <Text key={wd} style={styles.weekLabel}>
+              <Text key={wd} style={[styles.weekLabel, wd === 'Sun' && { color: colors.primary }]}>
                 {wd}
               </Text>
             ))}
@@ -298,51 +301,37 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
                   onPress={() => setSelectedDay(day === selectedDay ? null : day)}
                   style={styles.dayCell}
                 >
-                  <View
-                    style={[
-                      styles.dayCircle,
-                      isSelected && styles.dayCircleSelected,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.dayNum,
-                        isSelected && styles.dayNumSelected,
-                      ]}
-                    >
-                      {day}
-                    </Text>
+                  <View style={[styles.dayCircle, isSelected && styles.dayCircleSelected]}>
+                    <Text style={[styles.dayNum, isSelected && styles.dayNumSelected]}>{day}</Text>
                   </View>
-                  <Text style={styles.dayTithi} numberOfLines={1}>
-                    {group ? group.tithiShort : '•'}
-                  </Text>
+                  {group ? (
+                    <Text style={styles.dayTithi} numberOfLines={1}>
+                      {group.tithiShort}
+                    </Text>
+                  ) : (
+                    <Text style={styles.dayTithi}> </Text>
+                  )}
                 </TouchableOpacity>
               );
             })}
           </View>
         </View>
 
-        {/* Festival List Grouped by Day */}
-        <View style={{ gap: 14 }}>
-          {displayedGroups.map((group) => (
-            <View key={group.day} style={styles.groupRow}>
+        {/* Festival list grouped by day */}
+        <View>
+          {displayedGroups.map((group, gi) => (
+            <View key={group.day} style={[styles.groupRow, gi > 0 && styles.groupDivider]}>
               <View style={styles.dateCol}>
                 <Text style={styles.groupDayNum}>{group.day}</Text>
                 <Text style={styles.groupWeekday}>{group.weekday}</Text>
               </View>
-              <View style={{ flex: 1, gap: 10 }}>
+              <View style={{ flex: 1, gap: 12 }}>
                 {group.items.map((fest) => (
-                  <View key={fest.name} style={styles.festCard}>
-                    <View style={styles.festIcon}>
-                      <AppIcon name="flame" size={20} color="#EA580C" />
-                    </View>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <Text style={styles.festName}>{fest.name}</Text>
-                      <Text style={styles.festMeta}>
-                        Paksha: {fest.paksha}
-                      </Text>
-                      <Text style={styles.festMeta}>Tithi: {fest.tithi}</Text>
-                    </View>
+                  <View key={fest.name} style={{ gap: 2 }}>
+                    <Text style={styles.festName}>{fest.name}</Text>
+                    <Text style={styles.festMeta}>
+                      {fest.paksha.replace('-', ' ')} · {fest.tithi}
+                    </Text>
                   </View>
                 ))}
               </View>
@@ -355,37 +344,43 @@ export const FestivalsDetail: React.FC<FestivalsDetailProps> = ({ onBack }) => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.canvas },
   monthHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
   },
-  monthTitle: { fontSize: 17, fontWeight: '800', color: '#111827' },
-  monthYear: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
+  monthTitle: { ...typography.h1, color: colors.ink },
+  monthYear: { ...typography.eyebrow, color: colors.gold },
   calendarBox: {
-    borderRadius: 14,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#F3F4F6',
+    borderColor: colors.border,
     padding: 10,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     gap: 8,
   },
-  weekRow: { flexDirection: 'row' },
+  weekRow: {
+    flexDirection: 'row',
+    paddingBottom: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.borderSubtle,
+  },
   weekLabel: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#6B7280',
+    fontSize: 11,
+    fontWeight: '600',
+    letterSpacing: 0.6,
+    color: colors.inkMuted,
   },
   daysGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   dayCell: {
     width: '14.28%',
     alignItems: 'center',
     paddingVertical: 5,
-    gap: 2,
+    gap: 1,
   },
   dayCircle: {
     width: 30,
@@ -395,41 +390,25 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dayCircleSelected: {
-    backgroundColor: '#FDE047',
+    borderWidth: 1.5,
+    borderColor: colors.primary,
   },
-  dayNum: { fontSize: 13, fontWeight: '700', color: '#111827' },
-  dayNumSelected: { fontWeight: '900' },
-  dayTithi: { fontSize: 9, color: '#9CA3AF', fontWeight: '600' },
+  dayNum: { fontSize: 14, fontWeight: '500', color: colors.ink },
+  dayNumSelected: { fontWeight: '700', color: colors.primary },
+  dayTithi: { fontSize: 9, color: colors.gold, fontWeight: '500' },
   groupRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 14,
     alignItems: 'flex-start',
+    paddingVertical: 14,
   },
+  groupDivider: { borderTopWidth: 1, borderTopColor: colors.border },
   dateCol: {
-    width: 38,
+    width: 44,
     alignItems: 'center',
-    paddingTop: 6,
   },
-  groupDayNum: { fontSize: 18, fontWeight: '800', color: '#111827' },
-  groupWeekday: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
-  festCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#FEFCE8',
-    borderWidth: 1,
-    borderColor: '#FEF08A',
-    borderRadius: 12,
-    padding: 12,
-  },
-  festIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#FFEDD5',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  festName: { fontSize: 14, fontWeight: '800', color: '#111827' },
-  festMeta: { fontSize: 12, color: '#4B5563' },
+  groupDayNum: { fontFamily: fonts.serif, fontSize: 26, fontWeight: '600', color: colors.primary, lineHeight: 30 },
+  groupWeekday: { ...typography.eyebrow, fontSize: 9.5, color: colors.inkMuted },
+  festName: { fontFamily: fonts.serif, fontSize: 16, fontWeight: '600', color: colors.ink },
+  festMeta: { fontSize: 12.5, color: colors.inkMuted },
 });

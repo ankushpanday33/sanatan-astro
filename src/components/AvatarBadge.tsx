@@ -9,12 +9,12 @@ const PORTRAITS: Record<string, ImageSourcePropType> = {
 };
 
 const PALETTES = [
-  { bg: '#FFEDD5', text: '#9A3412', border: '#FDBA74' },
-  { bg: '#FEF3C7', text: '#92400E', border: '#FCD34D' },
-  { bg: '#E0F2FE', text: '#075985', border: '#BAE6FD' },
-  { bg: '#EDE9FE', text: '#5B21B6', border: '#DDD6FE' },
-  { bg: '#DCFCE7', text: '#166534', border: '#BBF7D0' },
-  { bg: '#FCE7F3', text: '#9D174D', border: '#FBCFE8' },
+  { bg: '#F8E4CF', text: '#7F3414', border: '#E3A877' },
+  { bg: '#F7EDD3', text: '#6E4614', border: '#D9B45A' },
+  { bg: '#E2EDEC', text: '#1C4A54', border: '#BCD5D3' },
+  { bg: '#F1E5EA', text: '#6B3550', border: '#D9C1CC' },
+  { bg: '#E7EFE1', text: '#3B6E45', border: '#C5D8BD' },
+  { bg: '#F5E3E2', text: '#7E2C39', border: '#E9C3C0' },
 ];
 
 function getInitials(name: string): string {
