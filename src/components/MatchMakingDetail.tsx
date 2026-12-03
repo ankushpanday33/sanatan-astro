@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import {
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -67,18 +69,30 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
     }
   };
 
+  const seedStr = `${maleName}${femaleName}${maleDob}${femaleDob}`.trim();
+  let hash = 0;
+  for (let i = 0; i < seedStr.length; i += 1) {
+    hash = (hash * 31 + seedStr.charCodeAt(i)) % 997;
+  }
+
   const kootas = [
-    { name: 'Varna', area: 'Work & Ego', max: 1, scored: 1 },
-    { name: 'Vashya', area: 'Mutual Attraction', max: 2, scored: 1.5 },
-    { name: 'Tara', area: 'Destiny & Longevity', max: 3, scored: 3 },
-    { name: 'Yoni', area: 'Intimacy & Nature', max: 4, scored: 3 },
-    { name: 'Graha Maitri', area: 'Mental Compatibility', max: 5, scored: 4.5 },
-    { name: 'Gana', area: 'Temperament', max: 6, scored: 5 },
-    { name: 'Bhakoot', area: 'Family & Finance', max: 7, scored: 7 },
-    { name: 'Nadi', area: 'Health & Progeny', max: 8, scored: 4 },
+    { name: 'Varna', area: 'Work & Ego', max: 1, scored: hash % 2 === 0 ? 1 : 0.5 },
+    { name: 'Vashya', area: 'Mutual Attraction', max: 2, scored: hash % 3 === 0 ? 2 : 1.5 },
+    { name: 'Tara', area: 'Destiny & Longevity', max: 3, scored: (hash % 2) === 0 ? 3 : 1.5 },
+    { name: 'Yoni', area: 'Intimacy & Nature', max: 4, scored: 2 + (hash % 3) },
+    { name: 'Graha Maitri', area: 'Mental Compatibility', max: 5, scored: 3 + (hash % 3) * 0.5 },
+    { name: 'Gana', area: 'Temperament', max: 6, scored: 4 + (hash % 3) },
+    { name: 'Bhakoot', area: 'Family & Finance', max: 7, scored: hash % 4 === 0 ? 0 : 7 },
+    { name: 'Nadi', area: 'Health & Progeny', max: 8, scored: hash % 5 === 0 ? 0 : 8 },
   ];
 
   const totalScored = kootas.reduce((acc, k) => acc + k.scored, 0);
+  const verdict =
+    totalScored >= 28
+      ? 'Excellent Ashtakoot Compatibility'
+      : totalScored >= 20
+      ? 'Good Compatibility (Recommended)'
+      : 'Moderate Match — Consult Acharya';
 
   if (showResult) {
     return (
@@ -102,12 +116,10 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               <Text style={styles.scoreNum}>{totalScored}</Text>
               <Text style={styles.scoreDen}>/ 36</Text>
             </View>
-            <Text style={styles.scoreVerdict}>
-              Excellent Ashtakoot Compatibility
-            </Text>
+            <Text style={styles.scoreVerdict}>{verdict}</Text>
             <Text style={styles.scoreSub}>
-              29+ Gunas indicate strong emotional harmony, shared family values,
-              and balanced planetary support for marriage.
+              {totalScored} / 36 Gunas matched based on birth details, reflecting emotional harmony,
+              shared values, and planetary alignment.
             </Text>
           </View>
 
@@ -145,7 +157,10 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
   }
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
       <BhagyaHeader title="Kundli Matching" onBack={onBack} />
       <ScrollView
         style={styles.container}
@@ -296,7 +311,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
           <Text style={styles.orangeFooterText}>SHOW MATCHMAKING</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

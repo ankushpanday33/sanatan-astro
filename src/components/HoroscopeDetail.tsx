@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { ASTROLOGERS, RASHIS } from '../data/mockData';
 import { AppIcon } from './AppIcon';
+import { AvatarBadge } from './AvatarBadge';
 
 type Timeframe = 'Today' | 'Weekly' | 'Monthly' | 'Yearly';
 
@@ -319,7 +320,7 @@ export const HoroscopeDetail: React.FC<HoroscopeDetailProps> = ({
                 style={styles.liveAstroItem}
               >
                 <View style={styles.liveRing}>
-                  <Text style={{ fontSize: 26 }}>{astro.avatar}</Text>
+                  <AvatarBadge name={astro.name} size={50} ringColor="transparent" />
                   <View style={styles.livePill}>
                     <Text style={styles.livePillText}>
                       {astro.status === 'online' ? 'LIVE' : astro.badge}

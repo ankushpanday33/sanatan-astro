@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { QUESTION_PACKS, REPORTS, SUBSCRIPTION_PLANS } from '../data/mockData';
 import { QuestionPack, ReportItem, SubscriptionPlan, SubscriptionPlanId } from '../types';
+import { colors } from '../theme/tokens';
 import { AppIcon, AppIconName } from './AppIcon';
 
 interface ReportsTabProps {
@@ -503,7 +504,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 
 const styles = StyleSheet.create({
   // List Screen (Warm Sandalwood/Parchment theme)
-  listRoot: { flex: 1, backgroundColor: '#F5EFE6' },
+  listRoot: { flex: 1, backgroundColor: colors.canvas },
   pageHeading: { color: '#111827', fontSize: 26, fontWeight: '900' },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   creditPill: {

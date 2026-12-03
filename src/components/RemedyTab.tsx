@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import {
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -9,6 +11,7 @@ import {
 } from 'react-native';
 import { REMEDIES } from '../data/mockData';
 import { RemedyItem } from '../types';
+import { colors } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 
 interface RemedyTabProps {
@@ -71,7 +74,10 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
   const filtered = REMEDIES.filter((r) => (filter === 'all' ? true : r.type === filter));
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
       <View style={styles.topRow}>
         <View style={{ flex: 1 }}>
           <Text style={styles.heading}>Vedic Remedies</Text>
@@ -225,12 +231,12 @@ export const RemedyTab: React.FC<RemedyTabProps> = ({ onOrderRemedy }) => {
           ))}
         </ScrollView>
       )}
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF', padding: 16, gap: 14 },
+  container: { flex: 1, backgroundColor: colors.canvas, padding: 16, gap: 14 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   heading: { color: '#111827', fontSize: 20, fontWeight: '800' },
   sub: { color: '#6B7280', fontSize: 12 },

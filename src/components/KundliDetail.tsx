@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import {
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -8,8 +10,10 @@ import {
   View,
 } from 'react-native';
 import { ASTROLOGERS } from '../data/mockData';
+import { colors } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 import { AvatarBadge } from './AvatarBadge';
+import { EmptyState } from './ui';
 import {
   BhagyaHeader,
   BhagyaRoute,
@@ -91,7 +95,10 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
 
   if (step === 'form') {
     return (
-      <View style={styles.container}>
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <BhagyaHeader title="New Kundli" onBack={() => setStep('list')} />
         <ScrollView
           style={styles.container}
@@ -143,7 +150,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
             <Text style={styles.orangeFooterText}>GENERATE KUNDLI</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     );
   }
 
@@ -157,11 +164,13 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
         >
           <Text style={styles.recentTitle}>Recently Opened</Text>
           {profiles.length === 0 ? (
-            <View style={styles.emptyBox}>
-              <Text style={styles.emptyText}>
-                No saved Kundlis yet. Tap below to generate one.
-              </Text>
-            </View>
+            <EmptyState
+              icon="sun"
+              title="No saved Kundlis"
+              description="Generate a Janam Kundli to view Manglik, Kalsarpa, Sadesati, and Dasha insights."
+              actionLabel="Generate Kundli"
+              onAction={() => setStep('form')}
+            />
           ) : (
             profiles.map((p) => (
               <TouchableOpacity

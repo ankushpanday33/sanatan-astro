@@ -2,7 +2,9 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { MINUTE_PACKS, SUBSCRIPTION_PLANS } from '../data/mockData';
 import { MinutePack, OrderRecord, SubscriptionPlan, SubscriptionPlanId } from '../types';
+import { colors, radii, shadows } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
+import { EmptyState } from './ui';
 
 interface ProfileTabProps {
   minutesBalance: number;
@@ -105,52 +107,61 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
       {/* Order History */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <AppIcon name="package" size={20} color="#111827" />
+        <AppIcon name="package" size={20} color={colors.ink} />
         <Text style={styles.cardTitle}>Order History ({orders.length})</Text>
       </View>
-      {orders.map((ord) => (
-        <View key={ord.id} style={styles.orderCard}>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ color: '#EA580C', fontSize: 10, fontWeight: '700' }}>
-              {ord.category} • {ord.date}
+      {orders.length === 0 ? (
+        <EmptyState
+          icon="package"
+          title="No orders yet"
+          description="Your Vedic reports, poojas, and consultation packs will appear here."
+        />
+      ) : (
+        orders.map((ord) => (
+          <View key={ord.id} style={styles.orderCard}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={{ color: colors.primary, fontSize: 10, fontWeight: '700' }}>
+                {ord.category} • {ord.date}
+              </Text>
+              <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '700' }}>{ord.title}</Text>
+              <Text style={{ color: colors.success, fontSize: 11, fontWeight: '600' }}>{ord.status}</Text>
+            </View>
+            <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '800' }}>
+              {ord.usedFreeCredit ? 'FREE' : `₹${ord.amount}`}
             </Text>
-            <Text style={{ color: '#111827', fontSize: 14, fontWeight: '700' }}>{ord.title}</Text>
-            <Text style={{ color: '#16A34A', fontSize: 11, fontWeight: '600' }}>{ord.status}</Text>
           </View>
-          <Text style={{ color: '#111827', fontSize: 14, fontWeight: '800' }}>
-            {ord.usedFreeCredit ? 'FREE' : `₹${ord.amount}`}
-          </Text>
-        </View>
-      ))}
+        ))
+      )}
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.canvas },
   userCard: {
-    backgroundColor: '#FFF7ED',
-    borderRadius: 18,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: colors.primaryBorder,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    ...shadows.card,
   },
   avatar: {
     width: 54,
     height: 54,
-    borderRadius: 16,
+    borderRadius: radii.md,
     backgroundColor: '#FFEDD5',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  userName: { color: '#111827', fontSize: 17, fontWeight: '800' },
-  sub: { color: '#6B7280', fontSize: 11 },
+  userName: { color: colors.ink, fontSize: 17, fontWeight: '800' },
+  sub: { color: colors.inkMuted, fontSize: 11 },
   minPill: {
-    backgroundColor: '#DCFCE7',
-    color: '#15803D',
+    backgroundColor: colors.successSoft,
+    color: colors.success,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
@@ -158,8 +169,8 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   creditPill: {
-    backgroundColor: '#E0F2FE',
-    color: '#0369A1',
+    backgroundColor: colors.infoSoft,
+    color: colors.info,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
@@ -168,7 +179,7 @@ const styles = StyleSheet.create({
   },
   qPill: {
     backgroundColor: '#FFEDD5',
-    color: '#C2410C',
+    color: colors.primaryHover,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
@@ -176,54 +187,56 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     padding: 14,
     gap: 10,
+    ...shadows.card,
   },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  cardTitle: { color: '#111827', fontSize: 16, fontWeight: '800' },
-  balance: { color: '#16A34A', fontSize: 18, fontWeight: '800' },
+  cardTitle: { color: colors.ink, fontSize: 16, fontWeight: '700' },
+  balance: { color: colors.success, fontSize: 18, fontWeight: '800' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   minPackBtn: {
     width: '48%',
     paddingVertical: 10,
     paddingHorizontal: 12,
-    borderRadius: 12,
-    backgroundColor: '#FFF7ED',
+    borderRadius: radii.sm,
+    backgroundColor: colors.primarySoft,
     borderWidth: 1,
-    borderColor: '#FED7AA',
+    borderColor: colors.primaryBorder,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  minPackTitle: { color: '#111827', fontSize: 13, fontWeight: '800' },
-  minPackPrice: { color: '#EA580C', fontSize: 13, fontWeight: '800' },
+  minPackTitle: { color: colors.ink, fontSize: 13, fontWeight: '700' },
+  minPackPrice: { color: colors.primary, fontSize: 13, fontWeight: '800' },
   planRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: colors.borderSubtle,
   },
   planBtn: {
-    backgroundColor: '#F97316',
+    backgroundColor: colors.primary,
     paddingHorizontal: 14,
     paddingVertical: 7,
-    borderRadius: 10,
+    borderRadius: radii.sm,
   },
-  planBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  planBtnText: { color: colors.inkInverse, fontSize: 12, fontWeight: '700' },
   orderCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
+    ...shadows.card,
     justifyContent: 'space-between',
   },
 });

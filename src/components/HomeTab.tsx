@@ -20,6 +20,7 @@ import { Astrologer, StoryItem, TabId } from '../types';
 import { colors, radii, shadows } from '../theme/tokens';
 import { AppIcon, AppIconName } from './AppIcon';
 import { AvatarBadge } from './AvatarBadge';
+import { EmptyState } from './ui';
 
 const STORY_ICON_MAP: { icon: AppIconName; color: string; bg: string }[] = [
   { icon: 'sun', color: '#D97706', bg: '#FEF3C7' },
@@ -222,20 +223,18 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         {/* Astrologer Cards matching Reference 1 */}
         <View style={{ gap: 12, marginTop: 12 }}>
           {filteredAstrologers.length === 0 ? (
-            <View style={styles.emptyBox}>
-              <Text style={styles.muted}>No astrologer matches that filter combination.</Text>
-              <TouchableOpacity
-                onPress={() => {
-                  setSearchQuery('');
-                  setSelectedModality('All');
-                  setSelectedProblem('All');
-                  setBadgeFilter('All');
-                }}
-                style={styles.resetBtn}
-              >
-                <Text style={styles.resetText}>Reset Filters</Text>
-              </TouchableOpacity>
-            </View>
+            <EmptyState
+              icon="search"
+              title="No matching astrologers"
+              description="Try clearing your search or switching modality and problem filters."
+              actionLabel="Reset Filters"
+              onAction={() => {
+                setSearchQuery('');
+                setSelectedModality('All');
+                setSelectedProblem('All');
+                setBadgeFilter('All');
+              }}
+            />
           ) : (
             filteredAstrologers.map((astro) => {
               const statusColor =

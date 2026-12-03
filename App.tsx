@@ -181,6 +181,7 @@ export default function App() {
   };
 
   const handleStartChatSession = (astro: Astrologer) => {
+    setMinutesBalance((m) => Math.max(0, m - 1));
     setOrders((p) => [
       {
         id: `ORD-${Date.now().toString().slice(-4)}`,
@@ -334,6 +335,10 @@ export default function App() {
         minutesBalance={minutesBalance}
         onClose={() => setSelectedAstro(null)}
         onStartChatSession={handleStartChatSession}
+        onOpenBuyMinutes={() => {
+          setSelectedAstro(null);
+          setShowMinutesModal(true);
+        }}
       />
     </SafeAreaView>
   );

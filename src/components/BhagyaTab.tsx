@@ -497,7 +497,7 @@ export const BhagyaTab: React.FC<BhagyaTabProps> = ({ onNavigateHome }) => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.canvas },
   heading: { color: '#111827', fontSize: 17, fontWeight: '800' },
   rowBetween: {
     flexDirection: 'row',

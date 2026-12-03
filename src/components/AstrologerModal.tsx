@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -19,6 +21,7 @@ interface AstrologerModalProps {
   minutesBalance: number;
   onClose: () => void;
   onStartChatSession: (astro: Astrologer) => void;
+  onOpenBuyMinutes?: () => void;
 }
 
 export const AstrologerModal: React.FC<AstrologerModalProps> = ({
@@ -27,6 +30,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
   minutesBalance,
   onClose,
   onStartChatSession,
+  onOpenBuyMinutes,
 }) => {
   const [mode, setMode] = useState<'profile' | 'chat'>(initialMode);
   const [input, setInput] = useState('');
@@ -51,6 +55,10 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
       : `Offline • Back in ${astrologer.waitMinutes ?? 20}m`;
 
   const handleConnect = () => {
+    if (minutesBalance <= 0 && onOpenBuyMinutes) {
+      onOpenBuyMinutes();
+      return;
+    }
     setMode('chat');
     if (!logged) {
       onStartChatSession(astrologer);
@@ -60,6 +68,10 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
 
   const handleSend = () => {
     if (!input.trim()) return;
+    if (minutesBalance <= 0 && onOpenBuyMinutes) {
+      onOpenBuyMinutes();
+      return;
+    }
     const q = input.trim();
     setMessages((prev) => [...prev, { sender: 'user', text: q }]);
     setInput('');
@@ -78,7 +90,10 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
 
   return (
     <Modal visible={!!astrologer} animationType="slide" transparent>
-      <View style={styles.overlay}>
+      <KeyboardAvoidingView
+        style={styles.overlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <View style={styles.sheet}>
           <View style={{ alignItems: 'center', paddingTop: 10 }}>
             <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border }} />
@@ -144,7 +159,9 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
               <TouchableOpacity onPress={handleConnect} style={styles.ctaBtn}>
                 <AppIcon name="chat" size={16} color="#FFFFFF" />
                 <Text style={styles.ctaText}>
-                  Connect Chat Now (₹{astrologer.pricePerMin}/min)
+                  {minutesBalance <= 0
+                    ? 'Buy Minutes to Connect'
+                    : `Connect Chat Now (₹${astrologer.pricePerMin}/min)`}
                 </Text>
               </TouchableOpacity>
               <Text style={styles.walletNote}>
@@ -196,7 +213,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
             </View>
           )}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
