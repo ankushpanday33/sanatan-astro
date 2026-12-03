@@ -102,7 +102,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: 14, marginTop: -8 }}
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: 14, paddingVertical: 2 }}
       >
         {STORIES.map((story, idx) => (
           <TouchableOpacity
@@ -478,7 +478,7 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, fontSize: 14, color: colors.ink, paddingVertical: 2 },
   filterLink: { color: colors.primary, fontSize: 13, fontWeight: '600' },
 
-  storyItem: { alignItems: 'center', width: 68 },
+  storyItem: { alignItems: 'center', width: 68, paddingTop: 4 },
   storyRing: {
     padding: 3,
     borderRadius: 34,
