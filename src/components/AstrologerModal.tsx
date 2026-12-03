@@ -19,6 +19,7 @@ interface AstrologerModalProps {
   astrologer: Astrologer | null;
   initialMode: 'profile' | 'chat';
   minutesBalance: number;
+  hasUnlimitedAi?: boolean;
   onClose: () => void;
   onStartChatSession: (astro: Astrologer) => void;
   onOpenBuyMinutes?: () => void;
@@ -28,6 +29,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
   astrologer,
   initialMode,
   minutesBalance,
+  hasUnlimitedAi = false,
   onClose,
   onStartChatSession,
   onOpenBuyMinutes,
@@ -55,7 +57,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
       : `Offline • Back in ${astrologer.waitMinutes ?? 20}m`;
 
   const handleConnect = () => {
-    if (minutesBalance <= 0 && onOpenBuyMinutes) {
+    if (!hasUnlimitedAi && minutesBalance <= 0 && onOpenBuyMinutes) {
       onOpenBuyMinutes();
       return;
     }
@@ -68,7 +70,7 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
 
   const handleSend = () => {
     if (!input.trim()) return;
-    if (minutesBalance <= 0 && onOpenBuyMinutes) {
+    if (!hasUnlimitedAi && minutesBalance <= 0 && onOpenBuyMinutes) {
       onOpenBuyMinutes();
       return;
     }
@@ -159,19 +161,27 @@ export const AstrologerModal: React.FC<AstrologerModalProps> = ({
               <TouchableOpacity onPress={handleConnect} style={styles.ctaBtn}>
                 <AppIcon name="chat" size={16} color="#FFFFFF" />
                 <Text style={styles.ctaText}>
-                  {minutesBalance <= 0
+                  {hasUnlimitedAi
+                    ? 'Unlimited AI Chat (Pass Active)'
+                    : minutesBalance <= 0
                     ? 'Buy Minutes to Connect'
                     : `Connect Chat Now (₹${astrologer.pricePerMin}/min)`}
                 </Text>
               </TouchableOpacity>
               <Text style={styles.walletNote}>
-                Minutes Available: {minutesBalance} mins • First 2 mins AI pre-check free
+                {hasUnlimitedAi
+                  ? 'Unlimited Monthly AI Astrologer Pass Active • ₹0/session'
+                  : `Minutes Available: ${minutesBalance} mins • First 2 mins AI pre-check free`}
               </Text>
             </ScrollView>
           ) : (
             <View style={{ flex: 1 }}>
               <View style={styles.chatSubBar}>
-                <Text style={styles.chatRate}>Live Session • ₹{astrologer.pricePerMin}/min</Text>
+                <Text style={styles.chatRate}>
+                  {hasUnlimitedAi
+                    ? 'Unlimited AI Pass • Free Chat'
+                    : `Live Session • ₹${astrologer.pricePerMin}/min`}
+                </Text>
                 <TouchableOpacity onPress={() => setMode('profile')}>
                   <Text style={styles.viewProf}>View Profile</Text>
                 </TouchableOpacity>

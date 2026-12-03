@@ -46,13 +46,14 @@ export const MINUTE_PACKS: MinutePack[] = [
 export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
     id: 'monthly',
-    name: 'Monthly',
+    name: 'Unlimited AI Pass',
     durationLabel: '1 Month',
     price: 499,
-    originalPrice: 699,
+    originalPrice: 999,
     freeReports: 2,
     bonusMinutes: 10,
-    tag: '20% OFF w/ Astro20',
+    unlimitedAiChat: true,
+    tag: 'UNLIMITED AI CHAT',
   },
   {
     id: 'quarterly',
@@ -62,6 +63,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     originalPrice: 1799,
     freeReports: 4,
     bonusMinutes: 25,
+    unlimitedAiChat: true,
     tag: 'POPULAR',
   },
   {
@@ -72,6 +74,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     originalPrice: 5999,
     freeReports: 12,
     bonusMinutes: 90,
+    unlimitedAiChat: true,
     tag: 'BEST VALUE',
   },
 ];

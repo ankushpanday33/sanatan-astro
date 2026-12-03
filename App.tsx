@@ -13,12 +13,17 @@ import { AppIcon, AppIconName } from './src/components/AppIcon';
 import { AstrologerModal } from './src/components/AstrologerModal';
 import { BhagyaTab } from './src/components/BhagyaTab';
 import { BuyMinutesModal } from './src/components/BuyMinutesModal';
+import {
+  CashfreeCheckoutModal,
+  PendingCashfreeCheckout,
+} from './src/components/CashfreeCheckoutModal';
 import { HomeTab } from './src/components/HomeTab';
 import { ProfileTab } from './src/components/ProfileTab';
 import { RemedyTab } from './src/components/RemedyTab';
 import { ReportsTab } from './src/components/ReportsTab';
 import { SplashScreen } from './src/components/SplashScreen';
 import { StoryModal } from './src/components/StoryModal';
+import { startCashfreePayment } from './src/services/cashfreeService';
 import { colors, radii, shadows, spacing } from './src/theme/tokens';
 import {
   Astrologer,
@@ -49,6 +54,9 @@ export default function App() {
   const [freeReportCredits, setFreeReportCredits] = useState(0);
   const [questionCredits, setQuestionCredits] = useState(2);
   const [toast, setToast] = useState<string | null>(null);
+  const [pendingCheckout, setPendingCheckout] = useState<PendingCashfreeCheckout | null>(null);
+
+  const hasUnlimitedAi = activePlan !== null;
 
   const [orders, setOrders] = useState<OrderRecord[]>([
     {
@@ -76,40 +84,86 @@ export default function App() {
 
   const todayStr = '02 Dec 2026';
 
+  const initiateCashfreeCheckout = async (opts: {
+    title: string;
+    subtitle?: string;
+    amount: number;
+    onSuccess: (orderId: string) => void;
+  }) => {
+    const orderId = `ORD-${Date.now().toString().slice(-6)}`;
+    const result = await startCashfreePayment({
+      orderId,
+      title: opts.title,
+      amount: opts.amount,
+    });
+
+    if (result.status === 'success') {
+      opts.onSuccess(result.orderId);
+      return;
+    }
+
+    if (result.status === 'fallback_sandbox') {
+      setPendingCheckout({
+        orderId,
+        title: opts.title,
+        subtitle: opts.subtitle,
+        amount: opts.amount,
+        onSuccess: () => opts.onSuccess(orderId),
+      });
+      return;
+    }
+
+    notify(result.message || 'Payment failed or cancelled.');
+  };
+
   const handleBuyMinutes = (pack: MinutePack) => {
-    setMinutesBalance((m) => m + pack.minutes);
-    setOrders((p) => [
-      {
-        id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: `${pack.minutes} Mins Consultation Pack`,
-        category: 'Minutes',
-        amount: pack.price,
-        date: todayStr,
-        status: 'Active',
+    initiateCashfreeCheckout({
+      title: `${pack.minutes} Mins Consultation Pack`,
+      subtitle: 'Instant wallet top-up',
+      amount: pack.price,
+      onSuccess: (orderId) => {
+        setMinutesBalance((m) => m + pack.minutes);
+        setOrders((p) => [
+          {
+            id: orderId,
+            title: `${pack.minutes} Mins Consultation Pack`,
+            category: 'Minutes',
+            amount: pack.price,
+            date: todayStr,
+            status: 'Active',
+          },
+          ...p,
+        ]);
+        notify(`+${pack.minutes} consultation minutes added!`);
       },
-      ...p,
-    ]);
-    notify(`+${pack.minutes} consultation minutes added!`);
+    });
   };
 
   const handleBuySubscription = (plan: SubscriptionPlan) => {
     const finalPrice =
       plan.id === 'monthly' && couponApplied ? Math.round(plan.price * 0.8) : plan.price;
-    setActivePlan(plan.id);
-    setFreeReportCredits((c) => c + plan.freeReports);
-    setMinutesBalance((m) => m + plan.bonusMinutes);
-    setOrders((p) => [
-      {
-        id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: `Sanatan Plus ${plan.name} (${plan.freeReports} Free Reports)`,
-        category: 'Subscription',
-        amount: finalPrice,
-        date: todayStr,
-        status: 'Active',
+    initiateCashfreeCheckout({
+      title: `Sanatan Plus • ${plan.name}`,
+      subtitle: `Unlimited AI Astrologers (${plan.durationLabel}) + ${plan.freeReports} Free Reports`,
+      amount: finalPrice,
+      onSuccess: (orderId) => {
+        setActivePlan(plan.id);
+        setFreeReportCredits((c) => c + plan.freeReports);
+        setMinutesBalance((m) => m + plan.bonusMinutes);
+        setOrders((p) => [
+          {
+            id: orderId,
+            title: `Sanatan Plus ${plan.name} (Unlimited AI Chat)`,
+            category: 'Subscription',
+            amount: finalPrice,
+            date: todayStr,
+            status: 'Active',
+          },
+          ...p,
+        ]);
+        notify(`${plan.name} Activated! Unlimited AI Astrologer Chat unlocked.`);
       },
-      ...p,
-    ]);
-    notify(`${plan.name} Plan Activated! +${plan.freeReports} Free Reports & +${plan.bonusMinutes} mins.`);
+    });
   };
 
   const handleBuyReport = (report: ReportItem, useFreeCredit: boolean) => {
@@ -131,63 +185,86 @@ export default function App() {
       return;
     }
 
-    setOrders((p) => [
-      {
-        id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: report.title,
-        category: 'Report',
-        amount: report.price,
-        date: todayStr,
-        status: 'Delivered',
+    initiateCashfreeCheckout({
+      title: report.title,
+      subtitle: `${report.pages} Pages Personalized PDF`,
+      amount: report.price,
+      onSuccess: (orderId) => {
+        setOrders((p) => [
+          {
+            id: orderId,
+            title: report.title,
+            category: 'Report',
+            amount: report.price,
+            date: todayStr,
+            status: 'Delivered',
+          },
+          ...p,
+        ]);
+        notify(`Purchased "${report.title}" for ₹${report.price}!`);
       },
-      ...p,
-    ]);
-    notify(`Purchased "${report.title}" for ₹${report.price}!`);
+    });
   };
 
   const handleBuyQuestionPack = (pack: QuestionPack) => {
-    setQuestionCredits((q) => q + pack.questionsCount);
-    setOrders((p) => [
-      {
-        id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: pack.name,
-        category: 'Question Pack',
-        amount: pack.price,
-        date: todayStr,
-        status: 'Active',
+    initiateCashfreeCheckout({
+      title: pack.name,
+      subtitle: `${pack.questionsCount} Question Credits`,
+      amount: pack.price,
+      onSuccess: (orderId) => {
+        setQuestionCredits((q) => q + pack.questionsCount);
+        setOrders((p) => [
+          {
+            id: orderId,
+            title: pack.name,
+            category: 'Question Pack',
+            amount: pack.price,
+            date: todayStr,
+            status: 'Active',
+          },
+          ...p,
+        ]);
+        notify(`${pack.questionsCount} Question Credits added!`);
       },
-      ...p,
-    ]);
-    notify(`${pack.questionsCount} Question Credits added!`);
+    });
   };
 
   const handleOrderRemedy = (item: RemedyItem) => {
-    setOrders((p) => [
-      {
-        id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: item.name,
-        category: item.type === 'pooja' ? 'Pooja' : 'Gemstone',
-        amount: item.price,
-        date: todayStr,
-        status: item.type === 'pooja' ? 'Scheduled' : 'Delivered',
+    initiateCashfreeCheckout({
+      title: item.name,
+      subtitle: item.type === 'pooja' ? 'Vedic Sankalp Pooja' : 'Lab Certified Gemstone',
+      amount: item.price,
+      onSuccess: (orderId) => {
+        setOrders((p) => [
+          {
+            id: orderId,
+            title: item.name,
+            category: item.type === 'pooja' ? 'Pooja' : 'Gemstone',
+            amount: item.price,
+            date: todayStr,
+            status: item.type === 'pooja' ? 'Scheduled' : 'Delivered',
+          },
+          ...p,
+        ]);
+        notify(
+          item.type === 'pooja'
+            ? `${item.name} scheduled!`
+            : `${item.name} ordered with Lab Certificate!`
+        );
       },
-      ...p,
-    ]);
-    notify(
-      item.type === 'pooja'
-        ? `${item.name} scheduled!`
-        : `${item.name} ordered with Lab Certificate!`
-    );
+    });
   };
 
   const handleStartChatSession = (astro: Astrologer) => {
-    setMinutesBalance((m) => Math.max(0, m - 1));
+    if (!hasUnlimitedAi) {
+      setMinutesBalance((m) => Math.max(0, m - 1));
+    }
     setOrders((p) => [
       {
         id: `ORD-${Date.now().toString().slice(-4)}`,
-        title: `Chat with ${astro.name}`,
+        title: `Chat with ${astro.name}${hasUnlimitedAi ? ' (Unlimited Pass)' : ''}`,
         category: 'Chat',
-        amount: astro.pricePerMin,
+        amount: hasUnlimitedAi ? 0 : astro.pricePerMin,
         date: todayStr,
         status: 'Active',
       },
@@ -333,12 +410,17 @@ export default function App() {
         astrologer={selectedAstro?.astro ?? null}
         initialMode={selectedAstro?.mode ?? 'profile'}
         minutesBalance={minutesBalance}
+        hasUnlimitedAi={hasUnlimitedAi}
         onClose={() => setSelectedAstro(null)}
         onStartChatSession={handleStartChatSession}
         onOpenBuyMinutes={() => {
           setSelectedAstro(null);
           setShowMinutesModal(true);
         }}
+      />
+      <CashfreeCheckoutModal
+        checkout={pendingCheckout}
+        onClose={() => setPendingCheckout(null)}
       />
     </SafeAreaView>
   );

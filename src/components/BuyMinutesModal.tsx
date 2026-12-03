@@ -125,7 +125,15 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
                           <Text style={styles.planName}>
                             {plan.name} Plan ({plan.durationLabel})
                           </Text>
-                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, flexWrap: 'wrap' }}>
+                            {plan.unlimitedAiChat && (
+                              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                                <AppIcon name="sparkles" size={16} color={colors.primary} />
+                                <Text style={[styles.planPerks, { color: colors.primary, fontWeight: '700' }]}>
+                                  Unlimited AI Astrologers Chat
+                                </Text>
+                              </View>
+                            )}
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                               <AppIcon name="reports" size={16} color="#4B5563" />
                               <Text style={styles.planPerks}>{plan.freeReports} Free Reports</Text>

@@ -96,6 +96,7 @@ export interface SubscriptionPlan {
   originalPrice: number;
   freeReports: number;
   bonusMinutes: number;
+  unlimitedAiChat?: boolean;
   tag?: string;
 }
 

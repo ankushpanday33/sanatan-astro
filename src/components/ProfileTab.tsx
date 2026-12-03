@@ -87,6 +87,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   {plan.name} ({plan.durationLabel})
                 </Text>
                 <Text style={styles.sub}>
+                  {plan.unlimitedAiChat ? 'Unlimited AI Chat • ' : ''}
                   {plan.freeReports} Free Reports • +{plan.bonusMinutes} Bonus Mins
                 </Text>
               </View>
