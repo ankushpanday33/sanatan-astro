@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { StoryItem } from '../types';
 import { AppIcon } from './AppIcon';
+import { fonts } from '../theme/tokens';
 
 interface StoryModalProps {
   story: StoryItem | null;
@@ -76,7 +77,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
               }}
               style={styles.bhagyaBtn}
             >
-              <Text style={styles.bhagyaBtnText}>Explore Full Insights in Bhagya →</Text>
+              <Text style={styles.bhagyaBtnText}>Bhagya mein poora padhein</Text>
             </TouchableOpacity>
             <View style={styles.navRow}>
               <TouchableOpacity
@@ -85,7 +86,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
                 style={[styles.navBtn, slideIdx === 0 && { opacity: 0.35 }]}
               >
                 <AppIcon name="chevronLeft" size={16} color="#F7EDD3" />
-                <Text style={styles.navBtnText}>Prev</Text>
+                <Text style={styles.navBtnText}>Peeche</Text>
               </TouchableOpacity>
               <Text style={styles.counter}>
                 {slideIdx + 1} / {story.slides.length}
@@ -101,7 +102,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ story, onClose, onGoToBh
                 style={styles.navBtn}
               >
                 <Text style={styles.navBtnText}>
-                  {slideIdx === story.slides.length - 1 ? 'Done' : 'Next'}
+                  {slideIdx === story.slides.length - 1 ? 'Ho gaya' : 'Aage'}
                 </Text>
                 <AppIcon name="chevronRight" size={16} color="#F7EDD3" />
               </TouchableOpacity>
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: '#261309',
-    borderRadius: 24,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: 'rgba(245,158,11,0.35)',
     padding: 18,
@@ -133,17 +134,8 @@ const styles = StyleSheet.create({
   progressBar: { flex: 1, height: 3.5, borderRadius: 4 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  iconWrap: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: 'rgba(245,158,11,0.18)',
-    borderWidth: 1,
-    borderColor: 'rgba(251,191,36,0.4)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: { color: '#F7EDD3', fontSize: 15, fontWeight: '700' },
+  iconWrap: { width: 28, alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: fonts.serif, color: '#F7EDD3', fontSize: 17, fontWeight: '600' },
   subtitle: { color: '#D9B45A', fontSize: 12, opacity: 0.75 },
   closeBtn: {
     width: 34,
@@ -155,16 +147,9 @@ const styles = StyleSheet.create({
   },
   closeText: { color: '#F7EDD3', fontSize: 16, fontWeight: '700' },
   bodyWrap: { alignItems: 'center', paddingVertical: 24, gap: 12 },
-  headingPill: {
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: 'rgba(245,158,11,0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(245,158,11,0.35)',
-  },
-  headingText: { color: '#D9B45A', fontSize: 12, fontWeight: '600' },
-  highlight: { color: '#ffffff', fontSize: 22, fontWeight: '800', textAlign: 'center' },
+  headingPill: {},
+  headingText: { color: '#D9B45A', fontSize: 10.5, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' },
+  highlight: { fontFamily: fonts.serif, color: '#FFFDF8', fontSize: 26, lineHeight: 32, fontWeight: '600', textAlign: 'center' },
   body: { color: '#EBD597', fontSize: 14, lineHeight: 22, textAlign: 'center', opacity: 0.92 },
   metaBox: {
     marginTop: 6,
@@ -178,10 +163,10 @@ const styles = StyleSheet.create({
   bhagyaBtn: {
     backgroundColor: '#C68A1E',
     paddingVertical: 12,
-    borderRadius: 14,
+    borderRadius: 8,
     alignItems: 'center',
   },
-  bhagyaBtnText: { color: '#1c1008', fontWeight: '800', fontSize: 13 },
+  bhagyaBtnText: { color: '#2A211B', fontWeight: '600', fontSize: 14 },
   navRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   navBtn: {
     flexDirection: 'row',

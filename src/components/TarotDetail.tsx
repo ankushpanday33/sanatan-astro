@@ -8,10 +8,8 @@ import {
   View,
 } from 'react-native';
 import { TAROT_CARDS } from '../data/mockData';
-import { colors } from '../theme/tokens';
+import { colors, radii, typography } from '../theme/tokens';
 import { AppIcon, AppIconName } from './AppIcon';
-
-const TAROT_ICONS: AppIconName[] = ['sun', 'crown', 'star', 'planet'];
 import {
   BhagyaHeader,
   BhagyaRoute,
@@ -19,6 +17,8 @@ import {
   LiveAstrologersStrip,
   PromptBanner,
 } from './BhagyaShared';
+
+const TAROT_ICONS: AppIconName[] = ['sun', 'crown', 'star', 'planet'];
 
 interface TarotDetailProps {
   onBack: () => void;
@@ -50,13 +50,10 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
   if (step === 'preparing') {
     return (
       <View style={styles.container}>
-        <BhagyaHeader title="Daily Tarot Reading" onBack={onBack} />
+        <BhagyaHeader title="Daily Tarot" onBack={onBack} />
         <View style={styles.preparingBox}>
-          <View style={styles.preparingRing}>
-            <AppIcon name="sparkles" size={48} color="#C8531A" />
-          </View>
-          <ActivityIndicator size="small" color="#C8531A" />
-          <Text style={styles.preparingText}>Preparing your card reading...</Text>
+          <ActivityIndicator size="small" color={colors.primary} />
+          <Text style={styles.preparingText}>Shuffling the deck for you…</Text>
         </View>
       </View>
     );
@@ -65,16 +62,19 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
   if (step === 'pick') {
     return (
       <View style={styles.container}>
-        <BhagyaHeader title="Daily Tarot Reading" onBack={onBack} />
+        <BhagyaHeader title="Daily Tarot" onBack={onBack} />
         <ScrollView
           style={styles.container}
           contentContainerStyle={styles.pickContainer}
         >
-          <Text style={styles.pickSub}>
-            Get your reading and obtain insight for the day ahead!
-          </Text>
+          <View style={{ gap: 4, alignItems: 'center' }}>
+            <Text style={styles.eyebrow}>One card a day</Text>
+            <Text style={styles.pickTitle}>Take a breath, then pick a card</Text>
+            <Text style={styles.pickSub}>
+              Think of one question you are carrying today.
+            </Text>
+          </View>
 
-          {/* Mini card selector strip */}
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -90,22 +90,23 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
                 >
                   <AppIcon
                     name={TAROT_ICONS[idx % TAROT_ICONS.length]}
-                    size={24}
-                    color={active ? colors.primary : colors.gold}
+                    size={20}
+                    color={active ? colors.goldBorder : colors.gold}
+                    strokeWidth={1.4}
                   />
                 </TouchableOpacity>
               );
             })}
           </ScrollView>
 
-          {/* Featured Tarot Card */}
           <View style={styles.tarotFrame}>
             <View style={styles.tarotInner}>
               <Text style={styles.arcanaTag}>{card.arcana}</Text>
               <AppIcon
                 name={TAROT_ICONS[cardIdx % TAROT_ICONS.length]}
                 size={48}
-                color="#D9B45A"
+                color={colors.goldBorder}
+                strokeWidth={1.2}
               />
               <Text style={styles.cardKeywords}>{card.keywords}</Text>
             </View>
@@ -120,101 +121,82 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
             }}
             style={styles.showBtn}
           >
-            <Text style={styles.showBtnText}>Show my reading</Text>
+            <Text style={styles.showBtnText}>Turn the card over</Text>
           </TouchableOpacity>
         </ScrollView>
       </View>
     );
   }
 
+  const readings = [
+    {
+      title: 'Paisa',
+      body: `${card.meaning} Look again at what you have already promised and hold off on impulse buys. Slow, steady discipline clears the picture.`,
+    },
+    {
+      title: 'Kaam',
+      body: `${card.arcana} points to a turning point at work. Trust your gut, step out of the routine that has gone stale, and let yourself grow.`,
+    },
+    {
+      title: 'Rishte',
+      body: 'Say what you actually mean today, kindly. A little patience in one important conversation goes a long way.',
+    },
+  ];
+
   return (
     <View style={styles.container}>
       <BhagyaHeader
-        title="Daily Tarot Reading"
+        title="Daily Tarot"
         onBack={() => setStep('pick')}
-        shareMessage={`My Daily Tarot Card: ${card.name} (${card.keywords}) — ${card.meaning}`}
+        shareMessage={`My tarot card today: ${card.name} (${card.keywords}). ${card.meaning}`}
       />
       <ScrollView
         style={styles.container}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{ padding: 16, gap: 22, paddingBottom: 32 }}
       >
         <PromptBanner onNavigateHome={onNavigateHome} initialIndex={1} />
 
-        {/* Card Summary Pill */}
-        <View style={styles.cardSummaryPill}>
-          <View style={styles.summaryIconBox}>
-            <AppIcon
-              name={TAROT_ICONS[cardIdx % TAROT_ICONS.length]}
-              size={24}
-              color={colors.gold}
-            />
+        <View style={styles.page}>
+          <View style={styles.rowBetween}>
+            <Text style={styles.eyebrow}>Your card today</Text>
+            <TouchableOpacity onPress={() => setStep('pick')} hitSlop={8}>
+              <Text style={styles.textLink}>Draw again</Text>
+            </TouchableOpacity>
           </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.cardSummaryTitle}>{card.name}</Text>
-            <Text style={styles.cardSummarySub}>{card.keywords}</Text>
-          </View>
-          <TouchableOpacity
-            onPress={() => setStep('pick')}
-            style={styles.redrawBtn}
-          >
-            <Text style={styles.redrawText}>Redraw</Text>
-          </TouchableOpacity>
+          <Text style={styles.pageTitle}>{card.name}</Text>
+          <Text style={styles.keywordsLine}>{card.keywords}</Text>
+
+          {readings.map((r) => (
+            <View key={r.title} style={styles.readingSection}>
+              <Text style={styles.readingHeading}>{r.title}</Text>
+              <Text style={styles.readingBody}>{r.body}</Text>
+            </View>
+          ))}
         </View>
 
-        {/* Detailed Reading Sections */}
-        <View style={styles.readingSection}>
-          <Text style={styles.readingHeading}>Finance</Text>
-          <Text style={styles.readingBody}>
-            {card.meaning} Re-evaluate ongoing commitments and avoid impulsive
-            spending—steady discipline brings lasting financial clarity.
-          </Text>
-        </View>
-
-        <View style={styles.readingSection}>
-          <Text style={styles.readingHeading}>Career</Text>
-          <Text style={styles.readingBody}>
-            {card.arcana} highlights a pivotal moment at work. Trust your
-            intuition, step away from stagnant routines, and embrace growth and
-            advancement.
-          </Text>
-        </View>
-
-        <View style={styles.readingSection}>
-          <Text style={styles.readingHeading}>Love & Relationships</Text>
-          <Text style={styles.readingBody}>
-            Open, honest communication deepens mutual understanding today. Let
-            warmth and patience guide important conversations.
-          </Text>
-        </View>
-
-        {/* Was this useful? */}
         <View style={styles.usefulRow}>
-          <Text style={styles.usefulLabel}>WAS THIS USEFUL?</Text>
-          <View style={{ flexDirection: 'row', gap: 12 }}>
+          <Text style={styles.usefulLabel}>Did this feel right?</Text>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity
               onPress={() => setUsefulVote('up')}
-              style={[
-                styles.voteBtn,
-                usefulVote === 'up' && styles.voteBtnActive,
-              ]}
+              style={[styles.voteBtn, usefulVote === 'up' && styles.voteBtnActive]}
+              accessibilityLabel="Yes"
             >
               <AppIcon
                 name="thumbsUp"
                 size={16}
-                color={usefulVote === 'up' ? colors.primary : colors.inkSecondary}
+                color={usefulVote === 'up' ? colors.inkInverse : colors.inkSecondary}
               />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setUsefulVote('down')}
-              style={[
-                styles.voteBtn,
-                usefulVote === 'down' && styles.voteBtnActive,
-              ]}
+              style={[styles.voteBtn, usefulVote === 'down' && styles.voteBtnActive]}
+              accessibilityLabel="No"
             >
               <AppIcon
                 name="thumbsDown"
                 size={16}
-                color={usefulVote === 'down' ? colors.primary : colors.inkSecondary}
+                color={usefulVote === 'down' ? colors.inkInverse : colors.inkSecondary}
               />
             </TouchableOpacity>
           </View>
@@ -228,136 +210,106 @@ export const TarotDetail: React.FC<TarotDetailProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.canvas },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  textLink: { fontSize: 13, fontWeight: '600', color: colors.primary },
   pickContainer: {
     padding: 20,
     alignItems: 'center',
-    gap: 20,
+    gap: 22,
     paddingBottom: 36,
   },
+  pickTitle: { ...typography.h1, color: colors.ink, textAlign: 'center' },
   pickSub: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#5B4E44',
+    ...typography.body,
+    color: colors.inkSecondary,
     textAlign: 'center',
-    lineHeight: 22,
   },
   miniCard: {
-    width: 54,
+    width: 50,
     height: 72,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    backgroundColor: '#F7EDD3',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   miniCardActive: {
-    borderColor: '#C8531A',
-    borderWidth: 2,
-    backgroundColor: '#FBEFE2',
+    borderColor: colors.indigoDeep,
+    backgroundColor: colors.indigoDeep,
   },
   tarotFrame: {
     width: 200,
     height: 300,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     padding: 10,
-    backgroundColor: '#3B1F1A',
-    borderWidth: 3,
-    borderColor: '#C68A1E',
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 5,
+    backgroundColor: colors.indigoDeep,
+    borderWidth: 2,
+    borderColor: colors.gold,
   },
   tarotInner: {
     flex: 1,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     borderWidth: 1,
-    borderColor: 'rgba(251, 191, 36, 0.5)',
+    borderColor: 'rgba(235, 213, 151, 0.45)',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 18,
     paddingHorizontal: 12,
   },
   arcanaTag: {
-    color: '#EBD597',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+    ...typography.eyebrow,
+    color: colors.goldBorder,
   },
-  cardSymbol: { fontSize: 64 },
   cardKeywords: {
-    color: '#D9B45A',
-    fontSize: 11,
-    fontWeight: '700',
+    fontFamily: typography.h2.fontFamily,
+    color: colors.goldBorder,
+    fontSize: 13,
+    fontStyle: 'italic',
     textAlign: 'center',
   },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#2A211B',
-  },
+  cardTitle: { ...typography.h1, color: colors.ink },
   showBtn: {
-    backgroundColor: '#C8531A',
+    backgroundColor: colors.primary,
     paddingHorizontal: 28,
     paddingVertical: 13,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     alignItems: 'center',
   },
-  showBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  showBtnText: { color: colors.inkInverse, fontSize: 15, fontWeight: '600' },
   preparingBox: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 14,
-  },
-  preparingRing: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: '#FBEFE2',
-    borderWidth: 2,
-    borderColor: '#E3A877',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  preparingText: { fontSize: 15, fontWeight: '700', color: '#5B4E44' },
-  cardSummaryPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
     gap: 12,
-    padding: 12,
-    borderRadius: 14,
-    backgroundColor: '#F7EDD3',
-    borderWidth: 1,
-    borderColor: '#EBD597',
   },
-  summaryIconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+  preparingText: { fontFamily: typography.h2.fontFamily, fontSize: 17, color: colors.inkSecondary },
+  page: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#EBD597',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderColor: colors.border,
+    padding: 18,
+    gap: 2,
   },
-  cardSummaryTitle: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
-  cardSummarySub: { fontSize: 12, fontWeight: '600', color: '#956019' },
-  redrawBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E3A877',
+  pageTitle: { ...typography.display, color: colors.ink, marginTop: 4 },
+  keywordsLine: {
+    fontFamily: typography.h2.fontFamily,
+    fontStyle: 'italic',
+    fontSize: 14,
+    color: colors.gold,
+    marginBottom: 6,
   },
-  redrawText: { fontSize: 12, fontWeight: '700', color: '#C8531A' },
-  readingSection: { gap: 6 },
-  readingHeading: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
-  readingBody: { fontSize: 13.5, lineHeight: 20, color: '#5B4E44' },
+  readingSection: {
+    gap: 4,
+    paddingVertical: 12,
+    borderTopWidth: 1,
+    borderTopColor: colors.borderSubtle,
+  },
+  readingHeading: { fontFamily: typography.h2.fontFamily, fontSize: 16, fontWeight: '600', color: colors.ink },
+  readingBody: { fontSize: 14.5, lineHeight: 23, color: colors.inkSecondary },
   usefulRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -365,19 +317,18 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#F2EADC',
+    borderColor: colors.borderSubtle,
   },
-  usefulLabel: { fontSize: 12, fontWeight: '800', color: '#7A6B5E' },
+  usefulLabel: { fontSize: 13.5, fontWeight: '500', color: colors.inkSecondary },
   voteBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 18,
-    backgroundColor: '#F2EADC',
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   voteBtnActive: {
-    backgroundColor: '#F8E4CF',
-    borderWidth: 1,
-    borderColor: '#C8531A',
+    backgroundColor: colors.ink,
+    borderColor: colors.ink,
   },
-  voteEmoji: { fontSize: 16 },
 });

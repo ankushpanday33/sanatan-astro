@@ -9,8 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { colors } from '../theme/tokens';
-import { AppIcon } from './AppIcon';
+import { colors, fonts, radii, typography } from '../theme/tokens';
 import {
   BhagyaHeader,
   BhagyaRoute,
@@ -89,10 +88,10 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
   const totalScored = kootas.reduce((acc, k) => acc + k.scored, 0);
   const verdict =
     totalScored >= 28
-      ? 'Excellent Ashtakoot Compatibility'
+      ? 'A beautiful match'
       : totalScored >= 20
-      ? 'Good Compatibility (Recommended)'
-      : 'Moderate Match — Consult Acharya';
+      ? 'A good match'
+      : 'Workable, but talk to an Acharya first';
 
   if (showResult) {
     return (
@@ -100,30 +99,33 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
         <BhagyaHeader
           title="Matchmaking Report"
           onBack={() => setShowResult(false)}
-          shareMessage={`Kundli Matching for ${maleName || 'Partner 1'} & ${femaleName || 'Partner 2'}: ${totalScored}/36 Gunas Matched (Very Good Compatibility)`}
+          shareMessage={`Kundli Matching for ${maleName || 'Partner 1'} & ${femaleName || 'Partner 2'}: ${totalScored}/36 Gunas Matched (${verdict})`}
         />
         <ScrollView
           style={styles.container}
           contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
         >
           <View style={styles.scoreCard}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Text style={styles.coupleTitle}>{maleName || 'Partner 1'}</Text>
-              <AppIcon name="heartSolid" size={16} color={colors.danger} />
-              <Text style={styles.coupleTitle}>{femaleName || 'Partner 2'}</Text>
-            </View>
-            <View style={styles.scoreCircle}>
+            <Text style={styles.eyebrow}>Gun Milan</Text>
+            <Text style={styles.coupleTitle}>
+              {maleName || 'Partner 1'} <Text style={styles.amp}>&amp;</Text>{' '}
+              {femaleName || 'Partner 2'}
+            </Text>
+            <View style={styles.scoreRow}>
               <Text style={styles.scoreNum}>{totalScored}</Text>
-              <Text style={styles.scoreDen}>/ 36</Text>
+              <Text style={styles.scoreDen}>of 36 gunas</Text>
             </View>
             <Text style={styles.scoreVerdict}>{verdict}</Text>
             <Text style={styles.scoreSub}>
-              {totalScored} / 36 Gunas matched based on birth details, reflecting emotional harmony,
-              shared values, and planetary alignment.
+              Read from both birth charts. It shows how your temperaments, values and families are
+              likely to sit together. It is a guide, not a final word on the relationship.
             </Text>
           </View>
 
-          <Text style={styles.sectionHeading}>Ashtakoot Gun Milan</Text>
+          <View>
+            <Text style={styles.eyebrow}>Ashtakoot</Text>
+            <Text style={styles.sectionHeading}>The eight kootas</Text>
+          </View>
           <View style={styles.tableBox}>
             {kootas.map((k, idx) => (
               <View
@@ -134,10 +136,13 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
                   <Text style={styles.kootaName}>{k.name}</Text>
                   <Text style={styles.kootaArea}>{k.area}</Text>
                 </View>
-                <View style={styles.kootaScorePill}>
-                  <Text style={styles.kootaScoreText}>
-                    {k.scored} / {k.max}
+                <View style={{ alignItems: 'flex-end', gap: 5 }}>
+                  <Text style={[styles.kootaScoreText, k.scored === 0 && { color: colors.danger }]}>
+                    {k.scored}/{k.max}
                   </Text>
+                  <View style={styles.kootaTrack}>
+                    <View style={[styles.kootaFill, { width: `${(k.scored / k.max) * 100}%` }]} />
+                  </View>
                 </View>
               </View>
             ))}
@@ -145,7 +150,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
 
           <TouchableOpacity onPress={onNavigateHome} style={styles.consultBtn}>
             <Text style={styles.consultBtnText}>
-              Consult Astrologer for Manglik Check
+              Ask an astrologer about Manglik dosha
             </Text>
           </TouchableOpacity>
 
@@ -168,7 +173,8 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
       >
         {/* Male Details */}
         <View style={styles.personSection}>
-          <Text style={styles.personHeading}>Male Details</Text>
+          <Text style={styles.eyebrow}>Ladka</Text>
+          <Text style={styles.personHeading}>Groom's birth details</Text>
           <View style={styles.presetRow}>
             <TouchableOpacity
               onPress={() => selectMalePreset('new')}
@@ -183,52 +189,50 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               onPress={() => selectMalePreset('akshay')}
               style={styles.presetItem}
             >
-              <View style={[styles.presetAvatar, { backgroundColor: '#F7EDD3' }]}>
-                <Text style={[styles.presetInitial, { color: '#956019' }]}>
-                  A
-                </Text>
+              <View style={styles.presetAvatar}>
+                <Text style={styles.presetInitial}>A</Text>
               </View>
-              <Text style={styles.presetLabel}>Akshay...</Text>
+              <Text style={styles.presetLabel}>Akshay</Text>
             </TouchableOpacity>
           </View>
 
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Enter Name*</Text>
+            <Text style={styles.fieldLabel}>Name</Text>
             <TextInput
               value={maleName}
               onChangeText={setMaleName}
-              placeholder="Enter Name"
-              placeholderTextColor="#A39484"
+              placeholder="Full name"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Date of Birth*</Text>
+            <Text style={styles.fieldLabel}>Date of birth</Text>
             <TextInput
               value={maleDob}
               onChangeText={setMaleDob}
               placeholder="Jan 1, 2000"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Time of Birth*</Text>
+            <Text style={styles.fieldLabel}>Time of birth</Text>
             <TextInput
               value={maleTob}
               onChangeText={setMaleTob}
               placeholder="00:00:00"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Place of Birth*</Text>
+            <Text style={styles.fieldLabel}>Place of birth</Text>
             <TextInput
               value={malePlace}
               onChangeText={setMalePlace}
               placeholder="City, State, India"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
@@ -236,7 +240,8 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
 
         {/* Female Details */}
         <View style={styles.personSection}>
-          <Text style={styles.personHeading}>Female Details</Text>
+          <Text style={styles.eyebrow}>Ladki</Text>
+          <Text style={styles.personHeading}>Bride's birth details</Text>
           <View style={styles.presetRow}>
             <TouchableOpacity
               onPress={() => selectFemalePreset('new')}
@@ -251,52 +256,50 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
               onPress={() => selectFemalePreset('priya')}
               style={styles.presetItem}
             >
-              <View style={[styles.presetAvatar, { backgroundColor: '#F5E3E2' }]}>
-                <Text style={[styles.presetInitial, { color: '#A23B4A' }]}>
-                  P
-                </Text>
+              <View style={styles.presetAvatar}>
+                <Text style={styles.presetInitial}>P</Text>
               </View>
-              <Text style={styles.presetLabel}>Priya...</Text>
+              <Text style={styles.presetLabel}>Priya</Text>
             </TouchableOpacity>
           </View>
 
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Enter Name*</Text>
+            <Text style={styles.fieldLabel}>Name</Text>
             <TextInput
               value={femaleName}
               onChangeText={setFemaleName}
-              placeholder="Enter Name"
-              placeholderTextColor="#A39484"
+              placeholder="Full name"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Date of Birth*</Text>
+            <Text style={styles.fieldLabel}>Date of birth</Text>
             <TextInput
               value={femaleDob}
               onChangeText={setFemaleDob}
               placeholder="Mar 14, 2001"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Time of Birth*</Text>
+            <Text style={styles.fieldLabel}>Time of birth</Text>
             <TextInput
               value={femaleTob}
               onChangeText={setFemaleTob}
               placeholder="06:15 AM"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
           <View style={styles.fieldGroup}>
-            <Text style={styles.fieldLabel}>Place of Birth*</Text>
+            <Text style={styles.fieldLabel}>Place of birth</Text>
             <TextInput
               value={femalePlace}
               onChangeText={setFemalePlace}
               placeholder="City, State, India"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
@@ -308,7 +311,7 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
           onPress={() => setShowResult(true)}
           style={styles.orangeFooterBtn}
         >
-          <Text style={styles.orangeFooterText}>SHOW MATCHMAKING</Text>
+          <Text style={styles.orangeFooterText}>See how well you match</Text>
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
@@ -316,14 +319,15 @@ export const MatchMakingDetail: React.FC<MatchMakingDetailProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: colors.canvas },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
   personSection: {
     gap: 12,
-    paddingBottom: 8,
+    paddingBottom: 18,
     borderBottomWidth: 1,
-    borderBottomColor: '#F2EADC',
+    borderBottomColor: colors.border,
   },
-  personHeading: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
+  personHeading: { ...typography.h2, color: colors.ink, marginTop: -8 },
   presetRow: { flexDirection: 'row', gap: 16 },
   presetItem: { alignItems: 'center', gap: 4 },
   presetPlus: {
@@ -331,109 +335,97 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#D9CCB8',
+    borderStyle: 'dashed',
+    borderColor: colors.inkMuted,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FAF5EC',
   },
-  presetPlusText: { fontSize: 20, color: '#5B4E44', fontWeight: '600' },
+  presetPlusText: { fontSize: 20, color: colors.inkSecondary, fontWeight: '400' },
   presetAvatar: {
     width: 44,
     height: 44,
     borderRadius: 22,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  presetInitial: { fontSize: 16, fontWeight: '800' },
-  presetLabel: { fontSize: 11, color: '#5B4E44', fontWeight: '600' },
-  fieldGroup: { gap: 4 },
-  fieldLabel: { fontSize: 12, fontWeight: '700', color: '#5B4E44' },
+  presetInitial: { fontFamily: fonts.serif, fontSize: 17, fontWeight: '600', color: colors.inkSecondary },
+  presetLabel: { fontSize: 12, color: colors.inkSecondary },
+  fieldGroup: { gap: 5 },
+  fieldLabel: { fontSize: 12.5, fontWeight: '500', color: colors.inkSecondary },
   input: {
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    borderRadius: 10,
+    borderColor: colors.border,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: '#2A211B',
-    backgroundColor: '#FFFFFF',
+    paddingVertical: 11,
+    fontSize: 15,
+    color: colors.ink,
+    backgroundColor: colors.surface,
   },
   stickyFooter: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F2EADC',
-    backgroundColor: '#FFFFFF',
+    borderTopColor: colors.border,
+    backgroundColor: colors.surface,
   },
   orangeFooterBtn: {
-    backgroundColor: '#C8531A',
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: radii.md,
     paddingVertical: 14,
     alignItems: 'center',
   },
-  orangeFooterText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 0.4,
-  },
+  orangeFooterText: { color: colors.inkInverse, fontSize: 15, fontWeight: '600' },
   scoreCard: {
-    borderRadius: 16,
-    backgroundColor: '#FBEFE2',
-    borderWidth: 1,
-    borderColor: '#E3A877',
-    padding: 18,
+    paddingVertical: 8,
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
-  coupleTitle: { fontSize: 15, fontWeight: '800', color: '#7F3414' },
-  scoreCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 4,
-    borderColor: '#C8531A',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginVertical: 4,
-  },
-  scoreNum: { fontSize: 26, fontWeight: '900', color: '#C8531A' },
-  scoreDen: { fontSize: 12, fontWeight: '700', color: '#7A6B5E' },
-  scoreVerdict: { fontSize: 15, fontWeight: '800', color: '#3B6E45' },
+  coupleTitle: { ...typography.h1, color: colors.ink, textAlign: 'center' },
+  amp: { fontStyle: 'italic', color: colors.gold },
+  scoreRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8, marginTop: 6 },
+  scoreNum: { fontFamily: fonts.serif, fontSize: 64, fontWeight: '600', color: colors.primary, lineHeight: 70 },
+  scoreDen: { fontSize: 14, color: colors.inkMuted },
+  scoreVerdict: { fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 18, color: colors.ink },
   scoreSub: {
-    fontSize: 12.5,
-    color: '#5B4E44',
+    ...typography.caption,
+    color: colors.inkSecondary,
     textAlign: 'center',
-    lineHeight: 18,
+    paddingHorizontal: 12,
   },
-  sectionHeading: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
+  sectionHeading: { ...typography.h2, color: colors.ink },
   tableBox: {
-    borderRadius: 12,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    overflow: 'hidden',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingHorizontal: 14,
   },
   kootaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
-    backgroundColor: '#FFFFFF',
+    paddingVertical: 12,
   },
-  kootaBorder: { borderTopWidth: 1, borderTopColor: '#F2EADC' },
-  kootaName: { fontSize: 14, fontWeight: '800', color: '#2A211B' },
-  kootaArea: { fontSize: 12, color: '#7A6B5E' },
-  kootaScorePill: {
-    backgroundColor: '#E7EFE1',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 12,
+  kootaBorder: { borderTopWidth: 1, borderTopColor: colors.borderSubtle },
+  kootaName: { fontSize: 15, fontWeight: '600', color: colors.ink },
+  kootaArea: { fontSize: 12, color: colors.inkMuted },
+  kootaScoreText: { fontSize: 14, fontWeight: '600', color: colors.ink },
+  kootaTrack: {
+    width: 64,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: colors.surfaceMuted,
+    overflow: 'hidden',
   },
-  kootaScoreText: { fontSize: 12, fontWeight: '800', color: '#3B6E45' },
+  kootaFill: { height: 3, backgroundColor: colors.gold },
   consultBtn: {
-    backgroundColor: '#C8531A',
-    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    borderRadius: radii.md,
     paddingVertical: 13,
     alignItems: 'center',
   },
-  consultBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  consultBtnText: { color: colors.primary, fontSize: 14, fontWeight: '600' },
 });

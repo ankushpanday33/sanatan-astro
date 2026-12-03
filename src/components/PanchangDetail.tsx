@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { PANCHANG_DATES } from '../data/mockData';
+import { colors, fonts, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 import {
   BhagyaHeader,
@@ -30,10 +31,34 @@ const CITIES = [
 ];
 
 const DATE_LABELS: Record<string, { label: string; full: string }> = {
-  '2026-12-02': { label: 'Today', full: 'Wednesday | December 2, 2026' },
-  '2026-12-03': { label: 'Tomorrow', full: 'Thursday | December 3, 2026' },
-  '2026-12-04': { label: 'Dec 04', full: 'Friday | December 4, 2026' },
+  '2026-12-02': { label: 'Today', full: 'Wednesday, 2 December 2026' },
+  '2026-12-03': { label: 'Tomorrow', full: 'Thursday, 3 December 2026' },
+  '2026-12-04': { label: 'Dec 04', full: 'Friday, 4 December 2026' },
 };
+
+// One almanac line: label on the left, value on the right, dotted rule between rows.
+const AlmanacRow: React.FC<{ label: string; value: string; note?: string; tone?: 'good' | 'avoid' }> = ({
+  label,
+  value,
+  note,
+  tone,
+}) => (
+  <View style={styles.row}>
+    <View style={{ flex: 1 }}>
+      <Text style={styles.rowLabel}>{label}</Text>
+      {note ? <Text style={styles.rowNote}>{note}</Text> : null}
+    </View>
+    <Text
+      style={[
+        styles.rowValue,
+        tone === 'good' && { color: colors.success },
+        tone === 'avoid' && { color: colors.danger },
+      ]}
+    >
+      {value}
+    </Text>
+  </View>
+);
 
 export const PanchangDetail: React.FC<PanchangDetailProps> = ({
   onBack,
@@ -61,157 +86,103 @@ export const PanchangDetail: React.FC<PanchangDetailProps> = ({
       />
       <ScrollView
         style={styles.container}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{ padding: 16, gap: 22, paddingBottom: 32 }}
       >
         <PromptBanner onNavigateHome={onNavigateHome} initialIndex={2} />
 
-        {/* Date & City Selector Row */}
-        <View style={styles.topMetaRow}>
-          <TouchableOpacity
-            onPress={() => setShowDatePicker((prev) => !prev)}
-            style={{ gap: 2 }}
-          >
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+        {/* Masthead: date and city, like the top of a printed almanac page */}
+        <View style={styles.masthead}>
+          <View style={styles.mastheadRow}>
+            <TouchableOpacity
+              onPress={() => setShowDatePicker((prev) => !prev)}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
+            >
               <Text style={styles.todayHeading}>{dateMeta.label}</Text>
-              <AppIcon name="chevronDown" size={16} color="#2A211B" />
-            </View>
-            <Text style={styles.dateSub}>{dateMeta.full}</Text>
-          </TouchableOpacity>
+              <AppIcon name="chevronDown" size={16} color={colors.inkMuted} />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => setCityIdx((prev) => (prev + 1) % CITIES.length)}
-            style={styles.cityPill}
-          >
-            <Text style={styles.cityText}>{city.name}</Text>
-            <AppIcon name="chevronDown" size={16} color="#5B4E44" />
-          </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setCityIdx((prev) => (prev + 1) % CITIES.length)}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
+              hitSlop={8}
+            >
+              <AppIcon name="mapPin" size={16} color={colors.inkMuted} />
+              <Text style={styles.cityText}>{city.name}</Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={styles.dateSub}>{dateMeta.full}</Text>
+          <Text style={styles.tithiLine}>{panchang.tithi}</Text>
+
+          {showDatePicker && (
+            <View style={styles.dateChipRow}>
+              {dateKeys.map((dk) => {
+                const active = dk === selectedDate;
+                return (
+                  <TouchableOpacity
+                    key={dk}
+                    onPress={() => {
+                      setSelectedDate(dk);
+                      setShowDatePicker(false);
+                    }}
+                    style={[styles.dateChip, active && styles.dateChipActive]}
+                  >
+                    <Text style={[styles.dateChipText, active && styles.dateChipTextActive]}>
+                      {DATE_LABELS[dk]?.label || dk}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          )}
         </View>
 
-        {showDatePicker && (
-          <View style={styles.dateChipRow}>
-            {dateKeys.map((dk) => {
-              const active = dk === selectedDate;
-              return (
-                <TouchableOpacity
-                  key={dk}
-                  onPress={() => {
-                    setSelectedDate(dk);
-                    setShowDatePicker(false);
-                  }}
-                  style={[styles.dateChip, active && styles.dateChipActive]}
-                >
-                  <Text
-                    style={[
-                      styles.dateChipText,
-                      active && { color: '#FFFFFF' },
-                    ]}
-                  >
-                    {DATE_LABELS[dk]?.label || dk}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        )}
-
-        {/* 4-Column Sun / Moon Timings */}
+        {/* Sun and moon timings in a single ruled strip */}
         <View style={styles.sunMoonGrid}>
           {[
-            { label: 'Sunrise', time: panchang.sunrise, icon: 'sun' as const },
-            { label: 'Sunset', time: panchang.sunset, icon: 'sun' as const },
-            { label: 'Moonrise', time: '12:38 AM', icon: 'planet' as const },
-            { label: 'Moonset', time: '01:08 PM', icon: 'planet' as const },
-          ].map((item) => (
-            <View key={item.label} style={styles.sunMoonCell}>
-              <AppIcon name={item.icon} size={24} color="#B5761A" />
+            { label: 'Sunrise', time: panchang.sunrise },
+            { label: 'Sunset', time: panchang.sunset },
+            { label: 'Moonrise', time: '12:38 AM' },
+            { label: 'Moonset', time: '01:08 PM' },
+          ].map((item, i) => (
+            <View key={item.label} style={[styles.sunMoonCell, i > 0 && styles.sunMoonDivider]}>
               <Text style={styles.sunMoonLabel}>{item.label}</Text>
               <Text style={styles.sunMoonTime}>{item.time}</Text>
             </View>
           ))}
         </View>
 
-        {/* Auspicious / Inauspicious Time 2x2 Grid */}
-        <View style={{ gap: 10 }}>
-          <Text style={styles.sectionTitle}>Auspicious/ Inauspicious Time</Text>
-          <View style={styles.timeGrid}>
-            <View style={[styles.timeCard, { backgroundColor: '#E2EDEC' }]}>
-              <Text style={styles.timeTitle}>Abhijeet Muhurat</Text>
-              <Text style={styles.timeValue}>{panchang.abhijit}</Text>
-            </View>
-            <View style={[styles.timeCard, { backgroundColor: '#F7EDD3' }]}>
-              <Text style={styles.timeTitle}>GuliKaal</Text>
-              <Text style={styles.timeValue}>10:52 AM - 12:10 PM</Text>
-            </View>
-            <View style={[styles.timeCard, { backgroundColor: '#F5E3E2' }]}>
-              <Text style={styles.timeTitle}>Rahukaal</Text>
-              <Text style={styles.timeValue}>{panchang.rahuKaal}</Text>
-            </View>
-            <View style={[styles.timeCard, { backgroundColor: '#F1E5EA' }]}>
-              <Text style={styles.timeTitle}>Yamghant kaal</Text>
-              <Text style={styles.timeValue}>08:15 AM - 09:34 AM</Text>
-            </View>
+        <View style={styles.section}>
+          <Text style={styles.eyebrow}>Muhurat</Text>
+          <Text style={styles.sectionTitle}>Good and difficult hours</Text>
+          <View style={styles.ledger}>
+            <AlmanacRow label="Abhijeet Muhurat" note="Best window to begin something" value={panchang.abhijit} tone="good" />
+            <AlmanacRow label="Gulika Kaal" note="Fine for routine work" value="10:52 AM - 12:10 PM" />
+            <AlmanacRow label="Rahu Kaal" note="Avoid new starts" value={panchang.rahuKaal} tone="avoid" />
+            <AlmanacRow label="Yamaganda" note="Avoid travel if you can" value="08:15 AM - 09:34 AM" tone="avoid" />
           </View>
         </View>
 
-        {/* Panchang Card */}
-        <View style={{ gap: 10 }}>
-          <Text style={styles.sectionTitle}>Panchang</Text>
-          <View style={styles.panchangBox}>
-            <View style={styles.panchangTop}>
-              <Text style={styles.panchangLabel}>Tithi</Text>
-              <Text style={styles.panchangVal}>{panchang.tithi}</Text>
-            </View>
-            <View style={styles.panchangBottomRow}>
-              <View style={styles.panchangSubCell}>
-                <Text style={styles.panchangLabel}>Nakshatra</Text>
-                <Text style={styles.panchangSubVal}>{panchang.nakshatra}</Text>
-              </View>
-              <View style={[styles.panchangSubCell, styles.cellDivider]}>
-                <Text style={styles.panchangLabel}>Yog</Text>
-                <Text style={styles.panchangSubVal}>{panchang.yoga}</Text>
-              </View>
-              <View style={styles.panchangSubCell}>
-                <Text style={styles.panchangLabel}>Karan</Text>
-                <Text style={styles.panchangSubVal}>{panchang.karana}</Text>
-              </View>
-            </View>
+        <View style={styles.section}>
+          <Text style={styles.eyebrow}>Panchang</Text>
+          <Text style={styles.sectionTitle}>The five limbs of the day</Text>
+          <View style={styles.ledger}>
+            <AlmanacRow label="Tithi" value={panchang.tithi} />
+            <AlmanacRow label="Nakshatra" value={panchang.nakshatra} />
+            <AlmanacRow label="Yog" value={panchang.yoga} />
+            <AlmanacRow label="Karan" value={panchang.karana} />
           </View>
         </View>
 
-        {/* Hindu Calendar Card */}
-        <View style={{ gap: 10 }}>
-          <Text style={styles.sectionTitle}>Hindu Calendar</Text>
-          <View style={styles.tableBox}>
-            <View style={styles.tableRow}>
-              <View style={styles.tableCell}>
-                <Text style={styles.panchangLabel}>Vikram Samvat</Text>
-                <Text style={styles.panchangVal}>2083</Text>
-              </View>
-              <View style={[styles.tableCell, styles.cellLeftBorder]}>
-                <Text style={styles.panchangLabel}>Shaka Samvat</Text>
-                <Text style={styles.panchangVal}>1948</Text>
-              </View>
-            </View>
-            <View style={[styles.tableRow, styles.rowTopBorder]}>
-              <View style={styles.tableCell}>
-                <Text style={styles.panchangLabel}>Disha Shool</Text>
-                <Text style={styles.panchangVal}>NORTH</Text>
-              </View>
-              <View style={[styles.tableCell, styles.cellLeftBorder]}>
-                <Text style={styles.panchangLabel}>Ayana</Text>
-                <Text style={styles.panchangVal}>Dakshinayana</Text>
-              </View>
-            </View>
-            <View style={[styles.tableRow, styles.rowTopBorder]}>
-              <View style={styles.tableCell}>
-                <Text style={styles.panchangLabel}>Moon Sign</Text>
-                <Text style={styles.panchangVal}>Leo</Text>
-              </View>
-              <View style={[styles.tableCell, styles.cellLeftBorder]}>
-                <Text style={styles.panchangLabel}>Sun Sign</Text>
-                <Text style={styles.panchangVal}>Scorpio</Text>
-              </View>
-            </View>
+        <View style={styles.section}>
+          <Text style={styles.eyebrow}>Hindu calendar</Text>
+          <Text style={styles.sectionTitle}>Samvat and signs</Text>
+          <View style={styles.ledger}>
+            <AlmanacRow label="Vikram Samvat" value="2083" />
+            <AlmanacRow label="Shaka Samvat" value="1948" />
+            <AlmanacRow label="Disha Shool" value="North" />
+            <AlmanacRow label="Ayana" value="Dakshinayana" />
+            <AlmanacRow label="Moon sign" value="Leo" />
+            <AlmanacRow label="Sun sign" value="Scorpio" />
           </View>
         </View>
 
@@ -223,94 +194,63 @@ export const PanchangDetail: React.FC<PanchangDetailProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
-  topMetaRow: {
+  container: { flex: 1, backgroundColor: colors.canvas },
+  masthead: {
+    gap: 4,
+    paddingBottom: 14,
+    borderBottomWidth: 2,
+    borderBottomColor: colors.ink,
+  },
+  mastheadRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  todayHeading: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
-  dateSub: { fontSize: 12, color: '#7A6B5E' },
-  cityPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    borderWidth: 1,
-    borderColor: '#EBD597',
-    backgroundColor: '#F7EDD3',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 10,
+  todayHeading: { ...typography.display, color: colors.ink },
+  dateSub: { ...typography.caption, color: colors.inkMuted },
+  tithiLine: {
+    fontFamily: fonts.serif,
+    fontStyle: 'italic',
+    fontSize: 15,
+    color: colors.primary,
+    marginTop: 4,
   },
-  cityText: { fontSize: 13, fontWeight: '700', color: '#2A211B' },
-  dateChipRow: { flexDirection: 'row', gap: 8 },
-  dateChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 16,
-    backgroundColor: '#F2EADC',
-  },
-  dateChipActive: { backgroundColor: '#C8531A' },
-  dateChipText: { fontSize: 12, fontWeight: '700', color: '#5B4E44' },
+  cityText: { fontSize: 14, fontWeight: '600', color: colors.ink, textDecorationLine: 'underline' },
+  dateChipRow: { flexDirection: 'row', gap: 16, marginTop: 8 },
+  dateChip: { paddingVertical: 4, borderBottomWidth: 2, borderBottomColor: 'transparent' },
+  dateChipActive: { borderBottomColor: colors.primary },
+  dateChipText: { fontSize: 13, fontWeight: '500', color: colors.inkMuted },
+  dateChipTextActive: { color: colors.ink, fontWeight: '600' },
   sunMoonGrid: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     paddingVertical: 12,
-    paddingHorizontal: 8,
-    borderRadius: 14,
-    backgroundColor: '#F7EDD3',
-    borderWidth: 1,
-    borderColor: '#F7EDD3',
-  },
-  sunMoonCell: { flex: 1, alignItems: 'center', gap: 4 },
-  sunMoonLabel: { fontSize: 11, fontWeight: '600', color: '#7A6B5E' },
-  sunMoonTime: { fontSize: 12, fontWeight: '800', color: '#2A211B' },
-  sectionTitle: { fontSize: 16, fontWeight: '800', color: '#2A211B' },
-  timeGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  timeCard: {
-    width: '48%',
-    borderRadius: 12,
-    padding: 12,
-    gap: 4,
-  },
-  timeTitle: { fontSize: 13, fontWeight: '800', color: '#2A211B' },
-  timeValue: { fontSize: 12, fontWeight: '600', color: '#5B4E44' },
-  panchangBox: {
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E8DECD',
-    backgroundColor: '#FAF5EC',
-    overflow: 'hidden',
-  },
-  panchangTop: {
-    padding: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#E8DECD',
-    gap: 4,
+    borderBottomColor: colors.border,
   },
-  panchangLabel: { fontSize: 11, color: '#7A6B5E', fontWeight: '600' },
-  panchangVal: { fontSize: 13, color: '#2A211B', fontWeight: '800' },
-  panchangBottomRow: { flexDirection: 'row' },
-  panchangSubCell: { flex: 1, padding: 12, gap: 4 },
-  panchangSubVal: { fontSize: 12, color: '#2A211B', fontWeight: '800' },
-  cellDivider: {
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: '#E8DECD',
-  },
-  tableBox: {
-    borderRadius: 14,
+  sunMoonCell: { flex: 1, alignItems: 'center', gap: 3 },
+  sunMoonDivider: { borderLeftWidth: 1, borderLeftColor: colors.borderSubtle },
+  sunMoonLabel: { ...typography.eyebrow, fontSize: 9.5, color: colors.gold },
+  sunMoonTime: { fontSize: 13.5, fontWeight: '600', color: colors.ink },
+  section: { gap: 2 },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
+  sectionTitle: { ...typography.h2, color: colors.ink, marginBottom: 6 },
+  ledger: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    backgroundColor: '#FFFFFF',
-    overflow: 'hidden',
+    borderColor: colors.border,
+    paddingHorizontal: 14,
   },
-  tableRow: { flexDirection: 'row' },
-  tableCell: { flex: 1, padding: 12, gap: 4 },
-  cellLeftBorder: { borderLeftWidth: 1, borderLeftColor: '#E8DECD' },
-  rowTopBorder: { borderTopWidth: 1, borderTopColor: '#E8DECD' },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+    borderStyle: 'dotted',
+  },
+  rowLabel: { fontSize: 14, color: colors.inkSecondary },
+  rowNote: { fontSize: 11.5, color: colors.inkMuted, marginTop: 1 },
+  rowValue: { fontSize: 14, fontWeight: '600', color: colors.ink, textAlign: 'right', flexShrink: 1 },
 });

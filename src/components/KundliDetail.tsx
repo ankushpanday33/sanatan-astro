@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import { ASTROLOGERS } from '../data/mockData';
-import { colors } from '../theme/tokens';
+import { colors, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 import { AvatarBadge } from './AvatarBadge';
 import { EmptyState } from './ui';
@@ -104,13 +104,20 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
           style={styles.container}
           contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 32 }}
         >
+          <View style={{ gap: 4, marginBottom: 4 }}>
+            <Text style={styles.eyebrow}>Janam Kundli</Text>
+            <Text style={styles.formTitle}>Tell us when and where you were born</Text>
+            <Text style={styles.formNote}>
+              The exact time matters. If you are unsure, the time from your birth certificate is a good start.
+            </Text>
+          </View>
           <View style={styles.fieldGroup}>
             <Text style={styles.fieldLabel}>Name*</Text>
             <TextInput
               value={name}
               onChangeText={setName}
               placeholder="Enter full name"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
@@ -120,7 +127,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={dob}
               onChangeText={setDob}
               placeholder="DD MMM YYYY"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
@@ -130,7 +137,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={tob}
               onChangeText={setTob}
               placeholder="HH:MM AM/PM"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
@@ -140,14 +147,14 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
               value={place}
               onChangeText={setPlace}
               placeholder="City, State, Country"
-              placeholderTextColor="#A39484"
+              placeholderTextColor={colors.inkMuted}
               style={styles.input}
             />
           </View>
         </ScrollView>
         <View style={styles.stickyFooter}>
           <TouchableOpacity onPress={handleCreate} style={styles.orangeFooterBtn}>
-            <Text style={styles.orangeFooterText}>GENERATE KUNDLI</Text>
+            <Text style={styles.orangeFooterText}>Make my Kundli</Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
@@ -162,13 +169,13 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
           style={styles.container}
           contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}
         >
-          <Text style={styles.recentTitle}>Recently Opened</Text>
+          <Text style={styles.recentTitle}>Your saved Kundlis</Text>
           {profiles.length === 0 ? (
             <EmptyState
               icon="sun"
-              title="No saved Kundlis"
-              description="Generate a Janam Kundli to view Manglik, Kalsarpa, Sadesati, and Dasha insights."
-              actionLabel="Generate Kundli"
+              title="No Kundli saved yet"
+              description="Make a Janam Kundli to see Manglik, Kalsarpa, Sadesati and your Dasha periods."
+              actionLabel="Make a Kundli"
               onAction={() => setStep('form')}
             />
           ) : (
@@ -195,7 +202,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
                   }
                   hitSlop={10}
                 >
-                  <AppIcon name="trash" size={16} color="#A39484" />
+                  <AppIcon name="trash" size={16} color={colors.inkMuted} />
                 </TouchableOpacity>
               </TouchableOpacity>
             ))
@@ -206,7 +213,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
             onPress={() => setStep('form')}
             style={styles.orangeFooterBtn}
           >
-            <Text style={styles.orangeFooterText}>GENERATE NEW KUNDLI</Text>
+            <Text style={styles.orangeFooterText}>Make a new Kundli</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -220,7 +227,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
       <BhagyaHeader
         title="Kundli"
         onBack={() => setStep('list')}
-        shareMessage={`Kundli Report for ${activeProfile.name} (${activeProfile.dob} ${activeProfile.time}, ${activeProfile.place}) — Lagna: ${activeProfile.lagna}, Moon Sign: ${activeProfile.rashi}`}
+        shareMessage={`Kundli Report for ${activeProfile.name} (${activeProfile.dob} ${activeProfile.time}, ${activeProfile.place}). Lagna: ${activeProfile.lagna}, Moon Sign: ${activeProfile.rashi}`}
       />
       <ScrollView
         style={styles.container}
@@ -251,72 +258,61 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
         </ScrollView>
 
         {activeTab === 'Summary' && (
-          <View style={{ gap: 12 }}>
-            <Text style={styles.analysisHeading}>Manglik Analysis</Text>
-            <View style={styles.doshaCard}>
-              <View style={styles.doshaTopRow}>
-                <View
-                  style={[
-                    styles.statusCircle,
-                    activeProfile.manglik && styles.statusCircleWarn,
-                  ]}
-                >
+          <View style={{ gap: 16 }}>
+          <View style={styles.page}>
+            <Text style={styles.eyebrow}>{activeProfile.name}</Text>
+            <Text style={styles.pageTitle}>Dosha at a glance</Text>
+            {[
+              {
+                title: 'Manglik',
+                present: activeProfile.manglik,
+                lead: activeProfile.manglik
+                  ? 'A mild Manglik yoga shows up in your chart.'
+                  : 'You are not Manglik. Mangal sits in the 6th house from Lagna and the 5th from Chandra.',
+                sub: activeProfile.manglik
+                  ? 'Mangal gives you strong drive. A few simple remedies and careful matching keep married life balanced.'
+                  : 'Nothing to worry about here. For a full matching, our acharyas can go through both charts with you.',
+              },
+              {
+                title: 'Kalsarpa',
+                present: false,
+                lead: 'No Kalsarpa dosha in your chart.',
+                sub: '',
+              },
+              {
+                title: 'Sadesati',
+                present: false,
+                lead: 'Shani ki Sadesati is not running for you right now.',
+                sub: '',
+              },
+            ].map((d, i) => (
+              <View key={d.title} style={[styles.doshaRow, i > 0 && styles.kvRowBorder]}>
+                <View style={styles.rowBetween}>
+                  <Text style={styles.doshaTitle}>{d.title}</Text>
                   <Text
                     style={[
-                      styles.statusCircleText,
-                      activeProfile.manglik && { color: '#956019' },
+                      styles.statusText,
+                      { color: d.present ? colors.gold : colors.success },
                     ]}
                   >
-                    {activeProfile.manglik ? 'Yes' : 'No'}
+                    {d.present ? 'Present' : 'Not present'}
                   </Text>
                 </View>
-                <Text style={styles.doshaLead}>
-                  {activeProfile.manglik
-                    ? 'Mild Manglik Yoga is present in the natal chart.'
-                    : 'You are not Manglik. In the birth chart, Mangal is placed in Sixth house from Lagna, while in the Moon chart Mangal is placed in Fifth house.'}
-                </Text>
+                <Text style={styles.doshaLead}>{d.lead}</Text>
+                {d.sub ? <Text style={styles.doshaSub}>{d.sub}</Text> : null}
               </View>
-              <Text style={styles.doshaSub}>
-                {activeProfile.manglik
-                  ? 'Mars placement indicates strong drive; simple Vedic remedies and matching consultation balance marital harmony.'
-                  : 'Your Kundli does not indicate Manglik Dosha. For comprehensive matchmaking analysis, consult our expert astrologers.'}
-              </Text>
-            </View>
-
-            <Text style={styles.analysisHeading}>Kalsarpa Analysis</Text>
-            <View style={styles.doshaCard}>
-              <View style={styles.doshaTopRow}>
-                <View style={styles.statusCircle}>
-                  <Text style={styles.statusCircleText}>No</Text>
-                </View>
-                <Text style={styles.doshaLead}>
-                  Kalsarpa dosha is not detected in your horoscope.
-                </Text>
-              </View>
-            </View>
-
-            <Text style={styles.analysisHeading}>Sadesati Analysis</Text>
-            <View style={styles.doshaCard}>
-              <View style={styles.doshaTopRow}>
-                <View style={styles.statusCircle}>
-                  <Text style={styles.statusCircleText}>No</Text>
-                </View>
-                <Text style={styles.doshaLead}>
-                  No, currently you are not undergoing Sadhesati.
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.insightBox}>
-              <Text style={styles.insightTitle}>Family Life & Career</Text>
-              <Text style={styles.insightBody}>
-                With {activeProfile.lagna} ascendant and {activeProfile.rashi}{' '}
-                Moon sign ({activeProfile.nakshatra} Nakshatra), you possess
-                natural resilience and analytical depth. Calm communication
-                strengthens family bonds while steady persistence brings
-                leadership growth in career.
-              </Text>
-            </View>
+            ))}
+          </View>
+          <View style={styles.insightBox}>
+            <Text style={styles.insightTitle}>Family life and career</Text>
+            <Text style={styles.insightBody}>
+              With a {activeProfile.lagna} Lagna and Chandra in{' '}
+              {activeProfile.rashi} ({activeProfile.nakshatra} nakshatra), you
+              bounce back well and think things through. Speaking calmly keeps
+              the family close, and steady effort slowly builds you into a
+              leader at work.
+            </Text>
+          </View>
           </View>
         )}
 
@@ -346,7 +342,8 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
         {activeTab === 'Charts' && (
           <View style={{ gap: 12 }}>
             <View style={styles.chartCard}>
-              <Text style={styles.chartTitle}>Lagna (D-1) House Positions</Text>
+              <Text style={styles.eyebrow}>Lagna chart (D-1)</Text>
+              <Text style={styles.chartTitle}>Where your planets sit</Text>
               <View style={styles.houseGrid}>
                 {[
                   { h: '1st (Lagna)', p: 'Sun, Mercury' },
@@ -407,7 +404,7 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
         {/* Have doubts regarding your Kundli? */}
         <View style={{ gap: 10 }}>
           <Text style={styles.analysisHeading}>
-            Have doubts regarding your Kundli ?
+            Kundli dekh ke sawaal aaye?
           </Text>
           <ScrollView
             horizontal
@@ -424,15 +421,10 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
                 <Text style={styles.astroName} numberOfLines={1}>
                   {astro.name}
                 </Text>
-                <Text style={styles.astroRate}>₹{astro.pricePerMin}/min</Text>
-                <View style={styles.astroActions}>
-                  <View style={styles.astroIconBtn}>
-                    <AppIcon name="phone" size={16} color="#C8531A" />
-                  </View>
-                  <View style={styles.astroIconBtn}>
-                    <AppIcon name="chat" size={16} color="#C8531A" />
-                  </View>
-                </View>
+                <Text style={styles.astroRate}>
+                  ★ {astro.rating}  ·  ₹{astro.pricePerMin}/min
+                </Text>
+                <Text style={styles.textLink}>Baat karein</Text>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -445,155 +437,130 @@ export const KundliDetail: React.FC<KundliDetailProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
-  recentTitle: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
-  emptyBox: {
-    padding: 20,
-    borderRadius: 12,
-    backgroundColor: '#FAF5EC',
-    alignItems: 'center',
-  },
-  emptyText: { fontSize: 13, color: '#7A6B5E', textAlign: 'center' },
+  container: { flex: 1, backgroundColor: colors.canvas },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  textLink: { fontSize: 12.5, fontWeight: '600', color: colors.primary, marginTop: 2 },
+  recentTitle: { ...typography.h2, color: colors.ink },
+  formTitle: { ...typography.h1, color: colors.ink },
+  formNote: { ...typography.caption, color: colors.inkMuted },
   profileCard: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 14,
-    borderRadius: 12,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    backgroundColor: '#FFFFFF',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  profileName: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
-  profileMeta: { fontSize: 12, color: '#7A6B5E' },
+  profileName: { fontFamily: typography.h2.fontFamily, fontSize: 17, fontWeight: '600', color: colors.ink },
+  profileMeta: { fontSize: 12.5, color: colors.inkMuted },
   stickyFooter: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F2EADC',
-    backgroundColor: '#FFFFFF',
+    borderTopColor: colors.borderSubtle,
+    backgroundColor: colors.surface,
   },
   orangeFooterBtn: {
-    backgroundColor: '#C8531A',
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: radii.sm,
     paddingVertical: 14,
     alignItems: 'center',
   },
   orangeFooterText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 0.4,
+    color: colors.inkInverse,
+    fontSize: 15,
+    fontWeight: '600',
   },
   fieldGroup: { gap: 6 },
-  fieldLabel: { fontSize: 13, fontWeight: '700', color: '#5B4E44' },
+  fieldLabel: { fontSize: 13, fontWeight: '600', color: colors.inkSecondary },
   input: {
     borderWidth: 1,
-    borderColor: '#D9CCB8',
-    borderRadius: 10,
+    borderColor: colors.border,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: '#2A211B',
-    backgroundColor: '#FFFFFF',
+    paddingVertical: 11,
+    fontSize: 15,
+    color: colors.ink,
+    backgroundColor: colors.surface,
   },
-  tabRow: { gap: 18, borderBottomWidth: 1, borderBottomColor: '#E8DECD' },
-  tabBtn: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  tabBtnActive: { borderBottomColor: '#C8531A' },
-  tabText: { fontSize: 14, fontWeight: '600', color: '#7A6B5E' },
-  tabTextActive: { color: '#C8531A', fontWeight: '800' },
-  analysisHeading: { fontSize: 15, fontWeight: '800', color: '#2A211B' },
-  doshaCard: {
-    borderRadius: 12,
+  tabRow: { gap: 20, borderBottomWidth: 1, borderBottomColor: colors.border },
+  tabBtn: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', marginBottom: -1 },
+  tabBtnActive: { borderBottomColor: colors.primary },
+  tabText: { fontSize: 14, fontWeight: '500', color: colors.inkMuted },
+  tabTextActive: { color: colors.ink, fontWeight: '600' },
+  analysisHeading: { ...typography.h2, color: colors.ink },
+  page: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    padding: 14,
-    gap: 10,
-    backgroundColor: '#FFFFFF',
+    borderColor: colors.border,
+    padding: 18,
+    gap: 2,
   },
-  doshaTopRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  statusCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: '#C5D8BD',
-    backgroundColor: '#E7EFE1',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  statusCircleWarn: {
-    borderColor: '#D9B45A',
-    backgroundColor: '#F7EDD3',
-  },
-  statusCircleText: { fontSize: 13, fontWeight: '800', color: '#3B6E45' },
-  doshaLead: { flex: 1, fontSize: 13, fontWeight: '600', color: '#2A211B', lineHeight: 19 },
-  doshaSub: { fontSize: 12.5, color: '#7A6B5E', lineHeight: 18 },
+  pageTitle: { ...typography.h1, color: colors.ink, marginBottom: 6 },
+  doshaRow: { paddingVertical: 12, gap: 4 },
+  doshaTitle: { fontFamily: typography.h2.fontFamily, fontSize: 16, fontWeight: '600', color: colors.ink },
+  statusText: { ...typography.eyebrow, fontSize: 10 },
+  doshaLead: { fontSize: 14.5, color: colors.ink, lineHeight: 22 },
+  doshaSub: { fontSize: 13.5, color: colors.inkSecondary, lineHeight: 21 },
   insightBox: {
-    borderRadius: 12,
-    backgroundColor: '#F7EDD3',
-    borderWidth: 1,
-    borderColor: '#F7EDD3',
-    padding: 14,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.gold,
+    paddingLeft: 14,
+    paddingVertical: 4,
     gap: 6,
   },
-  insightTitle: { fontSize: 14, fontWeight: '800', color: '#6E4614' },
-  insightBody: { fontSize: 13, color: '#5B4E44', lineHeight: 19 },
+  insightTitle: { fontFamily: typography.h2.fontFamily, fontSize: 17, fontWeight: '600', color: colors.ink },
+  insightBody: { fontSize: 14.5, color: colors.inkSecondary, lineHeight: 23 },
   tableBox: {
-    borderRadius: 12,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E8DECD',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     overflow: 'hidden',
   },
   kvRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
     gap: 12,
   },
-  kvRowBorder: { borderTopWidth: 1, borderTopColor: '#F2EADC' },
-  kvKey: { fontSize: 13, fontWeight: '600', color: '#7A6B5E' },
-  kvVal: { fontSize: 13, fontWeight: '700', color: '#2A211B', textAlign: 'right', flex: 1 },
+  kvRowBorder: { borderTopWidth: 1, borderTopColor: colors.borderSubtle },
+  kvKey: { fontSize: 13, color: colors.inkMuted },
+  kvVal: { fontSize: 13.5, fontWeight: '600', color: colors.ink, textAlign: 'right', flex: 1 },
   chartCard: {
-    borderRadius: 14,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: '#E3A877',
-    backgroundColor: '#FBEFE2',
-    padding: 14,
-    gap: 12,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    padding: 16,
+    gap: 6,
   },
-  chartTitle: { fontSize: 14, fontWeight: '800', color: '#7F3414' },
-  houseGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chartTitle: { ...typography.h2, color: colors.ink, marginBottom: 6 },
+  houseGrid: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: 1, borderLeftWidth: 1, borderColor: colors.border },
   houseCell: {
-    width: '48%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 10,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: '#EFC9A4',
+    width: '50%',
+    padding: 12,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: colors.border,
     gap: 2,
   },
-  houseNum: { fontSize: 11, fontWeight: '700', color: '#C8531A' },
-  housePlanets: { fontSize: 13, fontWeight: '700', color: '#2A211B' },
+  houseNum: { ...typography.eyebrow, fontSize: 9.5, color: colors.primary },
+  housePlanets: { fontFamily: typography.h2.fontFamily, fontSize: 15, fontWeight: '600', color: colors.ink },
   astroCard: {
-    width: 122,
-    borderRadius: 12,
+    width: 128,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    padding: 10,
+    borderColor: colors.border,
+    padding: 12,
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
   },
-  astroAvatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#F2EADC' },
-  astroName: { fontSize: 12, fontWeight: '700', color: '#2A211B' },
-  astroRate: { fontSize: 11, fontWeight: '600', color: '#7A6B5E' },
-  astroActions: { flexDirection: 'row', gap: 10, marginTop: 4 },
-  astroIconBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#E3A877',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  astroName: { fontSize: 12.5, fontWeight: '600', color: colors.ink, marginTop: 4 },
+  astroRate: { fontSize: 11.5, color: colors.inkMuted },
 });
+

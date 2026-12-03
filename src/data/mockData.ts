@@ -194,7 +194,7 @@ export const ASTROLOGERS: Astrologer[] = [
     problemsSolved: ['Marriage & Love', 'Health & Peace', 'Foreign Travel'],
     bio: 'Renowned Tarot & Prashna consultant helping thousands navigate relationship crossroads and emotional healing.',
     sampleGreeting:
-      'Blessings! I am Maa Gayatri. Share what is weighing on your heart — let us draw guidance from the cards and Prashna.',
+      'Blessings! I am Maa Gayatri. Share what is weighing on your heart. Let us draw guidance from the cards and Prashna.',
     specialties: ['Love & Reunion Tarot', 'Yes/No Prashna', 'Chakra Alignment'],
   },
   {
@@ -794,7 +794,7 @@ export const TAROT_CARDS = [
     symbol: '☸️',
     keywords: 'Turning Point • Luck • Destiny',
     meaning:
-      'A fortunate shift in circumstances is underway. Embrace change with courage—timing is on your side.',
+      'A fortunate shift in circumstances is underway. Embrace change with courage, timing is on your side.',
   },
 ];
 

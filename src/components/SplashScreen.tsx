@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { colors, radii, spacing, typography } from '../theme/tokens';
-import { AppIcon } from './AppIcon';
+import { colors, fonts, spacing, typography } from '../theme/tokens';
 
 interface SplashScreenProps {
   onComplete: () => void;
@@ -39,16 +38,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       <Animated.View
         style={[styles.centerWrap, { opacity, transform: [{ scale }] }]}
       >
-        <View style={styles.emblemOuter}>
-          <View style={styles.emblemInner}>
-            <Text style={styles.om}>ॐ</Text>
-          </View>
-        </View>
-
-        <View style={styles.badge}>
-          <AppIcon name="sparkles" size={16} color={colors.primary} />
-          <Text style={styles.badgeText}>VEDIC ASTROLOGY & VAASTU</Text>
-        </View>
+        <Text style={styles.om}>ॐ</Text>
+        <View style={styles.rule} />
 
         <View style={styles.brandRow}>
           <Text style={styles.titlePrimary}>Sanatan</Text>
@@ -56,11 +47,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
         </View>
 
         <Text style={styles.subtitle}>
-          Verified Acharyas • Kundli • Panchang • Remedies
+          Kashi ki parampara, aapki zindagi ke sawaal
         </Text>
       </Animated.View>
 
-      <Text style={styles.tapHint}>Tap anywhere to continue</Text>
+      <Text style={styles.tapHint}>Aage badhne ke liye kahin bhi chhuyein</Text>
     </TouchableOpacity>
   );
 };
@@ -81,70 +72,41 @@ const styles = StyleSheet.create({
   centerWrap: {
     alignItems: 'center',
   },
-  emblemOuter: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    borderWidth: 1,
-    borderColor: colors.primaryBorder,
-    backgroundColor: colors.primarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xl,
-  },
-  emblemInner: {
-    width: 84,
-    height: 84,
-    borderRadius: 42,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   om: {
-    fontSize: 38,
+    fontSize: 64,
+    lineHeight: 76,
     color: colors.primary,
-    fontWeight: '700',
   },
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 5,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    marginBottom: spacing.md,
-  },
-  badgeText: {
-    color: colors.inkSecondary,
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 1.1,
+  rule: {
+    width: 40,
+    height: 1,
+    backgroundColor: colors.gold,
+    marginVertical: spacing.lg,
   },
   brandRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
+    alignItems: 'baseline',
+    gap: 6,
   },
   titlePrimary: {
     ...typography.display,
-    fontSize: 32,
+    fontSize: 34,
+    lineHeight: 40,
     color: colors.primary,
   },
   titleInk: {
     ...typography.display,
-    fontSize: 32,
+    fontSize: 34,
+    lineHeight: 40,
+    fontWeight: '400',
     color: colors.ink,
   },
   subtitle: {
     marginTop: spacing.sm,
-    fontSize: 13,
+    fontFamily: fonts.serif,
+    fontStyle: 'italic',
+    fontSize: 14,
     color: colors.inkSecondary,
-    fontWeight: '500',
     textAlign: 'center',
   },
   tapHint: {

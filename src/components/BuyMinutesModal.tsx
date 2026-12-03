@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { MINUTE_PACKS, SUBSCRIPTION_PLANS } from '../data/mockData';
 import { MinutePack, SubscriptionPlan, SubscriptionPlanId } from '../types';
-import { colors } from '../theme/tokens';
+import { colors, radii, typography } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 
 interface BuyMinutesModalProps {
@@ -31,73 +31,69 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
       <View style={styles.overlay}>
         <View style={styles.sheet}>
           <View style={{ alignItems: 'center', paddingTop: 10 }}>
-            <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border }} />
+            <View style={styles.handle} />
           </View>
+
           {/* Header */}
           <View style={styles.header}>
-            <View>
-              <Text style={styles.title}>Consultation Minutes & Plans</Text>
-              <Text style={styles.sub}>Available Balance: {minutesBalance} mins</Text>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={styles.eyebrow}>Aapke paas {minutesBalance} minute hain</Text>
+              <Text style={styles.title}>Thoda aur time chahiye?</Text>
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn} accessibilityLabel="Close modal">
-              <AppIcon name="close" size={20} color="#5B4E44" />
+              <AppIcon name="close" size={20} color={colors.inkSecondary} />
             </TouchableOpacity>
           </View>
 
-          {/* Switcher */}
-          <View style={styles.segmentWrap}>
-            <View style={styles.segment}>
-              <TouchableOpacity
-                onPress={() => setTab('minutes')}
-                style={[styles.segBtn, tab === 'minutes' && styles.segActive]}
-              >
-                <AppIcon name="clock" size={16} color={tab === 'minutes' ? '#FFFFFF' : '#5B4E44'} />
-                <Text style={[styles.segText, tab === 'minutes' && { color: '#FFFFFF' }]}>
-                  Buy Minutes
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => setTab('plans')}
-                style={[styles.segBtn, tab === 'plans' && styles.segActive]}
-              >
-                <AppIcon name="crown" size={16} color={tab === 'plans' ? '#FFFFFF' : '#5B4E44'} />
-                <Text style={[styles.segText, tab === 'plans' && { color: '#FFFFFF' }]}>
-                  Subscriptions
-                </Text>
-              </TouchableOpacity>
-            </View>
+          {/* Switcher as text tabs */}
+          <View style={styles.tabRow}>
+            {(
+              [
+                { id: 'minutes', label: 'Minutes' },
+                { id: 'plans', label: 'Sanatan Plus' },
+              ] as const
+            ).map((t) => {
+              const active = tab === t.id;
+              return (
+                <TouchableOpacity
+                  key={t.id}
+                  onPress={() => setTab(t.id)}
+                  style={[styles.tabItem, active && styles.tabItemActive]}
+                >
+                  <Text style={[styles.tabText, active && styles.tabTextActive]}>{t.label}</Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
-          <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 28 }}>
+          <ScrollView contentContainerStyle={{ padding: 20, gap: 14, paddingBottom: 32 }}>
             {tab === 'minutes' ? (
               <>
                 <Text style={styles.sectionHint}>
-                  Choose a minute pack to chat or call any VIP / Celebrity Acharya:
+                  Kisi bhi Acharya se chat ya call kijiye. Minutes kabhi expire nahi hote.
                 </Text>
-                <View style={styles.grid}>
-                  {MINUTE_PACKS.map((pack) => (
-                    <View key={pack.id} style={styles.minCard}>
-                      <View style={styles.rowBetween}>
-                        <Text style={styles.minCount}>{pack.minutes} mins</Text>
-                        {pack.tag && (
-                          <View style={styles.tagPill}>
-                            <Text style={styles.tagText}>{pack.tag}</Text>
-                          </View>
-                        )}
-                      </View>
-                      <Text style={styles.minDesc}>{pack.desc}</Text>
-                      <View style={styles.priceRow}>
-                        <Text style={styles.price}>₹{pack.price}</Text>
-                        <Text style={styles.strike}>₹{pack.originalPrice}</Text>
+                <View style={styles.listCard}>
+                  {MINUTE_PACKS.map((pack, idx) => (
+                    <View key={pack.id} style={[styles.row, idx > 0 && styles.rowDivider]}>
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <Text style={styles.minCount}>
+                          {pack.minutes} minutes
+                          {pack.tag ? <Text style={styles.tagText}>{'   '}{pack.tag}</Text> : null}
+                        </Text>
+                        <Text style={styles.minDesc}>{pack.desc}</Text>
+                        <View style={styles.priceRow}>
+                          <Text style={styles.price}>₹{pack.price}</Text>
+                          <Text style={styles.strike}>₹{pack.originalPrice}</Text>
+                        </View>
                       </View>
                       <TouchableOpacity
                         onPress={() => {
                           onBuyMinutes(pack);
                           onClose();
                         }}
-                        style={styles.buyBtn}
+                        style={styles.outlineBtn}
                       >
-                        <Text style={styles.buyBtnText}>Buy {pack.minutes} mins</Text>
+                        <Text style={styles.outlineBtnText}>Add</Text>
                       </TouchableOpacity>
                     </View>
                   ))}
@@ -106,75 +102,60 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
             ) : (
               <>
                 <Text style={styles.sectionHint}>
-                  Unlock Free Vedic Reports + Bonus Chat Minutes with Sanatan Plus:
+                  Free reports, bonus minutes, aur AI jyotishi se jitni baat chahe.
                 </Text>
-                {SUBSCRIPTION_PLANS.map((plan) => {
-                  const isCurrent = activePlan === plan.id;
-                  const finalPrice =
-                    plan.id === 'monthly' && couponApplied
-                      ? Math.round(plan.price * 0.8)
-                      : plan.price;
+                <View style={styles.listCard}>
+                  {SUBSCRIPTION_PLANS.map((plan, idx) => {
+                    const isCurrent = activePlan === plan.id;
+                    const finalPrice =
+                      plan.id === 'monthly' && couponApplied
+                        ? Math.round(plan.price * 0.8)
+                        : plan.price;
 
-                  return (
-                    <View
-                      key={plan.id}
-                      style={[styles.planCard, isCurrent && { borderColor: '#4A8A55', borderWidth: 2 }]}
-                    >
-                      <View style={styles.rowBetween}>
-                        <View>
+                    return (
+                      <View
+                        key={plan.id}
+                        style={[
+                          styles.planRow,
+                          idx > 0 && styles.rowDivider,
+                          plan.tag ? styles.planRowFeatured : null,
+                        ]}
+                      >
+                        {plan.tag ? <Text style={styles.ribbon}>{plan.tag}</Text> : null}
+                        <View style={styles.rowBetween}>
                           <Text style={styles.planName}>
-                            {plan.name} Plan ({plan.durationLabel})
+                            {plan.name}
+                            <Text style={styles.planDur}>  /{plan.durationLabel}</Text>
                           </Text>
-                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, flexWrap: 'wrap' }}>
-                            {plan.unlimitedAiChat && (
-                              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                                <AppIcon name="sparkles" size={16} color={colors.primary} />
-                                <Text style={[styles.planPerks, { color: colors.primary, fontWeight: '700' }]}>
-                                  Unlimited AI Astrologers Chat
-                                </Text>
-                              </View>
-                            )}
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                              <AppIcon name="reports" size={16} color="#5B4E44" />
-                              <Text style={styles.planPerks}>{plan.freeReports} Free Reports</Text>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                              <AppIcon name="clock" size={16} color="#5B4E44" />
-                              <Text style={styles.planPerks}>+{plan.bonusMinutes} Mins</Text>
-                            </View>
+                          <View style={styles.priceRow}>
+                            <Text style={styles.price}>₹{finalPrice}</Text>
+                            <Text style={styles.strike}>₹{plan.originalPrice}</Text>
                           </View>
                         </View>
-                        {plan.tag && (
-                          <View style={styles.tagPill}>
-                            <Text style={styles.tagText}>{plan.tag}</Text>
+                        <Text style={styles.planPerks}>
+                          {plan.unlimitedAiChat ? 'Unlimited AI chat  ·  ' : ''}
+                          {plan.freeReports} free reports  ·  +{plan.bonusMinutes} minutes
+                        </Text>
+                        {isCurrent ? (
+                          <View style={styles.activeRow}>
+                            <AppIcon name="check" size={16} color={colors.success} strokeWidth={1.6} />
+                            <Text style={styles.activeText}>Yeh plan chal raha hai</Text>
                           </View>
+                        ) : (
+                          <TouchableOpacity
+                            onPress={() => {
+                              onBuySubscription(plan);
+                              onClose();
+                            }}
+                            style={styles.buyBtn}
+                          >
+                            <Text style={styles.buyBtnText}>Choose {plan.name}</Text>
+                          </TouchableOpacity>
                         )}
                       </View>
-
-                      <View style={[styles.rowBetween, { marginTop: 10 }]}>
-                        <View style={styles.priceRow}>
-                          <Text style={styles.price}>₹{finalPrice}</Text>
-                          <Text style={styles.strike}>₹{plan.originalPrice}</Text>
-                        </View>
-                        <TouchableOpacity
-                          disabled={isCurrent}
-                          onPress={() => {
-                            onBuySubscription(plan);
-                            onClose();
-                          }}
-                          style={[styles.buyBtn, isCurrent && { backgroundColor: colors.success }]}
-                        >
-                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                            {isCurrent && <AppIcon name="check" size={16} color="#FFFFFF" />}
-                            <Text style={styles.buyBtnText}>
-                              {isCurrent ? 'Active' : `Buy ${plan.name}`}
-                            </Text>
-                          </View>
-                        </TouchableOpacity>
-                      </View>
-                    </View>
-                  );
-                })}
+                    );
+                  })}
+                </View>
               </>
             )}
           </ScrollView>
@@ -185,74 +166,93 @@ export const BuyMinutesModal: React.FC<BuyMinutesModalProps> = ({
 };
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
+  overlay: { flex: 1, backgroundColor: 'rgba(42,33,27,0.55)', justifyContent: 'flex-end' },
   sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    backgroundColor: colors.canvas,
+    borderTopLeftRadius: radii.lg,
+    borderTopRightRadius: radii.lg,
     maxHeight: '85%',
     overflow: 'hidden',
   },
+  handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: colors.border },
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: '#FBEFE2',
-    borderBottomWidth: 1,
-    borderColor: '#EFC9A4',
+    alignItems: 'flex-start',
+    paddingHorizontal: 20,
+    paddingTop: 14,
+    paddingBottom: 6,
   },
-  title: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
-  sub: { color: '#4A8A55', fontSize: 12, fontWeight: '700', marginTop: 2 },
+  eyebrow: { ...typography.eyebrow, color: colors.gold },
+  title: { ...typography.h1, color: colors.ink },
   closeBtn: { padding: 6 },
-  closeText: { color: '#5B4E44', fontSize: 18, fontWeight: '700' },
-  segmentWrap: { paddingHorizontal: 16, paddingTop: 12 },
-  segment: { flexDirection: 'row', backgroundColor: '#F2EADC', borderRadius: 12, padding: 4 },
-  segBtn: {
-    flex: 1,
+  tabRow: {
     flexDirection: 'row',
-    gap: 6,
-    paddingVertical: 8,
-    borderRadius: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
+    gap: 22,
+    marginHorizontal: 20,
+    marginTop: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
-  segActive: { backgroundColor: '#C8531A' },
-  segText: { color: '#5B4E44', fontSize: 12, fontWeight: '800' },
-  sectionHint: { color: '#7A6B5E', fontSize: 12 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  minCard: {
-    width: '48%',
-    backgroundColor: '#FAF5EC',
-    borderRadius: 16,
+  tabItem: {
+    paddingBottom: 10,
+    borderBottomWidth: 2,
+    borderBottomColor: 'transparent',
+    marginBottom: -1,
+  },
+  tabItemActive: { borderBottomColor: colors.primary },
+  tabText: { color: colors.inkMuted, fontSize: 14, fontWeight: '500' },
+  tabTextActive: { color: colors.ink, fontWeight: '600' },
+  sectionHint: { ...typography.caption, color: colors.inkSecondary },
+  listCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    padding: 12,
-    gap: 6,
+    borderColor: colors.border,
+    overflow: 'hidden',
   },
-  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  minCount: { color: '#2A211B', fontSize: 17, fontWeight: '900' },
-  tagPill: { backgroundColor: '#F7EDD3', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
-  tagText: { color: '#956019', fontSize: 9, fontWeight: '800' },
-  minDesc: { color: '#7A6B5E', fontSize: 11, minHeight: 30 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+  },
+  rowDivider: { borderTopWidth: 1, borderTopColor: colors.borderSubtle },
+  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  minCount: { color: colors.ink, fontSize: 15, fontWeight: '600' },
+  tagText: { ...typography.eyebrow, color: colors.gold },
+  minDesc: { ...typography.caption, color: colors.inkMuted },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  price: { color: '#2A211B', fontSize: 16, fontWeight: '800' },
-  strike: { color: '#A39484', fontSize: 11, textDecorationLine: 'line-through' },
-  buyBtn: {
-    backgroundColor: '#C8531A',
-    paddingVertical: 9,
-    paddingHorizontal: 14,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  buyBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
-  planCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+  price: { color: colors.ink, fontSize: 16, fontWeight: '700' },
+  strike: { color: colors.inkMuted, fontSize: 11.5, textDecorationLine: 'line-through' },
+  outlineBtn: {
     borderWidth: 1,
-    borderColor: '#E8DECD',
-    padding: 14,
+    borderColor: colors.primary,
+    paddingHorizontal: 18,
+    paddingVertical: 8,
+    borderRadius: radii.sm,
   },
-  planName: { color: '#2A211B', fontSize: 15, fontWeight: '800' },
-  planPerks: { color: '#5B4E44', fontSize: 12, marginTop: 2 },
+  outlineBtnText: { color: colors.primary, fontSize: 13, fontWeight: '600' },
+  planRow: {
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    gap: 8,
+    borderLeftWidth: 3,
+    borderLeftColor: 'transparent',
+  },
+  planRowFeatured: { borderLeftColor: colors.primary },
+  ribbon: { ...typography.eyebrow, color: colors.primary },
+  planName: { ...typography.h2, color: colors.ink },
+  planDur: { fontSize: 12, color: colors.inkMuted },
+  planPerks: { ...typography.caption, color: colors.inkSecondary },
+  activeRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  activeText: { color: colors.success, fontSize: 13, fontWeight: '600' },
+  buyBtn: {
+    backgroundColor: colors.primary,
+    paddingVertical: 11,
+    borderRadius: radii.sm,
+    alignItems: 'center',
+    marginTop: 2,
+  },
+  buyBtnText: { color: colors.inkInverse, fontSize: 14, fontWeight: '600' },
 });

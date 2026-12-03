@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { ASTROLOGERS } from '../data/mockData';
-import { colors } from '../theme/tokens';
+import { colors, radii, typography } from '../theme/tokens';
 import { AppIcon, AppIconName } from './AppIcon';
 import { AvatarBadge } from './AvatarBadge';
 
@@ -25,23 +25,12 @@ export type BhagyaRoute =
   | 'quotes'
   | 'numerology';
 
+// One deep surface for every prompt; the question changes, the colour does not.
 const PROMPTS = [
-  {
-    text: 'What changes are coming in my life?',
-    bg: '#2F6B63',
-  },
-  {
-    text: 'What does my partner feel for me?',
-    bg: '#8E2A1A',
-  },
-  {
-    text: 'Will this year bring profits or loss?',
-    bg: '#3B6E45',
-  },
-  {
-    text: 'When will I get married?',
-    bg: '#A23B4A',
-  },
+  'Mere jeevan mein kya badlav aane wale hain?',
+  'What does my partner really feel for me?',
+  'Is saal profit hoga ya loss?',
+  'Shaadi kab hogi?',
 ];
 
 interface BhagyaHeaderProps {
@@ -68,12 +57,12 @@ export const BhagyaHeader: React.FC<BhagyaHeaderProps> = ({
   return (
     <View style={styles.header}>
       <TouchableOpacity onPress={onBack} style={styles.backBtn} hitSlop={8}>
-        <AppIcon name="arrowLeft" size={24} color="#2A211B" />
+        <AppIcon name="arrowLeft" size={20} color={colors.ink} />
         <Text style={styles.headerTitle}>{title}</Text>
       </TouchableOpacity>
       {shareMessage !== undefined && (
-        <TouchableOpacity onPress={handleShare} style={styles.sharePill}>
-          <AppIcon name="share" size={16} color="#FFFFFF" />
+        <TouchableOpacity onPress={handleShare} style={styles.shareBtn} hitSlop={8}>
+          <AppIcon name="share" size={16} color={colors.primary} />
           <Text style={styles.shareText}>Share</Text>
         </TouchableOpacity>
       )}
@@ -94,39 +83,42 @@ export const PromptBanner: React.FC<PromptBannerProps> = ({
   const current = PROMPTS[idx];
 
   return (
-    <View style={[styles.promptBanner, { backgroundColor: current.bg }]}>
+    <View style={styles.promptBanner}>
+      <Text style={styles.promptEyebrow}>Ask an astrologer</Text>
       <TouchableOpacity
         onPress={() => setIdx((prev) => (prev + 1) % PROMPTS.length)}
-        style={styles.promptIconBtn}
         accessibilityLabel="Next question"
+        activeOpacity={0.8}
       >
-        <AppIcon name="refresh" size={20} color="#FFFFFF" />
+        <Text style={styles.promptText}>{current}</Text>
       </TouchableOpacity>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.promptText}>{current.text}</Text>
+      <View style={styles.promptFooter}>
         <View style={styles.dotsRow}>
           {PROMPTS.map((_, i) => (
-            <View
-              key={i}
-              style={[styles.dot, i === idx && styles.dotActive]}
-            />
+            <View key={i} style={[styles.dot, i === idx && styles.dotActive]} />
           ))}
         </View>
+        <View style={{ flexDirection: 'row', gap: 18 }}>
+          <TouchableOpacity
+            onPress={onNavigateHome}
+            accessibilityLabel="Call"
+            style={styles.promptAction}
+            hitSlop={8}
+          >
+            <AppIcon name="phone" size={16} color={colors.goldBorder} strokeWidth={1.4} />
+            <Text style={styles.promptActionText}>Call</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={onNavigateHome}
+            accessibilityLabel="Chat"
+            style={styles.promptAction}
+            hitSlop={8}
+          >
+            <AppIcon name="chat" size={16} color={colors.goldBorder} strokeWidth={1.4} />
+            <Text style={styles.promptActionText}>Chat</Text>
+          </TouchableOpacity>
+        </View>
       </View>
-      <TouchableOpacity
-        onPress={onNavigateHome}
-        style={styles.circleBtn}
-        accessibilityLabel="Call"
-      >
-        <AppIcon name="phone" size={16} color="#FFFFFF" />
-      </TouchableOpacity>
-      <TouchableOpacity
-        onPress={onNavigateHome}
-        style={styles.circleBtn}
-        accessibilityLabel="Chat"
-      >
-        <AppIcon name="chat" size={16} color="#FFFFFF" />
-      </TouchableOpacity>
     </View>
   );
 };
@@ -137,7 +129,7 @@ interface LiveAstrologersStripProps {
 }
 
 export const LiveAstrologersStrip: React.FC<LiveAstrologersStripProps> = ({
-  title = 'Live Astrologers',
+  title = 'Live right now',
   onNavigateHome,
 }) => {
   return (
@@ -154,15 +146,14 @@ export const LiveAstrologersStrip: React.FC<LiveAstrologersStripProps> = ({
             onPress={onNavigateHome}
             style={styles.liveItem}
           >
-            <View style={styles.avatarRing}>
-              <AvatarBadge name={astro.name} size={50} ringColor="transparent" />
-              <View style={styles.liveBadge}>
-                <Text style={styles.liveBadgeText}>+LIVE</Text>
-              </View>
-            </View>
+            <AvatarBadge name={astro.name} size={52} ringColor={colors.danger} />
             <Text style={styles.liveName} numberOfLines={1}>
               {astro.name.split(' ')[0]}
             </Text>
+            <View style={styles.liveRow}>
+              <View style={styles.liveDot} />
+              <Text style={styles.liveText}>Live</Text>
+            </View>
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -178,18 +169,16 @@ interface ExploreMoreStripProps {
 const EXPLORE_ITEMS: {
   id: BhagyaRoute;
   label: string;
+  note: string;
   icon: AppIconName;
-  color: string;
-  bg: string;
-  border: string;
 }[] = [
-  { id: 'kundli', label: 'Kundli', icon: 'sun', color: '#3B6E45', bg: '#E7EFE1', border: '#C5D8BD' },
-  { id: 'matchmaking', label: 'Match Making', icon: 'heart', color: '#A23B4A', bg: '#F5E3E2', border: '#E9C3C0' },
-  { id: 'vaastu', label: 'Vaastu', icon: 'compass', color: '#6B3550', bg: '#F1E5EA', border: '#D9C1CC' },
-  { id: 'vedic', label: 'Horoscope', icon: 'sparkles', color: '#B5761A', bg: '#F7EDD3', border: '#EBD597' },
-  { id: 'panchang', label: 'Panchang', icon: 'calendar', color: '#245E6A', bg: '#E2EDEC', border: '#BCD5D3' },
-  { id: 'tarot', label: 'Daily Tarot', icon: 'eye', color: '#A23B4A', bg: '#F5E3E2', border: '#E9C3C0' },
-  { id: 'festivals', label: 'Festivals', icon: 'flame', color: '#C8531A', bg: '#F8E4CF', border: '#EFC9A4' },
+  { id: 'kundli', label: 'Kundli', note: 'Your birth chart', icon: 'sun' },
+  { id: 'matchmaking', label: 'Match Making', note: 'Guna milan', icon: 'heart' },
+  { id: 'vaastu', label: 'Vaastu', note: 'Home and office', icon: 'compass' },
+  { id: 'vedic', label: 'Rashifal', note: 'Aaj ka din', icon: 'sparkles' },
+  { id: 'panchang', label: 'Panchang', note: 'Tithi, muhurat', icon: 'calendar' },
+  { id: 'tarot', label: 'Tarot', note: 'One card a day', icon: 'eye' },
+  { id: 'festivals', label: 'Festivals', note: '2026 calendar', icon: 'flame' },
 ];
 
 export const ExploreMoreStrip: React.FC<ExploreMoreStripProps> = ({
@@ -200,7 +189,7 @@ export const ExploreMoreStrip: React.FC<ExploreMoreStripProps> = ({
 
   return (
     <View style={{ gap: 10 }}>
-      <Text style={styles.sectionTitle}>Explore More</Text>
+      <Text style={styles.sectionTitle}>Aur dekhiye</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -210,13 +199,13 @@ export const ExploreMoreStrip: React.FC<ExploreMoreStripProps> = ({
           <TouchableOpacity
             key={item.id}
             onPress={() => onSelect(item.id)}
-            style={[
-              styles.exploreCard,
-              { backgroundColor: item.bg, borderColor: item.border },
-            ]}
+            style={styles.exploreCard}
           >
-            <AppIcon name={item.icon} size={32} color={item.color} />
-            <Text style={styles.exploreLabel}>{item.label}</Text>
+            <AppIcon name={item.icon} size={20} color={colors.gold} strokeWidth={1.4} />
+            <View style={{ gap: 1 }}>
+              <Text style={styles.exploreLabel}>{item.label}</Text>
+              <Text style={styles.exploreNote}>{item.note}</Text>
+            </View>
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -231,9 +220,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: '#F2EADC',
+    borderBottomColor: colors.borderSubtle,
   },
   backBtn: {
     flexDirection: 'row',
@@ -241,127 +230,93 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#2A211B',
+    ...typography.h2,
+    color: colors.ink,
   },
-  sharePill: {
+  shareBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#4A8A55',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
+    gap: 5,
   },
   shareText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
+    color: colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
   },
   promptBanner: {
-    borderRadius: 16,
-    padding: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
+    borderRadius: radii.lg,
+    padding: 16,
+    gap: 8,
+    backgroundColor: colors.indigoDeep,
   },
-  promptIconBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  promptEyebrow: {
+    ...typography.eyebrow,
+    color: colors.goldBorder,
   },
   promptText: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '700',
+    ...typography.h2,
+    color: colors.inkInverse,
   },
+  promptFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  promptAction: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  promptActionText: { color: colors.goldBorder, fontSize: 13, fontWeight: '600' },
   dotsRow: {
     flexDirection: 'row',
     gap: 4,
-    marginTop: 5,
   },
   dot: {
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: 'rgba(255,255,255,0.35)',
+    backgroundColor: 'rgba(255,253,248,0.3)',
   },
   dotActive: {
     width: 14,
-    backgroundColor: '#FFFFFF',
-  },
-  circleBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.55)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: colors.goldBorder,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#2A211B',
+    ...typography.h2,
+    color: colors.ink,
   },
   liveItem: {
     alignItems: 'center',
     width: 66,
-    gap: 6,
-  },
-  avatarRing: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    borderWidth: 2,
-    borderColor: '#B3341F',
-    padding: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  avatarImg: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: '#F2EADC',
-  },
-  liveBadge: {
-    position: 'absolute',
-    bottom: -4,
-    backgroundColor: '#B3341F',
-    paddingHorizontal: 6,
-    paddingVertical: 1,
-    borderRadius: 8,
-  },
-  liveBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: '800',
+    gap: 4,
   },
   liveName: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#5B4E44',
+    color: colors.inkSecondary,
+    marginTop: 2,
+  },
+  liveRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.danger },
+  liveText: {
+    ...typography.eyebrow,
+    fontSize: 9.5,
+    color: colors.danger,
   },
   exploreCard: {
-    width: 96,
-    height: 98,
-    borderRadius: 14,
+    width: 128,
+    borderRadius: radii.md,
     borderWidth: 1,
-    padding: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    padding: 12,
+    gap: 10,
   },
   exploreLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#2A211B',
-    textAlign: 'center',
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: colors.ink,
+  },
+  exploreNote: {
+    fontSize: 11.5,
+    color: colors.inkMuted,
   },
 });
